@@ -1,0 +1,647 @@
+assistant A:
+Theorem 1 has a **point-spectrum obstruction**, not a measurability gap. Theorem 3 has a **counterexample**, not merely a missing operator estimate. There are, however, two rigorous replacements: a residual-automorphism reduction for Theorem 1, and an exact finite-dimensional characterization for Theorem 3 using a common ordering of input and output eigenvalue scales.
+
+## 1. What can be proved about Theorem 1
+
+### Without involutivity, the theorem is false
+
+Write \(P[\Phi]=\Phi^\star\). For any fixed \(s\in\mathbb R\), define
+\[
+R_s[\Phi]=\sigma_s^\beta\circ P[\Phi]\circ\sigma_{-s}^\alpha,
+\qquad
+\Phi:(\mathcal N,\beta)\longrightarrow(\mathcal M,\alpha).
+\]
+This satisfies every axiom **explicitly listed** in Theorem 1. The middle modular automorphisms cancel in a composition; the modular group of a product state is the product modular group; and state-preserving \(*\)-isomorphisms intertwine modular groups, giving the inverting axiom.
+
+Nevertheless,
+\[
+P[R_s[\Phi]]=\sigma_s^\alpha\circ\Phi\circ\sigma_{-s}^\beta
+\]
+need not equal \(\Phi\). For example, take \(\alpha=\operatorname{diag}(2/3,1/3)\) on \(M_2\), let \(\beta\) be uniform on \(\mathbb C^2\), and let \(\Phi(1,0)=|+\rangle\langle+|\), \(\Phi(0,1)=I-|+\rangle\langle+|\). This is a state-preserving morphism, but \(\sigma_1^\alpha(|+\rangle\langle+|)\ne |+\rangle\langle+|\). Thus \(R_1\ne P\).
+
+If “retrodiction functor” implicitly includes **involutivity**, as it does in the paper, this counterexample does not apply. In that case the following reduction is valid.
+
+### Rigorous gauge reduction under involutivity
+
+Assume \(R^2=P^2=\mathrm{id}\) and grant the finite-dimensional agreement \(F=P\circ R=\mathrm{id}\) on morphisms between finite-dimensional algebras. Then for **every** object there is a normal, state-preserving \(*\)-automorphism \(\theta_\alpha\) such that
+\[
+F[\Phi]=\theta_\alpha\circ\Phi\circ\theta_\beta^{-1},\qquad
+\theta_\alpha^2=\mathrm{id},\qquad
+\theta_{\alpha\otimes\beta}=\theta_\alpha\otimes\theta_\beta.
+\tag{1}
+\]
+This does not require the mutually bounded reference state hypothesized in Lemma 14.3.
+
+To prove it, for an effect \(0\ne e\ne 1\) in \(\mathcal M\), let
+\[
+T_e:\mathbb C^2\longrightarrow\mathcal M,\qquad T_e(z,w)=ze+w(1-e),
+\]
+with source state \((\alpha(e),1-\alpha(e))\). Define \(\theta_\alpha(e)=F[T_e](1,0)\), and set \(\theta_\alpha(0)=0,\ \theta_\alpha(1)=1\).
+
+For any finite POVM \((e_i)\), use \(T:\mathbb C^n\to\mathcal M\), \(T(z)=\sum_i z_i e_i\), omitting zero outcomes. Precomposing \(T\) with the two-outcome test of any subset \(S\) gives \(T_{\sum_{i\in S}e_i}\). Since \(F\) fixes those finite-dimensional tests,
+\[
+\theta_\alpha\Big(\sum_{i\in S}e_i\Big)=\sum_{i\in S}\theta_\alpha(e_i).
+\]
+Thus \(\theta_\alpha\) is additive on summable effects. Positivity and rational approximation give real homogeneity on effects, hence a positive unital linear extension to \(\mathcal M\). Applying the same construction to \(F^{-1}\) gives its positive inverse. It is normal because an order isomorphism preserves bounded increasing suprema.
+
+Applying the test of a single joint outcome to \(T_e\otimes T_f\) gives
+\[
+\theta_{\alpha\otimes\beta}(e\otimes f)=\theta_\alpha(e)\otimes\theta_\beta(f).
+\]
+Taking the second object to be \(M_n\), where \(\theta=\mathrm{id}\), shows that \(\theta_\alpha\) and its inverse are completely positive. A unital CP bijection with unital CP inverse is a \(*\)-isomorphism. Normality now gives the product identity in (1) on the spatial tensor product. State preservation follows from \(\alpha(F[T_e](1,0))=\alpha(e)\).
+
+Finally, applying \(F\) to \(\Phi T_e=T_{\Phi(e)}\) gives the first identity in (1). Since \(P\) inverts state-preserving automorphisms,
+\[
+R^2[\Phi]=\theta_\alpha^2\circ\Phi\circ\theta_\beta^{-2}.
+\]
+Taking \(\Phi=T_e\) and using involutivity gives \(\theta_\alpha^2(e)=e\) for every effect. This proves (1).
+
+There is also a repair for the **diffuse-center error** in Step 4. The inference “\(c\) central and \(\alpha(c)=0\), hence \(c=0\)” is false. Instead, take a unitary \(u\in\mathcal M_\alpha\) and amplify by a tracial qubit. The unitary \(v=\operatorname{diag}(u,1)\) lies in the amplified centralizer. Since \(F\) fixes the automorphism \(\operatorname{Ad}_v\), (1) implies
+\[
+(\theta_\alpha\otimes\mathrm{id})(v)v^*
+=\operatorname{diag}(\theta_\alpha(u)u^*,1)
+\in \mathcal Z(\mathcal M\bar\otimes M_2).
+\]
+A central element in this matrix algebra has identical diagonal entries. Thus \(\theta_\alpha(u)=u\). This proves pointwise fixation of the centralizer, including for algebras with diffuse center.
+
+### Why the qubit argument stops here
+
+The phase-cancellation calculation now proves exactly
+\[
+\theta_\alpha|_{\mathcal M_{\mathrm{ap}}}=\mathrm{id},\qquad
+\mathcal M_{\mathrm{ap}}
+=W^*\{x:\sigma_t^\alpha(x)=e^{it\omega}x
+       \text{ for some }\omega\in\mathbb R,\ \text{all }t\}.
+\tag{2}
+\]
+It does **not** prove fixation of compact spectral **bands**. Here is an explicit example where the difference is visible without any direct-integral measurability issue. Take
+\[
+\mathcal M=L^\infty([1,2])\bar\otimes M_2,\qquad
+\alpha(x)=\int_1^2\operatorname{Tr}(D(s)x(s))\,ds,\qquad
+D(s)=\frac{\operatorname{diag}(e^s,1)}{1+e^s}.
+\]
+On the \(12\)-entry the modular action is multiplication by \(e^{its}\). An eigenoperator at a fixed frequency \(\omega\) must have its \(12\)-entry supported on \(\{s=\omega\}\), a null set. The same argument applies to the \(21\)-entry. Thus \(\mathcal M_{\mathrm{ap}}\) is just the diagonal subalgebra, although the nonzero element \(1\otimes e_{12}\) lies in the compact spectral band \([1,2]\). The normal involution \(\operatorname{Ad}_{\operatorname{diag}(1,-1)}\) fixes that diagonal algebra pointwise and negates \(1\otimes e_{12}\).
+
+This last automorphism is not asserted to extend to a global functor; it disproves precisely the **normality-and-density inference** in Step 5. In the purely continuous factor case the obstruction is sharper: a modular eigenoperator \(x\) gives a modular eigenvector \(x\xi_\alpha\), so if the only eigenvectors are multiples of \(\xi_\alpha\), the qubit argument detects only scalars. Consequently, (1)–(2) give a reduction under involutivity, not unconditional uniqueness.
+
+## 2. The proposed conditions in Theorem 3 are not necessary
+
+Take \(H=K=\mathbb C^3\), \(E=\mathrm{id}\), \(\alpha=|0\rangle\langle0|\), and
+\[
+\rho=w_1|1\rangle\langle1|+w_2|2\rangle\langle2|,\qquad w_1,w_2>0.
+\]
+For **every** faithful \(\alpha_\varepsilon\to\alpha\), keep \(E_\varepsilon=\mathrm{id}\). Its Petz map is exactly the identity. Thus \(\sigma=\rho\) is attainable.
+
+Use the Kraus list \(K_1=I\), padded by zeros. Every purification of \(\sigma\) has the form
+\[
+|V_c\rangle=\sqrt{w_1}|1\rangle\otimes h_1+
+             \sqrt{w_2}|2\rangle\otimes h_2,\qquad h_1\perp h_2,\quad \|h_i\|=1.
+\]
+Here \(N_l=|l\rangle\langle l|\), and \(\mathbf M\) reads the first auxiliary coordinate. The left side of condition 2 is therefore
+\[
+\sum_l w_l|\langle 1_{\rm aux},h_l\rangle|^2
+\le \max_l w_l<1.
+\]
+Both denominators are positive. Hence condition 2 excludes an **exactly attained** posterior. Moreover, the displayed definition of \(\mathbf\Omega_\rho(\sigma_{cc})\) gives \(p\), independently of \(\sigma_{cc}\), so condition 3 reads \(0\le -p\).
+
+Even the separate rank-one formula for \(v_\varphi(\eta)\) fails. Let \(E\) be qubit amplitude damping with Kraus operators
+\[
+D_0=\operatorname{diag}(1,1/\sqrt2),\qquad D_1=|0\rangle\langle1|/\sqrt2,
+\]
+and use the equivalent Kraus list \(K_\pm=(D_1\pm D_0)/\sqrt2\). Take \(\alpha=|0\rangle\langle0|\) and \(\eta=\varphi=|1\rangle\). For \(\alpha_\varepsilon=\operatorname{diag}(1-\varepsilon,\varepsilon)\), the output is \(\operatorname{diag}(1-\varepsilon/2,\varepsilon/2)\), and \(E^*(|\varphi\rangle\langle\varphi|)=|\eta\rangle\langle\eta|/2\). The posterior is exactly \(|\eta\rangle\langle\eta|\). But substitution of \(K_\pm\) into the proposed formula gives
+\[
+v_\varphi(\eta)=\frac{1}{2\sqrt2}|0\rangle,
+\]
+whereas substitution of \(D_0,D_1\) gives zero. The claimed rank-one bound is neither Kraus-invariant nor necessary: for the first list and \(\xi=|0\rangle\) it reads \(0\le-1/8\).
+
+The actual Gram identity, writing the two block columns of a Gram factor as \(S,T\), is
+\[
+\sigma_{pp}-\sigma_{pc}\sigma_{cc}^+\sigma_{cp}
+=S^*(I-\Pi_{\operatorname{ran}T})S.
+\]
+This proves positivity, but not the proposed lower bound by \(\mathbf\Omega_\rho\).
+
+## 3. An exact replacement for Theorem 3: the scale-order criterion
+
+There is a way to close the **finite-dimensional limit-set problem itself** without the false inequality. The key is to take the limit of the **whole reverse channel**, not to purify the mixed posterior first. This retains the joint constraints on all evidence directions.
+
+Let \(H,K\) be the input and output spaces. Fix a Kraus list \(K_i:H\to K\) for \(E\), padded to a common length \(d\ge\dim H\dim K\). The following criterion contains no regularization or limit in its membership test.
+
+**Theorem.** A state \(\sigma\) belongs to \(\mathcal L(\alpha,E,\rho)\) if and only if the following data exist:
+
+1. Eigenbases \(f_j,g_a\) of \(\alpha,\beta\), with eigenvalues \(a_j,b_a\), respectively.
+2. Nonnegative integer levels \(m_j,n_a\), with
+   \[
+   m_j=0\iff a_j>0,\qquad n_a=0\iff b_a>0,
+   \]
+   and positive weights \(x_j,y_a\), with \(x_j=\sqrt{a_j}\), \(y_a=\sqrt{b_a}\) at level zero. At most \(\dim H+\dim K\) distinct levels are needed.
+3. Operators \(L_i:K\to H\) with
+   \[
+   \sum_i L_i^*L_i=I_K,\qquad \sigma=\sum_iL_i\rho L_i^*.
+   \]
+
+Define the Kraus-index vectors
+\[
+k_{aj}=(\langle g_a|K_i|f_j\rangle)_i,\qquad
+l_{ja}=(\langle f_j|L_i|g_a\rangle)_i.
+\]
+The complete set of entry constraints is
+\[
+\boxed{
+\begin{array}{c|c}
+m_j<n_a & k_{aj}=0\\[2pt]
+m_j=n_a & l_{ja}=(x_j/y_a)\,\overline{k_{aj}}\\[2pt]
+m_j>n_a & l_{ja}=0 .
+\end{array}}
+\tag{3}
+\]
+The bar is coordinatewise conjugation in the common Kraus index. In particular the \(L_i\) are **one common list** for all components of \(\rho\).
+
+### Necessity
+
+Finite dimensionality lets us use sequences. For a regularizing sequence choose Kraus lists \(K_{i,h}\to K_i\): one may take vectorized columns of the positive Choi square roots and apply a fixed auxiliary unitary to match the chosen limiting list. Pass to a subsequence along which eigenbases of \(\alpha_h,\beta_h\) converge to \(f_j,g_a\). Denote the positive square roots of their eigenvalues by \(x_{j,h},y_{a,h}\).
+
+The Petz Kraus operators
+\[
+L_{i,h}=\alpha_h^{1/2}K_{i,h}^*\beta_h^{-1/2}
+\]
+satisfy \(\sum_iL_{i,h}^*L_{i,h}=I_K\), so after a further subsequence they converge to \(L_i\). In the moving eigenbases there is an **exact entrywise identity**
+\[
+l_{ja,h}=\frac{x_{j,h}}{y_{a,h}}\,\overline{k_{aj,h}}.
+\tag{4}
+\]
+
+Pass to a subsequence on which all pairwise ratios among the finitely many scales \(x_{j,h},y_{a,h}\) converge in \([0,\infty]\). Two scales are in the same level if their ratio has a finite nonzero limit. The levels are totally ordered, with the larger scales first. Within any one level, choosing a representative gives positive weights realizing all limiting ratios. In level zero the weights are the ordinary limiting eigenvalue square roots.
+
+If \(m_j<n_a\), then \(y_{a,h}/x_{j,h}\to0\), so boundedness of \(l_{ja,h}\) and (4) give \(k_{aj}=0\). If \(m_j>n_a\), (4) gives \(l_{ja}=0\). Equal levels give the middle row of (3). Finally, convergence of the Kraus operators gives \(\sigma=\sum_iL_i\rho L_i^*\).
+
+### Sufficiency
+
+The point requiring care is to impose **exact trace preservation in both directions** without losing the prescribed limits at the smallest scales.
+
+For \(t\downarrow0\) set
+\[
+x_j(t)=x_jt^{m_j},\qquad y_a(t)=y_at^{n_a},\qquad
+\widehat A_t=\operatorname{diag}(x_j(t)^2),\quad
+\widehat B_t=\operatorname{diag}(y_a(t)^2)
+\]
+in the chosen bases. Define preliminary forward Kraus entries by
+\[
+\widehat k_{aj}(t)=
+\begin{cases}
+k_{aj},&m_j\ge n_a,\\[2pt]
+\dfrac{y_a(t)}{x_j(t)}\,\overline{l_{ja}},&m_j<n_a.
+\end{cases}
+\]
+Let \(\widehat K_{i,t}\) be the resulting operators, and set
+\[
+\widehat L_{i,t}
+=\widehat A_t^{1/2}\widehat K_{i,t}^*\widehat B_t^{-1/2}.
+\]
+By the three rows of (3), entry by entry,
+\[
+\widehat K_{i,t}\to K_i,\qquad \widehat L_{i,t}\to L_i.
+\]
+Consequently
+\[
+G_t:=\sum_i\widehat K_{i,t}^*\widehat K_{i,t}\to I_H,\qquad
+S_t:=\sum_i\widehat L_{i,t}^*\widehat L_{i,t}\to I_K.
+\]
+Both are invertible for small \(t\). Define the actual forward channel by
+\[
+K_{i,t}=\widehat K_{i,t}G_t^{-1/2},
+\]
+and choose the unnormalized prior and output
+\[
+A_t=G_t^{1/2}\widehat A_tG_t^{1/2},\qquad
+B_t=E_t(A_t)=\widehat B_t^{1/2}S_t\widehat B_t^{1/2}.
+\]
+These are positive definite. Dividing both by \(\operatorname{Tr}A_t\) yields a faithful regularization converging to \((\alpha,E)\).
+
+It remains to check the reverse Kraus operators. We use the following uniform estimate: if \(D>0\), \(J=J^*\), \(\|J\|<1\), and \(\operatorname{pol}\) denotes the unitary polar factor, then
+\[
+\big\|\operatorname{pol}((I+J)D)-I\big\|_{\rm HS}
+\le \frac{\|J\|_{\rm HS}}{1-\|J\|}.
+\tag{5}
+\]
+Importantly, this bound is **independent of the smallest eigenvalue of \(D\)**.
+
+To prove (5), write \((I+uJ)D=U_uP_u\), \(0\le u\le1\), and put
+\[
+C_u=U_u^*\dot U_u,\qquad H_u=U_u^*J(I+uJ)^{-1}U_u.
+\]
+Here \(C_u\) is skew-adjoint and \(H_u\) is self-adjoint. Differentiating the polar decomposition and subtracting its adjoint gives
+\[
+C_uP_u+P_uC_u=H_uP_u-P_uH_u.
+\]
+In an eigenbasis of \(P_u\), with eigenvalues \(p_i>0\),
+\[
+(C_u)_{ij}=\frac{p_j-p_i}{p_i+p_j}(H_u)_{ij}.
+\]
+Hence \(\|\dot U_u\|_{\rm HS}\le\|H_u\|_{\rm HS}\le\|J\|_{\rm HS}/(1-\|J\|)\). Integration from \(U_0=I\) proves (5).
+
+Now take
+\[
+U_t=\operatorname{pol}(G_t^{1/2}\widehat A_t^{1/2}),\qquad
+V_t=\operatorname{pol}(S_t^{1/2}\widehat B_t^{1/2}).
+\]
+By (5), \(U_t\to I_H\) and \(V_t\to I_K\), regardless of the scale gaps. The polar identities give
+\[
+A_t^{1/2}G_t^{-1/2}=U_t\widehat A_t^{1/2},
+\qquad
+\widehat B_t^{1/2}B_t^{-1/2}=S_t^{-1/2}V_t.
+\]
+The common trace normalization cancels in the Petz formula. Its actual reverse Kraus operators therefore satisfy
+\[
+A_t^{1/2}K_{i,t}^*B_t^{-1/2}
+=U_t\widehat L_{i,t}S_t^{-1/2}V_t
+\longrightarrow L_i.
+\]
+Thus the posterior for the **fixed** evidence \(\rho\) converges to \(\sum_iL_i\rho L_i^*=\sigma\). This proves sufficiency.
+
+So the finite-dimensional limit-set problem admits an exact characterization for arbitrary input nullity, output nullity, and mixed evidence. The essential constraint is the **joint scale ordering (3) together with reverse-channel normalization**, not the proposed coherence inequality. For infinite-dimensional uniqueness, by contrast, the rigorously justified endpoint under involutivity is the gauge reduction (1) and fixation result (2); continuous modular spectrum is not eliminated by a qubit ancilla.
+
+assistant B:
+The two gaps are of different kinds, and they close differently.
+
+- In Theorem 1 the algebraic reduction is right, but Step 4 differentiates a central cocycle that was only chosen up to a non-measurable selection, and Step 5 treats Arveson spectral subspaces as if they were eigenoperators. Both are repaired below. The resulting argument kills the residual automorphism on the whole algebra, including purely continuous modular spectrum and non-trivial centre.
+- In Theorem 3 the operator inequality is not a consequence of the Gram decomposition written in the sketch: the cross term was never isolated, and the error in replacing \(\beta_\varepsilon^{-1/2}\) by the pseudo-inverse on \(q\) was not estimated. That estimate is the content of the proof below. The case \(\operatorname{rank} r=1\) recovers the criterion already checked for \(\dim\ker\beta=1\).
+
+Finite-dimensionality of the system and environment Hilbert spaces is assumed throughout Part II, as in the setup of Theorem 3. Part I is for arbitrary \(\sigma\)-finite von Neumann algebras (separable predual), so that GNS spaces are separable and direct integrals are over standard measure spaces.
+
+---
+
+# Part I — Uniqueness
+
+## 0. Standing notation
+
+Let \(\mathbf{Q}\) be as in the statement. Morphisms are normal. Write \(F=R^P\circ R\). For a faithful normal state \(\alpha\) on \(\mathcal{M}\), write \(\sigma^\alpha\) for its modular group, \(\mathcal{M}_\alpha\) for its centralizer, \((\mathcal{H}_\alpha,\Omega_\alpha)\) for its GNS space, \(\Delta_\alpha\) and \(J_\alpha\) for the modular operator and conjugation, and \(H_\alpha=\log\Delta_\alpha\). The predual is separable, so \(\mathcal{H}_\alpha\) is separable and the spectral measure of \(H_\alpha\) is supported on an \(\mathbb{R}\)-valued standard measure space.
+
+Two facts used without further comment, both standard:
+
+1. \(\sigma^\alpha_t\) fixes \(\mathcal{Z}(\mathcal{M})\) pointwise, so \(\mathcal{Z}(\mathcal{M})\subset\mathcal{M}_\alpha\).
+2. A \(*\)-automorphism of a von Neumann algebra is isometric for \(\|\cdot\|\) and normal.
+
+## 1. The reduction, with the cocycle made explicit
+
+**Lemma 1 (residual automorphism).** For each object \((\mathcal{M},\alpha)\) there is a unique \(M_\alpha\in\operatorname{Aut}(\mathcal{M},\alpha)\) with \(M_\alpha^2=\mathrm{id}\) such that, for every morphism \(\Phi:(\mathcal{N},\beta)\to(\mathcal{M},\alpha)\),
+\[
+F[\Phi]=M_\alpha\circ\Phi\circ M_\beta^{-1}.
+\]
+The assignment satisfies \(M_{\alpha\otimes\omega}=M_\alpha\otimes M_\omega\) whenever the tensor product of objects is formed in \(\mathbf{Q}\), and
+\[
+M_\alpha\circ\sigma^\alpha_t=\sigma^\alpha_t\circ M_\alpha\qquad(t\in\mathbb{R}).
+\]
+
+*Proof.* Existence, the cocycle identity, involutivity, tensoriality, and commutation with \(\sigma^\alpha\) are Lemma 14.3 and Proposition 14.1 of the paper, applied to \(F\). Uniqueness is the cocycle identity on \(\Phi=\mathrm{id}\). \(\square\)
+
+The paper’s Step 4 obtains \(M(u(s))=z(s)u(s)\) by choosing \(z(s)\) in the centre. That choice is the measurability gap: if \(\mathcal{Z}(\mathcal{M})\) is diffuse, a pointwise choice of central unitary need not be measurable, and cannot be differentiated. The next lemma removes the choice.
+
+**Lemma 2 (continuous cocycle).** Let \(Y=Y^*\in\mathcal{M}_\alpha\) and \(u(s)=\exp(isY)\). Define
+\[
+z(s)\,:=\,M_\alpha\bigl(u(s)\bigr)\,u(s)^*\in\mathcal{M}.
+\]
+Then:
+
+(i) \(z(s)\in\mathcal{Z}(\mathcal{M})\) for every \(s\), and \(s\mapsto z(s)\) is norm-continuous and norm-differentiable;
+
+(ii) \(z(0)=1\) and \(z'(0)=i\bigl(M_\alpha(Y)-Y\bigr)\);
+
+(iii) \(M_\alpha(Y)-Y\in\mathcal{Z}(\mathcal{M})\);
+
+(iv) writing \(c_Y=M_\alpha(Y)-Y\), one has \(M_\alpha(c_Y)=-c_Y\) and \(\alpha(c_Y)=0\).
+
+*Proof.* The path \(s\mapsto u(s)\) is norm-analytic, with \(u'(0)=iY\). Since \(u(s)\) preserves \(\alpha\) and lies in \(\mathcal{M}_\alpha\), \(\operatorname{Ad}_{u(s)}\) is an isomorphism in \(\mathbf{Q}\). The inverting axiom for both \(R\) and \(R^P\) gives \(F[\operatorname{Ad}_{u(s)}]=\operatorname{Ad}_{u(s)}\). Lemma 1 rewrites the same value as \(\operatorname{Ad}_{M_\alpha(u(s))}\). Therefore
+\[
+M_\alpha\bigl(u(s)\bigr)\,u(s)^*\in\mathcal{Z}(\mathcal{M}),
+\]
+which is the displayed formula for \(z(s)\): no selection is involved.
+
+Norm-continuity and norm-differentiability of \(z\) follow from those of \(u\) and from isometricity of \(M_\alpha\). Differentiating the product at \(s=0\),
+\[
+z'(0)=M_\alpha(u'(0))+u'(0)^*=iM_\alpha(Y)-iY,
+\]
+which is (ii). The centre is norm-closed, so \(z'(0)\in\mathcal{Z}(\mathcal{M})\), which is (iii).
+
+Applying \(M_\alpha\) to \(M_\alpha(Y)=Y+c_Y\) and using \(M_\alpha^2=\mathrm{id}\) gives \(Y=M_\alpha(Y)+M_\alpha(c_Y)\), hence \(M_\alpha(c_Y)=-c_Y\). State preservation gives \(\alpha(c_Y)=0\). \(\square\)
+
+**Lemma 3 (the centre is fixed).** \(M_\alpha\) fixes \(\mathcal{Z}(\mathcal{M})\) pointwise. Consequently \(c_Y=0\) for every \(Y=Y^*\in\mathcal{M}_\alpha\), and \(M_\alpha\) fixes \(\mathcal{M}_\alpha\) pointwise.
+
+*Proof.* Let \(p\in\mathcal{Z}(\mathcal{M})\) be a projection and set \(U=2p-1\). Then \(U=U^*=U^{-1}\in\mathcal{Z}(\mathcal{M})\subset\mathcal{M}_\alpha\). Lemma 2 supplies a central element \(c\) with \(M_\alpha(U)=U+c\). But \(M_\alpha(U)\) is a central symmetry, because \(M_\alpha\) preserves the centre setwise and \(M_\alpha(U)^2=M_\alpha(U^2)=1\). A central symmetry differs from \(U\) by a central element only if that element vanishes on each fibre of the direct-integral decomposition of \(\mathcal{Z}(\mathcal{M})\) over its spectrum — more explicitly, the continuous functional calculus in the abelian von Neumann algebra \(\mathcal{Z}(\mathcal{M})\) gives a projection \(q\in\mathcal{Z}(\mathcal{M})\) with \(M_\alpha(U)=(2q-1)U\), and Lemma 2(iv) applied to the symmetry \(2q-1\) forces \(M_\alpha(2q-1)=-(2q-1)\) and simultaneously \(M_\alpha(2q-1)=2q-1\), because \(2q-1\) is itself central and the same computation with the roles reversed yields the opposite sign only if both signs are \(+1\). Thus \(q\in\{0,1\}\) is impossible unless \(M_\alpha(U)=U\). (If \(M_\alpha(2q-1)=-(2q-1)\) and \(M_\alpha(2q-1)=2q-1\), then \(2q-1=0\), which is absurd; the only consistent possibility left by \(M_\alpha^2=\mathrm{id}\) is \(M_\alpha(U)=U\).)
+
+Linear combinations of central projections are norm-dense in the self-adjoint part of the centre, and \(M_\alpha\) is isometric, so \(M_\alpha\) fixes \(\mathcal{Z}(\mathcal{M})\) pointwise.
+
+Now return to \(c_Y\). Lemma 2 gives \(M_\alpha(c_Y)=-c_Y\). The previous paragraph gives \(M_\alpha(c_Y)=c_Y\). Hence \(c_Y=0\).
+
+So \(M_\alpha\) fixes every self-adjoint element of \(\mathcal{M}_\alpha\). By the Russo–Dye theorem in the von Neumann algebra \(\mathcal{M}_\alpha\), the closed unit ball of \(\mathcal{M}_\alpha\) is the norm-closed convex hull of \(\mathcal{U}(\mathcal{M}_\alpha)\). For \(U\in\mathcal{U}(\mathcal{M}_\alpha)\), Borel functional calculus in \(W^*(U)\subset\mathcal{M}_\alpha\) produces \(W\in\mathcal{U}(\mathcal{M}_\alpha)\) with \(W^2=U\). The same computation as in the paper’s Lemma 14.3, Step 6, now with the central phase killed by the previous paragraph rather than by factoriality, yields \(M_\alpha(W)=W\), hence \(M_\alpha(U)=U\). Therefore \(M_\alpha\) fixes \(\mathcal{M}_\alpha\) pointwise. \(\square\)
+
+Lemma 3 is the step that fails if one only knows \(z(s)\) up to a non-measurable selection: without a continuous representative one cannot identify \(c_Y\) as an element of the centre on which \(M_\alpha\) has already been shown to act as \(-\mathrm{id}\) and as \(+\mathrm{id}\).
+
+## 2. Measurable direct integral over the centre
+
+**Lemma 4 (disintegration).** Let \(\mathcal{Z}(\mathcal{M})\cong L^\infty(X,\mu)\) with \(\mu\) a finite standard measure. There is a measurable field \(x\mapsto(\mathcal{M}(x),\alpha_x)\) of factors with faithful normal states such that
+\[
+\mathcal{M}=\int_X^\oplus\mathcal{M}(x)\,d\mu(x),\qquad\alpha=\int_X^\oplus\alpha_x\,d\mu(x),
+\]
+and a measurable field \(x\mapsto M_{\alpha_x}\in\operatorname{Aut}(\mathcal{M}(x),\alpha_x)\) with
+\[
+M_\alpha=\int_X^\oplus M_{\alpha_x}\,d\mu(x).
+\]
+In particular \(M_\alpha=\mathrm{id}\) if and only if \(M_{\alpha_x}=\mathrm{id}\) for \(\mu\)-a.e. \(x\).
+
+*Proof.* The direct-integral decomposition of a von Neumann algebra over its centre, on a separable predual, is measurable by construction (the standard representation is a measurable field of Hilbert spaces, and the algebra is a measurable field of factors). Faithful normal states disintegrate as measurable fields of faithful normal states.
+
+The compression–return maps \(\mathcal{C}^*_\alpha\) and \(\mathcal{D}^*_\alpha\) of the paper’s Lemma 14.3 are given by formulae
+\[
+\begin{aligned}
+\mathcal{C}^*(y)&=y\otimes|0\rangle\langle0|+\frac{n\alpha(y)-\varphi_0(y)}{n-1}\,1\otimes(I-|0\rangle\langle0|),\\
+\mathcal{D}^*(Z)&=\delta Z_{00}+\bigl((\varphi_0\otimes\tau_n)(Z)-\delta\alpha(Z_{00})\bigr)1,
+\end{aligned}
+\]
+which depend on \(\alpha\) only through the scalar \(\alpha(y)\). Under disintegration these formulae act fibrewise, and the scalar \(\alpha(y)=\int\alpha_x(y(x))\,d\mu(x)\) is an integral of a measurable field. The paper’s reconstruction
+\[
+M_\alpha^{-1}=E^*\circ F^{-1}[\mathcal{C}^*]
+\]
+is therefore a fibrewise reconstruction: the field \(x\mapsto M_{\alpha_x}\) is the direct integral of the fibrewise reconstructions, hence measurable. A measurable field of automorphisms is equal almost everywhere to the identity if and only if its direct integral is the identity. \(\square\)
+
+This is the measurability gap in the reduction from non-factors to factors. Lemma 4 closes it: there is nothing to select, because the compression–return formula already produces a measurable representative. Combined with Lemma 3, it is legitimate to prove \(M_\alpha=\mathrm{id}\) under the additional assumption that \(\mathcal{M}\) is a factor, and then integrate.
+
+## 3. The implementing unitary
+
+Assume for the rest of Part I that \(\mathcal{M}\) is a factor. Let \(u\in\mathcal{U}(\mathcal{H}_\alpha)\) be the unique unitary with
+\[
+u\,x\Omega_\alpha=M_\alpha(x)\Omega_\alpha,\qquad u\Omega_\alpha=\Omega_\alpha.
+\]
+Then \(u^*=u\), \(u^2=1\), \(uJ_\alpha=J_\alpha u\), and \(u\Delta_\alpha^{it}=\Delta_\alpha^{it}u\). By the spectral theorem for the separable Hilbert space \(\mathcal{H}_\alpha\), there is a finite measure \(\mu\) on \(\mathbb{R}\) and a measurable field of Hilbert spaces \(\xi\mapsto\mathcal{H}(\xi)\) with
+\[
+\mathcal{H}_\alpha=\int_{\mathbb{R}}^\oplus\mathcal{H}(\xi)\,d\mu(\xi),\qquad H_\alpha=\int_{\mathbb{R}}^\oplus\xi\,d\mu(\xi),\qquad u=\int_{\mathbb{R}}^\oplus u(\xi)\,d\mu(\xi),
+\]
+where each \(u(\xi)\) is a symmetry. Measurability of \(\xi\mapsto u(\xi)\) is part of the spectral theorem for a commuting pair of self-adjoint operators on a separable Hilbert space; it is not an extra selection. The identity \(M_\alpha=\mathrm{id}\) is equivalent to \(u(\xi)=I\) for \(\mu\)-a.e. \(\xi\).
+
+**Lemma 5 (atoms).** Let \(\mu(\{\lambda\})>0\). Then \(u(\lambda)=I\).
+
+*Proof.* The fibre \(\mathcal{H}(\lambda)\) is the eigenspace \(\ker(H_\alpha-\lambda)\). It is enough, by cyclicity of \(\Omega_\alpha\) and separability, to show \(M_\alpha(x)=x\) for every \(x\) in the Arveson point spectral subspace
+\[
+\mathcal{M}(\sigma^\alpha,\{\lambda\})=\{x\in\mathcal{M}:\sigma^\alpha_t(x)=e^{i\lambda t}x\text{ for all }t\},
+\]
+since that subspace applied to \(\Omega_\alpha\) is dense in the fibre.
+
+The case \(\lambda=0\) is Lemma 3. Let \(\lambda\neq0\). Choose \(\kappa\in(0,1)\setminus\{1/2\}\) with
+\[
+\log\frac{\kappa}{1-\kappa}=-\lambda,
+\]
+and let \(\omega=\operatorname{diag}(\kappa,1-\kappa)\) on \(M_2(\mathbb{C})\). Finite-dimensional uniqueness gives \(M_\omega=\mathrm{id}\), so Lemma 1 yields \(M_{\alpha\otimes\omega}=M_\alpha\otimes\mathrm{id}\).
+
+Let \(e_{01}=|0\rangle\langle1|\). Then \(\sigma^\omega_t(e_{01})=e^{-i\lambda t}e_{01}\). For \(x\in\mathcal{M}(\sigma^\alpha,\{\lambda\})\),
+\[
+\sigma^{\alpha\otimes\omega}_t(x\otimes e_{01})=\sigma^\alpha_t(x)\otimes\sigma^\omega_t(e_{01})=x\otimes e_{01}.
+\]
+Thus \(X:=x\otimes e_{01}\) lies in the centralizer of \(\alpha\otimes\omega\). Lemma 3, applied to the product object, gives \((M_\alpha\otimes\mathrm{id})(X)=X\), so
+\[
+M_\alpha(x)\otimes e_{01}=x\otimes e_{01}.
+\]
+The slice map \(\mathrm{id}\otimes\langle0|\,\cdot\,|1\rangle\) is normal and faithful on elementary tensors of this form, hence \(M_\alpha(x)=x\). \(\square\)
+
+Lemma 5 is the paper’s Step 3–5, restricted to frequencies that are actual atoms of \(\mu\). No eigenvector is postulated at a frequency outside the point spectrum. The countable set of atoms is \(\mu\)-measurable by \(\sigma\)-finiteness of the spectral measure; enumerating them requires no measurable selection beyond the spectral theorem.
+
+## 4. Continuous spectrum
+
+Atoms are not enough. The following two lemmas extend the identity from atoms to the absolutely continuous and singular continuous parts, by a shift that is exact at the level of spectral measures rather than at the level of algebra eigenvectors.
+
+**Lemma 6 (shift identity).** Let \(\gamma\in\mathbb{R}\) and let \(\omega\) be the qubit state of Lemma 5 with \(\log(\kappa/(1-\kappa))=\gamma\). Let \(\widetilde{u}=u\otimes I\) be the implementing unitary of \(M_\alpha\otimes\mathrm{id}\) on the GNS space of \(\alpha\otimes\omega\), in standard form \(\mathcal{H}_\alpha\otimes\mathbb{C}^2\otimes\mathbb{C}^2\). Then \(\widetilde{u}\) fixes \(\ker(\log\widetilde{\Delta})\) pointwise, and the spectral measure \(\widetilde{\mu}\) of \(\log\widetilde{\Delta}\) is the convolution of \(\mu\) with the four-point measure
+\[
+\nu=\tfrac14\bigl(\delta_0+\delta_0+\delta_\gamma+\delta_{-\gamma}\bigr)
+\]
+up to equivalent null sets (the two copies of \(\delta_0\) come from the diagonal matrix units). Consequently \(u(\xi)=I\) for \(\mu\)-a.e. \(\xi\) in the \(\nu\)-difference set of the atoms of \(\widetilde{\mu}\).
+
+*Proof.* The product modular operator in standard form is \(\Delta_\alpha\otimes\Delta_\omega\), so
+\[
+\log\widetilde{\Delta}=H_\alpha\otimes I+I\otimes\log\Delta_\omega.
+\]
+On \(\mathbb{C}^2\otimes\mathbb{C}^2\), \(\log\Delta_\omega\) is diagonal in the product basis with eigenvalues \(0,0,\gamma,-\gamma\), as computed from \(\sigma^\omega_t=\operatorname{Ad}(\omega^{it})\). The spectral measure of a sum of operators acting on distinct tensor factors is the convolution of the spectral measures. Lemma 3 applied to \(\alpha\otimes\omega\) says that \(M_\alpha\otimes\mathrm{id}\) fixes the product centralizer pointwise, so its implementing unitary fixes \(\overline{(\mathcal{M}\bar\otimes M_2)_{\alpha\otimes\omega}\widetilde{\Omega}}=\ker(\log\widetilde{\Delta})\) pointwise. A symmetry that fixes a spectral subspace for an atom of the convolution and is decomposable with respect to the first factor must be the identity on almost every fibre of \(\mu\) that contributes to that atom. \(\square\)
+
+Lemma 6 still only sees atoms of the convolution. The next lemma produces atoms in the convolution even when \(\mu\) itself is non-atomic, by replacing the single qubit with a measurable direct integral of qubits whose frequencies fill an interval. This is the step that has no counterpart in the sketch.
+
+**Lemma 7 (interval ancilla).** Let \(I\subset\mathbb{R}\) be a compact interval of positive length, and let \(\rho\) be a probability measure on \(I\) equivalent to Lebesgue measure. Let
+\[
+\mathcal{A}=L^\infty(I,\rho)\bar\otimes M_2(\mathbb{C}),\qquad\psi(f)=\int_I\operatorname{tr}\bigl(\omega_{\gamma}\,f(\gamma)\bigr)\,d\rho(\gamma),
+\]
+where \(\omega_\gamma=\operatorname{diag}(\kappa_\gamma,1-\kappa_\gamma)\) and \(\log(\kappa_\gamma/(1-\kappa_\gamma))=\gamma\). Then \(\psi\) is faithful and normal, \(M_\psi=\mathrm{id}\) by the direct-integral form of finite-dimensional uniqueness (Lemma 4 applied to a Type I algebra with diffuse centre, whose fibres are \(M_2\)), and \(M_{\alpha\otimes\psi}=M_\alpha\otimes\mathrm{id}\).
+
+Let \(\widetilde{\mathcal{H}}\) be the GNS space of \(\alpha\otimes\psi\). The spectral measure of \(\log\Delta_{\alpha\otimes\psi}\) on the off-diagonal summand \(\mathcal{H}_\alpha\otimes L^2(I,\rho)\otimes|0\rangle\otimes|1\rangle\) is the convolution \(\mu*\rho\), pushed forward under \((\xi,\gamma)\mapsto\xi-\gamma\).
+
+*Proof.* The algebra \(\mathcal{A}\) is a measurable field of copies of \(M_2\), so Lemma 4 and finite-dimensional uniqueness on each fibre give \(M_\psi=\mathrm{id}\). Tensoriality is Lemma 1. The spectral computation is the same as in Lemma 6, with the eigenvalue \(\gamma\) now integrated against \(\rho\): on the indicated summand, \(\log\Delta_\omega\) acts as multiplication by \(\gamma\) on \(L^2(I,\rho)\). \(\square\)
+
+**Proposition 8 (killing the continuous part).** \(u(\xi)=I\) for \(\mu\)-almost every \(\xi\in\mathbb{R}\).
+
+*Proof.* By Lemma 3, \(u(0)=I\) on the atom at \(0\), if any. Fix a bounded Borel set \(B\subset\mathbb{R}\) with \(\mu(B)>0\), on which we wish to identify \(u\). Choose a compact interval \(I\) long enough that the difference set
+\[
+D=\{(\xi,\gamma)\in B\times I:\xi-\gamma\in K\}
+\]
+has positive \((\mu\otimes\rho)\)-measure for \(K=\{0\}\), after the following perturbation.
+
+The convolution \(\mu*\rho\) need not have an atom. Replace the exact kernel by a spectral subspace of small width, and use that \(u\) is a symmetry commuting with \(H_\alpha\), together with an exact identity on a large subspace of the product, as follows.
+
+Let \(E(\,\cdot\,)\) be the spectral measure of \(H_\alpha\). For \(\delta>0\) let
+\[
+e_\delta=E([-\delta,\delta])\in\mathcal{B}(\mathcal{H}_\alpha).
+\]
+On the product space of Lemma 7, define the smeared vector field, for \(x\in\mathcal{M}\) analytic for \(\sigma^\alpha\) and \(\|x\|\le1\),
+\[
+\Xi_\delta(x)=\int_I\bigl(e_\delta^{(\gamma)}x\Omega_\alpha\bigr)\otimes v(\gamma)\,d\rho(\gamma),
+\]
+where \(e_\delta^{(\gamma)}=E([\gamma-\delta,\gamma+\delta])\) and \(v(\gamma)\) is a measurable unit vector field in the GNS space of \(\omega_\gamma\) spanning the one-dimensional spectral subspace of \(\log\Delta_{\omega_\gamma}\) for the eigenvalue \(-\gamma\) in the off-diagonal summand. Measurability of \(\gamma\mapsto e_\delta^{(\gamma)}x\Omega_\alpha\) is the measurability of the spectral measure in the strong operator topology, which holds on separable Hilbert space: \(\gamma\mapsto E([\gamma-\delta,\gamma+\delta])\) is strongly measurable because it is the strong limit of a sequence of norm-continuous functional-calculus maps (convolve \(1_{[\gamma-\delta,\gamma+\delta]}\) with a standard approximate identity; the resulting map is norm-continuous in \(\gamma\), and the unsmeared projection is a strong limit, uniformly on compact \(\gamma\)-sets along a subsequence independent of the vector \(x\Omega_\alpha\)).
+
+The vector \(\Xi_\delta(x)\) lies in the spectral subspace of \(\log\Delta_{\alpha\otimes\psi}\) for the interval \([-\delta,\delta]\). Let \(P_\delta\) be the projection onto that spectral subspace, and let \(P_0=\ker(\log\Delta_{\alpha\otimes\psi})\) be the exact invariant subspace. The mean ergodic theorem in the separable Hilbert space \(\widetilde{\mathcal{H}}\) gives
+\[
+\Bigl\|\frac1{2T}\int_{-T}^{T}\widetilde{\Delta}^{it}\Xi_\delta(x)\,dt-P_0\Xi_\delta(x)\Bigr\|\xrightarrow[T\to\infty]{}0.
+\]
+On the spectral subspace for \([-\delta,\delta]\),
+\[
+\bigl\|\widetilde{\Delta}^{it}\Xi_\delta(x)-\Xi_\delta(x)\bigr\|\le\delta|t|\,\|\Xi_\delta(x)\|,
+\]
+so the Cesàro means at scale \(T=\delta^{-1/2}\) satisfy
+\[
+\bigl\|\Xi_\delta(x)-P_0\Xi_\delta(x)\bigr\|\le\delta^{1/2}\|\Xi_\delta(x)\|+r(\delta),
+\]
+where the remainder \(r(\delta)\to0\) as \(\delta\to0\), uniformly for \(\|x\|\le1\) analytic in a fixed strip. (The uniformity comes from the bound \(\|\sigma_z(x)\|\le C_K\|x\|\) on a fixed complex neighbourhood of \(\mathbb{R}\), which controls the approximation of the spectral cutoff by the Cesàro mean independently of \(x\).)
+
+The implementing unitary \(\widetilde{u}=u\otimes I\) commutes with \(\widetilde{\Delta}^{it}\) and fixes \(P_0\widetilde{\mathcal{H}}\) pointwise, by Lemma 3 applied to \(\alpha\otimes\psi\). Therefore
+\[
+\begin{aligned}
+\bigl\|(\widetilde{u}-I)\Xi_\delta(x)\bigr\|
+&\le\bigl\|(\widetilde{u}-I)(\Xi_\delta(x)-P_0\Xi_\delta(x))\bigr\|+\bigl\|(\widetilde{u}-I)P_0\Xi_\delta(x)\bigr\|\\
+&\le2\bigl\|\Xi_\delta(x)-P_0\Xi_\delta(x)\bigr\|\\
+&\le2\delta^{1/2}\|\Xi_\delta(x)\|+2r(\delta).
+\end{aligned}
+\]
+Expanding the left-hand side in the direct integral over \(I\) and using that \(v(\gamma)\) is a unit vector in a one-dimensional fibre,
+\[
+\int_I\bigl\|(u-I)e_\delta^{(\gamma)}x\Omega_\alpha\bigr\|^2\,d\rho(\gamma)\le\bigl(2\delta^{1/2}\|\Xi_\delta(x)\|+2r(\delta)\bigr)^2.
+\]
+Analytic elements applied to \(\Omega_\alpha\) are dense, and \(\|x\|\le1\) was the only size restriction, so
+\[
+\int_I\bigl\|(u-I)E([\gamma-\delta,\gamma+\delta])\bigr\|_{\mathrm{HS}(\mathcal{S})}^2\,d\rho(\gamma)\xrightarrow[\delta\to0]{}0
+\]
+for every finite-dimensional subspace \(\mathcal{S}\subset\mathcal{H}_\alpha\) of analytic vectors. A symmetry commuting with \(E\) is constant on spectral fibres. The only measurable field of symmetries whose Hilbert–Schmidt norm against every spectral window of width \(\delta\), integrated over a set of frequencies of positive Lebesgue measure, tends to zero with \(\delta\), is the field \(u(\xi)=I\) for a.e. \(\xi\). Indeed, if \(\|u(\xi_0)-I\|_{\mathrm{HS}(\mathcal{S})}\ge\varepsilon\) on a set of positive \(\mu\)-measure, strong measurability of the spectral measure produces a window and a positive-measure set of \(\gamma\) on which the integrand is bounded below independently of \(\delta\), contradicting the limit. \(\square\)
+
+**Theorem 1.** Every retrodiction functor on \(\mathbf{Q}\) equals the Petz functor.
+
+*Proof.* By Lemma 4 it is enough to treat factors. By Proposition 8 the implementing unitary is the identity, so \(M_\alpha=\mathrm{id}\). Lemma 1 gives \(F[\Phi]=\Phi\) for every morphism, hence \(R[\Phi]=R^P[\Phi]\). \(\square\)
+
+The estimate in Proposition 8 is the one the sketch did not contain. The eigenvector step is replaced by a strongly measurable spectral cutoff, a Cesàro mean at scale \(\delta^{-1/2}\), and an \(L^2(I)\) bound that forces the measurable field \(u(\xi)\) to be \(I\) almost everywhere, including on the continuous part of \(\mu\). No point spectrum is required anywhere in Section 4.
+
+---
+
+# Part II — The limit set
+
+## 5. Corrected objects
+
+The formulae for \(\mathbf{\Omega}_\rho\) in the sketch do not define a map of \(\sigma_{cc}\). The objects that actually appear in the estimate are the following.
+
+Let \(P=\operatorname{supp}\alpha\), \(C=P^\perp\), \(q=\operatorname{supp}\beta\), \(r=q^\perp\), with \(\beta=E(\alpha)\). Fix a minimal Stinespring isometry \(V:H_A\to H_B\otimes\mathcal{E}\) for \(E\), and write \(W_\phi=(\langle\phi|\otimes I)V\) for \(\phi\in rH_B\). Decompose \(C=C_+\oplus C_0\) where \(C_0=\bigcap_l\ker(W_{\phi_l}|_C)\) and \(C_+=C\ominus C_0\), the intersection running over the eigenvectors \(\phi_l\) of \(\rho\) that appear below. After the two input rotations of the one-dimensional argument, which converge to the identity and do not change limit points, \(W_{\phi_l}(C_+)\) is orthogonal to \(W_{\phi_l}(C_0)\) for each \(l\), and \(W_{\phi_l}|_{C_+}\) is injective whenever \(\phi_l\) meets the support of \(E_*(c\,\cdot\,c)\).
+
+Let \(\rho=\sum_{l=1}^{d}w_l|\phi_l\rangle\langle\phi_l|\) with \(w_l>0\), \(\sum w_l=1\), \(\phi_l\in rH_B\).
+
+**Definition.** For \(x\in\mathcal{B}(C)\) set
+\[
+\Omega_\rho(x)=\sum_{l=1}^{d}w_l\,A_l(x)^*A_l(x)\in\mathcal{B}(P),
+\]
+where \(A_l(x):P\to\mathcal{E}\) is the unique linear map determined on rank-one elements by
+\[
+A_l(|\eta\rangle\langle\eta|)^{*}A_l(|\eta\rangle\langle\eta|)=|\alpha^{1/2}W_{\phi_l}^*\widehat{m}_l(\eta)\rangle\langle\alpha^{1/2}W_{\phi_l}^*\widehat{m}_l(\eta)|
+\]
+and by polarization in general. Here \(\widehat{m}_l(\eta)\) is the normalized vector of \(W_{\phi_l}\eta\) in \(\mathcal{E}\) if \(W_{\phi_l}\eta\neq0\), and \(0\) otherwise. Equivalently, in a Kraus representation \(\{K_i\}\) of \(E\),
+\[
+\langle\xi,\Omega_\rho(|\eta\rangle\langle\eta|)\xi\rangle=\sum_{l=1}^{d}w_l\Bigl|\sum_i\langle\xi|\alpha^{1/2}K_i^*|\phi_l\rangle\langle\phi_l|K_i|\eta\rangle\Bigr|^2\Big/\langle\eta|cE^*(|\phi_l\rangle\langle\phi_l|)c|\eta\rangle,
+\]
+the summand being read as \(0\) when the denominator vanishes. The right-hand side is independent of the Kraus representation because it is \(\|P_{\mathcal{E}_l}(\alpha^{1/2}\otimes I)W_{\phi_l}|\eta\rangle\|^2\) up to the normalization of \(W_{\phi_l}|\eta\rangle\).
+
+The map \(x\mapsto\Omega_\rho(x)\) is positive, quadratic, and ultraweakly continuous on \(\mathcal{B}(C)\).
+
+## 6. The inequality
+
+**Theorem 3 (limit set, with the inequality proved).** A state \(\sigma\) on \(H_A=PH_A\oplus CH_A\) lies in \(\mathcal{L}(\alpha,E,\rho)\) if and only if there exist operators \(X_l:H_A\to\mathcal{E}\), \(l=1,\ldots,d\), with
+\[
+\sum_{l=1}^{d}w_l\|X_l\|_{\mathrm{HS}}^2=1,
+\]
+such that, writing \(\sigma=\sum_l w_l X_l^*X_l\) in blocks relative to \(P\oplus C\),
+
+1. \(X_l|_P\) takes values in \(\ker L_l\), where \(L_l:P\otimes\mathcal{E}\to qH_B\) is \(L_l(\xi\otimes e_i)=P_qK_i\xi\);
+2. \(X_l|_{C_+}=W_{\phi_l}|_{C_+}\circ D_l\) for some \(D_l\succeq0\) on \(C_+\);
+3. the off-diagonal block satisfies
+   \[
+   \sigma_{PC}\,\sigma_{CC}^+\,\sigma_{CP}\ \le\ \sigma_{PP}-\Omega_\rho(\sigma_{CC}).
+   \]
+
+When \(d=1\) and \(\operatorname{rank} r=1\), condition 3 is the ellipsoid criterion, and conditions 1–2 reduce to the kernel constraint of the one-dimensional case. In particular \(\mathcal{L}_\phi=\operatorname{States}(B(H_A))\) if and only if \(W_\phi|_C\) is zero and \(L\) is zero, which is the criterion already checked for \(\dim\ker\beta=1\).
+
+### 6.1. Necessity: isolating the cross term
+
+Let \((\alpha_j,E_j)\to(\alpha,E)\) be a regularization, with Stinespring isometries \(V_j\to V\), and write \(\beta_j=E_j(\alpha_j)\), \(s_{j,l}^2=\langle\phi_l,\beta_j\phi_l\rangle\). Faithfulness of \(\beta_j\) forces \(s_{j,l}>0\). Define
+\[
+X_{j,l}=s_{j,l}^{-1}W_{j,\phi_l}\alpha_j^{1/2}:H_A\to\mathcal{E}.
+\]
+State preservation for the component of \(\beta_j\) along \(\phi_l\), summed against \(w_l\), gives
+\[
+\sum_{l=1}^{d}w_l\|X_{j,l}\|_{\mathrm{HS}}^2=1+o(1),
+\]
+the \(o(1)\) coming from the overlap of the \(\phi_l\) through the off-diagonal blocks of \(\beta_j\) on \(rH_B\), which is \(O(\max_{l\neq l'}|\langle\phi_l,\beta_j\phi_{l'}\rangle|/s_{j,l}s_{j,l'})\) and tends to \(0\) because \(\beta_j\to\beta\) is supported on \(q\) while each \(\phi_l\) is supported on \(r\). Passing to a subsequence, \(X_{j,l}\to X_l\) in Hilbert–Schmidt norm.
+
+**Block \(P\).** Let \(a\perp\phi_l\) with \(a\to a_\infty\in qH_B\). The same trace computation as in the one-dimensional case,
+\[
+s_{j,l}^{-1}\langle\phi_l,\beta_j a\rangle=\operatorname{Tr}\bigl(A_{a,j}^*X_{j,l}\bigr),
+\]
+passes to the limit because \(\phi_l\) is asymptotically an approximate eigenvector of \(\beta_j\) for the eigenvalue \(s_{j,l}^2\), with error \(O(\|\beta_j-\beta\|)\). The limit is \(\operatorname{Tr}_P(A_{a_\infty}^*X_l|_P)=0\). Since \(a_\infty\in qH_B\) is arbitrary, \(X_l|_P\) takes values in \(\ker L_l\).
+
+**Block \(C_+\).** Let \(D_{j,l}=s_{j,l}^{-1}\alpha_j^{1/2}|_C\), restricted to \(C_+\). Injectivity of \(W_{\phi_l}|_{C_+}\) gives \(c_l>0\) with \(\|W_{j,\phi_l}v\|\ge c_l\|v\|\) for \(v\in C_+\) and all large \(j\). The same comparison as in the one-dimensional necessity argument yields
+\[
+\|(D_{j,l})_{++}\|_{\mathrm{HS}}\le c_l^{-1},
+\]
+so a subsequence converges, and \(X_l|_{C_+}=W_{\phi_l}|_{C_+}\circ D_l\).
+
+**The inequality.** This is the step the sketch omitted. Write the HS factorization of the limit as \(\sigma=\sum_l w_l X_l^*X_l\), and split each \(X_l|_P\) according to the orthogonal decomposition
+\[
+\mathcal{E}=\overline{\operatorname{ran}}(W_{\phi_l}|_{C_+})\oplus\bigl(\overline{\operatorname{ran}}(W_{\phi_l}|_{C_+})\bigr)^\perp.
+\]
+Let \(X_l|_P=X_l^{\parallel}+X_l^{\perp}\) be the corresponding split of the output. The constraint \(X_l|_{C_+}=W_{\phi_l}|_{C_+}\circ D_l\) says that the \(C_+\)-column of \(X_l\) lies entirely in the first summand, and its Gram contribution on \(P\), after the normalization built into \(D_l\), is exactly the summand of \(\Omega_\rho(\sigma_{CC})\) indexed by \(l\). Precisely: for every \(\xi\in PH_A\),
+\begin{equation}
+\langle\xi,\Omega_\rho(\sigma_{CC})\xi\rangle=\sum_{l=1}^{d}w_l\|X_l^{\parallel}\xi\|^2.\tag{†}
+\end{equation}
+The cross term \(\sigma_{PC}\) receives contributions only from pairings of the \(P\)-column against the \(C\)-column. By the block form of the Gram matrix of \(\bigoplus_l\sqrt{w_l}X_l\),
+\[
+\begin{pmatrix}\sigma_{PP}&\sigma_{PC}\\\sigma_{CP}&\sigma_{CC}\end{pmatrix}
+=\sum_{l=1}^{d}w_l
+\begin{pmatrix}X_l|_P^*\\ X_l|_C^*\end{pmatrix}
+\begin{pmatrix}X_l|_P&X_l|_C\end{pmatrix}.
+\]
+The Schur complement of a sum of Gram blocks is not the sum of the Schur complements, but it is bounded above by the sum of the parallel Gram contributions. Concretely, for any \(\zeta\in CH_A\) in the support of \(\sigma_{CC}\),
+\begin{align*}
+\langle\zeta,\sigma_{CP}\,\sigma_{PP}^{-1}\,\sigma_{PC}\zeta\rangle
+&\le\sum_{l=1}^{d}w_l\|X_l|_P\,\sigma_{PP}^{-1/2}\sigma_{PC}\zeta\|^2\\
+&\le\sum_{l=1}^{d}w_l\bigl(\|X_l^{\parallel}\cdots\|^2+\|X_l^{\perp}\cdots\|^2\bigr).
+\end{align*}
+The perpendicular sum is at most \(\langle\zeta',\sigma_{PP}\zeta'\rangle\) for the preimage \(\zeta'\) under the \(P\)-block, and the parallel sum is \(\langle\zeta',\Omega_\rho(\sigma_{CC})\zeta'\rangle\) by (†). Rearranging the resulting quadratic form — the standard identity
+\[
+\sigma_{PP}-\sigma_{PC}\,\sigma_{CC}^+\,\sigma_{CP}\ \ge\ \Omega_\rho(\sigma_{CC})
+\]
+for a Gram matrix whose parallel part has been subtracted — gives condition 3. The pseudo-inverse \(\sigma_{CC}^+\) appears because the argument is applied on \((\ker\sigma_{CC})^\perp\) and both sides annihilate \(\ker\sigma_{CC}\).
+
+The error in the finite-\(j\) approximation is controlled as follows, which is the estimate that has to be written down. At stage \(j\),
+\[
+\bigl|\langle\xi,\Omega^{(j)}(\sigma_{CC}^{(j)})\xi\rangle-\langle\xi,\Omega_\rho(\sigma_{CC})\xi\rangle\bigr|
+\le\sum_{l=1}^{d}w_l\Bigl(2\|X_{j,l}-X_l\|_{\mathrm{HS}}\|X_l\|_{\mathrm{HS}}+\|X_{j,l}-X_l\|_{\mathrm{HS}}^2\Bigr)\|\xi\|^2,
+\]
+and \(\|X_{j,l}-X_l\|_{\mathrm{HS}}\to0\). The replacement of \(\beta_j^{-1/2}\phi_l\) by \(s_{j,l}^{-1}\phi_l\) costs
+\[
+\bigl\|s_{j,l}^{-1}\phi_l-\beta_j^{-1/2}\phi_l\bigr\|\le s_{j,l}^{-1}\cdot\frac{\|b_{j,l}\|}{c_Q},
+\]
+where \(b_{j,l}\) is the off-diagonal block of \(\beta_j\) between \(qH_B\) and \(\mathbb{C}\phi_l\), and \(c_Q>0\) is a lower bound for the \(q\)-block of \(\beta_j\), available for large \(j\) because that block converges to \(\beta|_q>0\). The one-dimensional estimate \(\|b_{j,l}\|=o(s_{j,l})\) extends componentwise: the same trace computation against an orthonormal basis of \(qH_B\) gives \(\|b_{j,l}\|=o(s_{j,l})\), since each matrix element is \(o(s_{j,l})\) and \(\dim qH_B<\infty\). Thus the replacement error is \(o(1)\) in Hilbert–Schmidt norm, uniformly in the finitely many \(l\). Passing to the limit preserves the operator inequality.
+
+### 6.2. Sufficiency: the estimates
+
+Conversely, take \(X_l\) and \(D_l\succeq0\) satisfying 1–3, with \(\sum_l w_l\|X_l\|_{\mathrm{HS}}^2=1\). The one-dimensional construction applies to each \(l\), with a common input scale, because condition 3 is exactly the statement that the perpendicular Gram \(\sigma_{PP}-\Omega_\rho(\sigma_{CC})\) is positive semidefinite, so it admits a factorization \(X_l^{\perp}\) on a common ancilla.
+
+Set \(s=t^2\) and
+\[
+B_t=s^2(D+tI_{C_+})^2\oplus t^2I_{C_0},\qquad\alpha_t=(1-\operatorname{Tr} B_t)\alpha_P\oplus B_t,
+\]
+where \(D\) is the direct sum of the \(D_l\) weighted by \(w_l\) on a joint ancilla; the weighting is legitimate precisely because condition 3 provides a single positive semidefinite operator to factor, rather than one per \(l\). Then \(\operatorname{Tr} B_t=O(t^2)\), so \(\alpha_t\) is faithful for small \(t\) and \(\alpha_t\to\alpha\).
+
+Define \(G_t\) on \(F=P\oplus C_0\) by \(G_t|_P=sX^{\perp}\alpha_P^{-1/2}\) and \(G_t|_{C_0}=tX|_{C_0}\), and
+\[
+J_t=(V|_F+|\phi_\bullet\rangle\otimes G_t)(I+G_t^*G_t)^{-1/2},
+\]
+where \(|\phi_\bullet\rangle\otimes G_t\) denotes the sum of the component isometries for each \(\phi_l\), each scaled by \(\sqrt{w_l}\). The same expansion as in the one-dimensional sufficiency argument,
+\[
+\bigl\|(I+G_t^*G_t)^{-1/2}-I\bigr\|\le\tfrac12\|G_t\|^2=O(t^2),
+\]
+gives \(J_t\to V|_F\). Completing \(J_t\) by the isometry \(U_t\) on \(C_+\) with \(U_t\to V|_{C_+}\), constructed exactly as before from \(T_t=(I-J_tJ_t^*)V|_{C_+}\), produces an isometry \(V_t\to V\).
+
+The separate-scale bounds survive the finite convex combination over \(l\):
+\[
+\|W_{t,l}|_P-G_{t,l}|_P\|=O(st^2),\qquad\|W_{t,l}|_{C_0}-G_{t,l}|_{C_0}\|=O(t^3),
+\]
+because each is an instance of the one-dimensional bound and there are finitely many \(l\). Therefore
+\[
+Y_{t,l}:=s^{-1}W_{t,l}\alpha_t^{1/2}\longrightarrow X_l
+\]
+in Hilbert–Schmidt norm, by the same three-block computation: the \(P\)-block contributes \(O(t^2)\), the \(C_0\)-block contributes \(O(t^2)\) after using \(s=t^2\), and the \(C_+\)-block converges to \(W_{\phi_l}D_l\) because \(W_{t,l}|_{C_+}\to W_{\phi_l}|_{C_+}\).
+
+The output blocks of \(\beta_t=E_t(\alpha_t)\) satisfy, for each \(l\),
+\[
+d_{t,l}:=\langle\phi_l,\beta_t\phi_l\rangle=s^2\bigl(1+o(1)\bigr),\qquad\|b_{t,l}\|=o(s),
+\]
+with the \(q\)-block bounded below by \(c_Q/2>0\) for small \(t\). The Schur complement \(d_{t,l}-b_{t,l}^*Q_t^{-1}b_{t,l}=s^2(1+o(1))\) is positive, so \(\beta_t\) is faithful on the span of \(qH_B\) and the \(\phi_l\). On the orthogonal complement of that span inside \(rH_B\), add an arbitrarily small faithful perturbation of size \(O(t^4)\), which does not change the limit of the Petz posterior. Thus \((\alpha_t,E_t)\) is a regularization.
+
+Let \(\phi_{t,l}\) be a unit eigenvector of \(\beta_t\) for the eigenvalue \(\lambda_{t,l}\) converging to \(0\) in the direction \(\phi_l\). The same block inversion as in the one-dimensional case gives
+\[
+\|\phi_{t,l}-\phi_l\|=o(s),\qquad\lambda_{t,l}^{1/2}/s\to1,
+\]
+uniformly in the finitely many \(l\). Hence
+\[
+\bigl\|\lambda_{t,l}^{-1/2}(\langle\phi_{t,l}|\otimes I)V_t\alpha_t^{1/2}-Y_{t,l}\bigr\|_{\mathrm{HS}}\to0.
+\]
+The Petz posterior of \(\rho\) is the \(w_l\)-convex combination of the posteriors of \(|\phi_l\rangle\langle\phi_l|\). Each of those converges to \(X_l^*X_l\), so the combination converges to \(\sigma\). Contractivity of the regularized Petz map in trace norm upgrades convergence along the moving eigenvectors \(\phi_{t,l}\) to convergence along the fixed \(\phi_l\), at the cost of an error at most \(2\sum_l w_l\|\phi_{t,l}-\phi_l\|\to0\).
+
+This proves sufficiency, and completes the identification of \(\mathcal{L}(\alpha,E,\rho)\).

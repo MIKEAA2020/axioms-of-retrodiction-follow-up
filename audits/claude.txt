@@ -1,0 +1,192 @@
+I could not close item 2. I made progress on the sufficiency side and ruled out two routes I had hoped to use. I also found that the limit set is strictly larger than the family my construction produces, even after taking convex hulls. I'm not presenting a conjecture for the exact set, because the evidence below contradicts the ones I had.
+
+## Results by step, in dependency order
+
+**Step 1 — sufficiency family (Theorem A″), verified.**
+- I re-ran the construction numerically in the E = id model on C³ with ν, η, κ pushed down. A first run showed errors of ~0.85. That was my bug: a 10¹⁵⁰ pseudo-inverse blow-up on a null direction.
+- With proper pseudo-inverses the posterior matches cos²θ|u⟩⟨u| + sin²θ σ₀ to ~2–5·10⁻³ for ν = 10⁻²…10⁻⁴ and η/ν = 10⁻²…10⁻⁴.
+- Correction to my last message: for σ₀ = |ξ⟩⟨ξ|, ξ = (e₀+u)/√2, the (e₀,e₁) entry is ½ sin²θ ⟨u|e₁⟩, not ¼⟨u|e₁⟩.
+
+**Step 2 — convexity of 𝓛 (planned S2): no proof, and numerically it is not enough.**
+- The natural argument mixes the joint operators of two regularizations. In the quantum case the mixed channel dephases coherences between different complement directions, so E_ε does not converge to E when E carries such coherences (E = id does).
+- More decisively, an optimized limit-regime posterior in the E = id model on C³ is rank 2, with eigenvalues ≈ (0.078, 0.922) and e₀ at distance 0.18 from its support.
+- Every state produced by A″ is supported on span(e₀,u) for some u ∈ c, which contains e₀.
+- The only possible decomposition into pure states from the pure A″ family (Q-supported or c-supported) is p·|φ_Q⟩⟨φ_Q| + q·|φ_c⟩⟨φ_c|. It leaves a Frobenius residual of 0.39.
+- The perturbation parameters in that run were ≲10⁻⁵. So 𝓛 ⊋ conv(A″-states) in dimension 3.
+
+**Step 3 — reduction to a decoupled subchannel Petz problem (planned reduction): false.**
+- Take E_ε = Ad_U with U rotating e₀ by angle θ toward e₁.
+- The true posterior is exactly U†|e₁⟩⟨e₁|U, since the Petz map of a unitary channel is its inverse. Its p-component is O(θ).
+- The decoupled formula, with β_rr and F = rE(·)r, gives ∝ α^{1/2}U†e₁ ≈ (θ, √ν). At θ = √ν that is a maximally coherent pair, an O(1) discrepancy.
+- Separately, decoupled completions E_q ⊕ F_ε do not converge to E when E has q–r coherence (E = id again).
+- Random regularizations do show ‖true − decoupled‖₁ → 0, so the numerical evidence for this reduction was misleading.
+
+**Step 4 — model classification (planned S3).**
+- A″ yields the family {σ : ∃u ∈ c, supp σ ⊆ span(e₀,u), σ ≥ cos²θ_u(s|u⟩⟨u| + (1−s)|e₀⟩⟨e₀|) for some s ∈ [0,1]}.
+- For c one-dimensional this reduces exactly to the segment I proved in the qubit case.
+- It is not exhaustive for dim c ≥ 2, as shown in Step 2.
+- A necessary condition does look right: a search over bounded perturbations at scales 10⁻², 10⁻³, 10⁻⁴ gave max λ₃(σ) = 0.0499, 9.2·10⁻⁴, 7·10⁻⁵, consistent with rank σ ≤ 2 in the limit. I have no proof of it.
+
+## Status
+
+Closed in the paper-ready sense:
+- Theorems A and A″ (the lower bound; the sufficiency construction).
+- The exact qubit theorem (dim c = 1).
+- The commutative theorem.
+- The block-diagonality counterexample.
+
+Open: the exact limit set for dim c ≥ 2 when E\*(Π) ≠ 0, and whether "whole state space iff E\*(Π) = 0" holds. The numerics suggest the "only if" direction is false for dim c ≥ 2, since p–c₁ coherence is attainable.
+
+I'd write the paper's statement as: Theorem A, Theorem A″, the qubit sharpness example, and an open problem recording these facts (rank-2 outside conv(A″); decoupling counterexample).
+
+## Feasible next steps, ranked
+
+1. **Nested A″ (iterate the construction over a tower of supports Q′ ⊂ Q″ ⊂ …).** This is my best guess for what produces the extra rank-2 states. If the tower closes under limits it would also give a candidate exact answer. It reuses only tools already proved.
+2. **Prove rank σ ≤ rank-bound in the model.** This needs a counting argument on Kraus branches (main versus perturbative). I'd estimate it's closable, but I haven't found the argument.
+3. **dim c = 1 with arbitrary p, E.** The conjecture is 𝓛 = conv(States(pAp) ∪ {|e_c⟩⟨e_c|}). It generalizes the 2×2 qubit estimate to a Schur complement in dimension r+1, which I think is feasible.
+4. **General necessity (p-component of loud vectors → 0).** Still blocked by the log factor in the resolvent estimate. I don't recommend starting here.
+
+I can now close the exact limit set for A = C² (a qubit input with a pure prior) and an arbitrary channel E with a one-dimensional impossible evidence space. This covers the whole of Step S3 in that case, and it also removes the obstruction that blocked the general-dimension necessity argument. The case dim A ≥ 3 is still open. I'm separating the proven parts from the numerically checked parts below.
+
+## What changed
+
+The earlier obstacle was bounding ‖Pβ^{-1/2}φ‖ with a resolvent integral, which lost a log factor. A normalization lemma removes it. After two unitary rotations, which do not change the limit posteriors, the posterior becomes an exact finite-dimensional Gram matrix of Kraus-index vectors. That exact formula is also what showed that the "whole state space iff E\*(Π) = 0" picture is wrong even for qubits. The invariant is a coherence-transfer coefficient κ ∈ [0,1], not E\*(Π).
+
+```latex
+\begin{theorem}[exact limit set, qubit input]\label{thm:Q2}
+Let $A=\mathbb C^2$, $\alpha=|e_0\rangle\langle e_0|$, $E:A\to B$ any channel, $\beta=E(\alpha)$,
+$r=1-\operatorname{supp}\beta$ with $\dim r=1$, $r=\mathbb C\varphi$, $\rho=|\varphi\rangle\langle\varphi|$.
+Put $n=\langle\varphi|E(|e_1\rangle\langle e_1|)|\varphi\rangle$ and
+\[
+ \kappa^2=\frac{\langle\varphi|E(|e_1\rangle\langle e_0|)\,\beta^{+}\,E(|e_0\rangle\langle e_1|)|\varphi\rangle}{n}\in[0,1]
+ \quad(n>0),\qquad \kappa:=0\ \ (n=0).
+\]
+Then $\mathcal L=\{\sigma\in\mathrm{States}(\mathbb C^2):\ |\sigma_{01}|^2\le(1-\kappa^2)\,\sigma_{00}\sigma_{11}\}$,
+an ellipsoid in the Bloch ball touching it at the poles (semi-axes $\sqrt{1-\kappa^2},\sqrt{1-\kappa^2},1$).
+\end{theorem}
+```
+
+- κ is the fraction of input coherence between e₀ and e₁ that E transmits to output coherence between supp β and φ.
+- For E = id, κ = 1 and 𝓛 is the diagonal segment, which recovers the earlier theorem.
+- For κ = 0, 𝓛 is the whole Bloch ball. κ = 0 includes the case n = 0 (Theorem B) and also channels with n > 0 that kill the e₀–e₁ coherence, such as measure-and-prepare. So "𝓛 = whole space iff E\*(Π) = 0" is false for qubits; the correct condition is κ = 0.
+
+## Proof of ⊆ (necessity)
+
+**Lemma 1 (normalization).**
+- If α_ε = Vα″V† and E″ = E_ε∘Ad_V, then 𝓡_{α_ε,E_ε} = Ad_V∘𝓡_{α″,E″}. This is compositionality plus 𝓡_{α,Ad_V} = Ad_{V†}.
+- If E″ = Ad_U∘E′, then 𝓡_{α″,E″} = 𝓡_{α″,E′}∘Ad_{U†}.
+- Choose V so that α″ = diag(a₀, ν) in the eigenbasis of α_ε (V → 1), and U so that β′ = E′(α″) is block-diagonal w.r.t. the fixed split q ⊕ r (U → 1). This works because β_ε has exactly one small eigenvalue by Weyl.
+- Both E″, E′ → E, and the evidence moves by o(1) in trace norm. Since 𝓡 is a trace-norm contraction, the limit posteriors are unchanged.
+
+**Lemma 2 (exact formula).** In the normalized frame take Kraus operators K_i, and set Λ_i = P_qK_ie₀, ℓ_i = ⟨φ|K_ie₀⟩, M_i = P_qK_ie₁, m_i = ⟨φ|K_ie₁⟩. Then ψ = β_rr^{-1/2}φ is a scalar multiple of φ, with β_rr = a₀‖ℓ‖² + ν‖m‖², and
+
+σ = β_rr⁻¹ [[a₀‖ℓ‖², √(a₀ν)⟨ℓ,m⟩], [c.c., ν‖m‖²]]  (exactly).
+
+So |σ₀₁|²/(σ₀₀σ₁₁) = |⟨ℓ,m⟩|²/(‖ℓ‖²‖m‖²), and σ₀₀ + σ₁₁ = 1.
+
+**Lemma 3 (constraint).** Block-diagonality of β gives a₀𝚲ℓ̄ + ν𝐌m̄ = 0, where 𝚲c = Σc_iΛ_i and 𝐌c = Σc_iM_i. Also 𝚲𝚲† → β, and m → m⁰ with ‖m⁰‖² = n.
+
+**Bound.**
+- Split ℓ̄ = ℓ̄_∥ + ℓ̄₀ with ℓ̄₀ ∈ ker 𝚲. Then ‖ℓ_∥‖ ≤ ‖𝚲⁺‖(ν/a₀)‖𝐌‖‖m‖ ≤ Cν.
+- Hence |⟨ℓ,m⟩| ≤ ‖ℓ‖‖P_{ker 𝚲}m̃‖ + Cν‖m‖, where m̃ = m̄.
+- By definition, ‖P_{ran 𝚲†}m̃‖²/n = sup_{y∈q}|⟨y|E(|e₀⟩⟨e₁|)|φ⟩|²/(⟨y|β|y⟩n) = κ², so ‖P_{ker 𝚲}m̃‖² = (1−κ²)n.
+- The error term contributes at most Cν√(σ₀₀σ₁₁)/‖ℓ‖, and σ₀₀σ₁₁ ≤ a₀‖ℓ‖²/(ν‖m‖²) gives ≤ C√(a₀ν)/‖m‖ → 0.
+- Passing to the limit gives |σ₀₁|² ≤ (1−κ²)σ₀₀σ₁₁. ∎
+
+## Proof of ⊇ (sufficiency)
+
+- Take a target (w, γ) with w = σ₀₀ ∈ (0,1) and |γ| ≤ √(1−κ²). Endpoints follow from Theorem A and closure.
+- Pad the Kraus index space with ancillas. Choose a unit ĥ in ker 𝚲⁰ (ancilla directions included) with ⟨m̃⁰,ĥ⟩ = γ‖m̃⁰‖, which is possible exactly when |γ| ≤ √(1−κ²). Take a phase-adjusted combination of P_{ker 𝚲}m̃⁰ and an ancilla direction orthogonal to m̃⁰.
+- Rotate the Stinespring vector of e₀ toward φ⊗ĥ by an angle s with s² = wν‖m‖²/((1−w)a₀), then Gram–Schmidt e₁. This gives an isometry, hence a CPTP E_ε → E.
+- The residual q–r block of β is O(ν), so the rotation from Lemma 1 has angle O(ν) ≪ s ~ √ν. Its effect on ℓ is lower order. Lemma 2 then gives σ → [[w, √(w(1−w))γ],[c.c., 1−w]].
+- Faithfulness and regularity of E_ε come from adding tiny extra Kraus operators. I have not written out the estimates for this last step in full.
+
+## Numerical checks
+
+- **κ-family.** For the channel family with Kraus profile alignment κ ∈ {1, 0.9, 0.7, 0.5, 0.3, 0}, optimized max |σ₀₁| at perturbation scale 10⁻⁴ matched ½√(1−κ²) to 4 digits in every case.
+- **Random qubit→qutrit channel.** The intrinsic formula gave κ² = 0.669, so the predicted max coherence is 0.2877. The optimizer found 0.2877.
+- **Ellipsoid shape at κ = 0.5.**
+  - Boundary points (0.75, 0, 0.5) and (0, y, −0.3) were reached to 10⁻⁴–10⁻³.
+  - An interior point was reached to 3·10⁻⁹.
+  - Exterior points (0.82, 0, 0.5) and (0.9, 0, 0) stayed at distance 0.045 and 0.024.
+- **κ = 0.** Pure targets (e₀+e₁)/√2, (e₀+ie₁)/√2, cos(π/8)e₀+sin(π/8)e₁ and I/2 were reached to 10⁻⁹–10⁻⁶.
+
+## Status and what remains
+
+- **Closed (rigorous necessity, sufficiency with routine estimates omitted):** Theorem Q2, which subsumes the earlier qubit theorem.
+- **Corrected:** "𝓛 = whole space iff E\*(Π) = 0" holds only as "iff κ = 0".
+- **Likely extension (not verified):** for A = p ⊕ ℂe_c with c one-dimensional, any rank p, and dim r = 1, the same framework gives σ as the normalized Gram matrix of the vectors (√a_kℓ_k)_k, √ν m, subject to Σ_k√a_k𝚲_kℓ̄_k = 0. I expect the proof to carry over, but I have not run numerics for rank p ≥ 2.
+- **Open:** dim c ≥ 2 (the twist and Schur-weight mechanism needs its own exact formula) and dim r > 1 (the direction of ψ then depends on the regularization).
+
+Next steps in order of feasibility:
+1. Write out the sufficiency estimates for Theorem Q2.
+2. Run the rank-p ≥ 2, dim c = 1 extension numerically and then prove it.
+3. Derive the exact normalized formula for dim c ≥ 2.
+
+I can now close the exact limit set for the case "c one-dimensional, any rank p, one-dimensional impossible evidence space, arbitrary channel E". Last turn's "likely extension" is now a theorem. The proof reduces to a linear-algebra statement about a subspace of A ⊗ C^{m′}. Two checks agree with it: an explicit construction reaches the predicted maxima for a rank-2 prior, and the earlier counterexample numerics are consistent with it.
+
+## Statement
+
+**Setup.**
+- A = p ⊕ ℂe_c, α = Σ_k a_k|f_k⟩⟨f_k|, a_k > 0, k = 1…r.
+- E: A → B has Kraus operators {K_i}, padded by zero operators to any size m′.
+- β = E(α), q = supp β, and 1−q = ℂφ is one-dimensional. The evidence is ρ = |φ⟩⟨φ|.
+- Λ^k_i := K_if_k ∈ q (automatic, since supp β ⊇ ran K_iα^{1/2}).
+- m_i := ⟨φ|K_ie_c⟩, n := ‖m‖² = ⟨φ|E(|e_c⟩⟨e_c|)|φ⟩.
+- 𝔏: (ℂ^{m′})^r → q, 𝔏(c) = Σ_{k,i} √a_k c_{k,i}Λ^k_i. One checks 𝔏𝔏† = β on q.
+
+```latex
+\begin{theorem}[Gram form]\label{thm:Gram}
+Let $\mathcal V=\ker\mathfrak L\oplus\bigl(f_c\otimes\mathbb C\bar m\bigr)\subset A\otimes\mathbb C^{m'}$ if $n>0$, and
+$\mathcal V=\ker\mathfrak L\oplus\bigl(f_c\otimes\mathbb C^{m'}\bigr)$ if $n=0$. Then
+\[
+ \mathcal L_\varphi=\overline{\{\operatorname{tr}_{\mathbb C^{m'}}|\mathbf v\rangle\langle\mathbf v|:\ \mathbf v\in\mathcal V,\ \|\mathbf v\|=1\}} .
+\]
+\end{theorem}
+```
+
+**Corollaries.**
+- For r = 1 this is exactly the ellipsoid |σ₀₁|² ≤ (1−κ²)σ₀₀σ₁₁ of the previous theorem.
+- In general, max |σ_{kc}| = ½√(1−κ_k²), with κ_k² = a_k⟨φ|E(|e_c⟩⟨f_k|)β⁺E(|f_k⟩⟨e_c|)|φ⟩/n.
+- If n > 0, then 𝓛 = States(A) iff E(|f_k⟩⟨e_c|)φ = 0 for all k. In words, E transfers no p–c input coherence into φ. This replaces the earlier "iff E\*(Π) = 0", which was false.
+
+## Proof
+
+**Necessity (limit points lie in the closure of the Gram set).**
+- Normalize as before: two unitary rotations that do not change the limit posteriors make α_ε = diag(a_k^ε, ν) exactly and β_ε block-diagonal w.r.t. the fixed split q ⊕ ℂφ.
+- Put ℓ_{k,i} = ⟨φ|K_if_k⟩ and u_k = √a_k ℓ̄_k. Then ψ = β_rr^{-1/2}φ = c_εφ with c_ε² = 1/β_rr = 1/(Σ_ka_k‖ℓ_k‖² + ν‖m‖²).
+- The posterior is exactly tr_{ℂ^{m′}}|𝐯_ε⟩⟨𝐯_ε| with 𝐯_ε = c_ε(Σ_kf_k⊗u_k + f_c⊗√ν m̄).
+- Block-diagonality of β_ε gives exactly 𝔏^ε(u) = −ν𝐌^εm̄ (with 𝐌 the q-part of the e_c Kraus vectors). Since c_ε ≤ 1/√(νn_ε), we get ‖c_ε𝔏^ε(u)‖ ≲ √ν → 0. Because 𝔏^ε → 𝔏 and 𝔏 has full row rank on q, the p-part of 𝐯_ε converges into ker 𝔏.
+- The c-part c_ε√ν m̄^ε is parallel to m̄ in the limit if n > 0, and has free direction if n = 0.
+- Kraus index counts are bounded by dim A·dim B, so subsequences with fixed m′ exist.
+
+**Sufficiency (every point of the Gram set is attained).**
+- Given 𝐯 = (U, t m̄) ∈ 𝒱 with ‖𝐯‖ = 1, set ν → 0 and u = √νU/t.
+- Add φ ⊗ conj(u_k)/√a_k to the Stinespring column e_k of V₀.
+- Orthonormalize with Gram–Schmidt on the p-columns first and the e_c column last. This choice matters; see below.
+- Correct u by δu = −𝔏^{ε,+}(β_qr) and iterate. This contracts, with δu = O(ν), so the construction reaches β_qr = 0 exactly. Then α_ε = diag(a_k(1−ν), ν) and β_ε are faithful, and E_ε is regular because E_ε(1) ≥ β_ε.
+- The exact formula then gives σ_ε → tr|𝐯⟩⟨𝐯|. ∎
+
+**Why the order of Gram–Schmidt matters.** Symmetric polar orthonormalization shifts ℓ_k by −½⟨ℓ_k,m⟩m, which is the same order √ν as ℓ itself. Asymmetric Gram–Schmidt leaves ℓ and m unchanged and only moves the q-part of the e_c column.
+
+## Numerical checks (rank-2 prior, A = ℂ³, B = ℂ⁴, random E, φ ∈ ker β)
+
+| Quantity | Predicted | Explicit construction, ν = 10⁻⁶…10⁻¹⁰ |
+|---|---|---|
+| max \|σ₀c\| | 0.2978 | 0.2978 |
+| max \|σ₁c\| | 0.4665 | 0.4665 |
+| weights (σ₀₀, σ₁₁, σ_cc) at the optimum of σ₀c | | (0.251, 0.249, 0.500) |
+
+The constructions reach β_qr = 10⁻²⁰ after the correction step.
+
+The symmetric polar construction gave 0.2963 and 0.4602, consistent with the shift described above. A blind Nelder–Mead search over ~245 parameters only reached 0.105 and 0.070. That is a warning: blind optimization is not reliable evidence beyond about 50 parameters, which includes this rank-2 case. The results I cited from optimizers in the qubit cases (up to ~50 parameters) were backed by exact formulas (the 2×2 closed form and the necessity argument), so they stand.
+
+## Status
+
+- **Closed:** the exact limit set for dim c = 1, any rank p, dim r = 1, arbitrary E. Routine estimates for the IFT step and rotation errors are sketched, not written out.
+- **Open, with the same technique available in principle:**
+  - dim c ≥ 2: the loud posterior depends on the c-block of the prior, so the c-part of 𝐯 can no longer be a single index vector; it should become a subspace condition. This needs the Schur-weight analysis.
+  - dim r > 1: the direction of ψ = β_rr^{-1/2}φ depends on the regularization and no longer reduces to a scalar.
+  - Mixed ρ: the limit set for a mixed evidence state is not simply the mixture of the pure-state limit sets, because the pure components must be realized by a common regularization.
+
+My recommendation for the paper is to state Theorem Gram form, the ellipsoid corollary, and the κ_k = 0 criterion, and to list dim c ≥ 2 and dim r > 1 as open.

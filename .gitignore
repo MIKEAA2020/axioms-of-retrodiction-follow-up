@@ -1,0 +1,6 @@
+build*.log
+*.aux
+*.log
+*.out
+missfont.log
+*_backup.tex

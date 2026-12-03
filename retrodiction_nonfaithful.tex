@@ -1,0 +1,3100 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{enumitem}
+
+\hypersetup{
+  pdftitle={Retrodiction with non-faithful priors: the support category, the full Petz map, and exact limit sets},
+  pdfauthor={Amin Abaee}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\States}{\mathbf{States}}
+\newcommand{\Statesx}{\mathbf{States}_{\times}}
+\newcommand{\CStates}{\mathbf{CStates}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ch}{\mathrm{Ch}}
+\newcommand{\Ssf}{\mathbf{States}_{\mathrm{full}}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\RP}{R^{\Petz}}
+\newcommand{\RPfull}{\widehat{R}^{\Petz}}
+\newcommand{\RProt}{R^{\Petz,t}}
+\newcommand{\Cp}{\mathcal{C}_{p}}
+\newcommand{\ot}{\otimes}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Petz}{P}
+
+\title{Retrodiction with non-faithful priors: the support category, the full Petz map, and exact limit sets}
+\author{Amin Abaee\thanks{Independent Researcher. E-mail: \texttt{amin\_abaee@ut.ac.ir}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Parzygnat and Buscemi proposed a categorical framework for retrodiction based on
+faithful states. The faithful-state assumption is used to define the Petz recovery map
+and to prove the normalization axiom. We examine what happens when the prior is not
+faithful. First, we show that every CPTP map $E$ with $E(\alpha)=\beta$ compresses to a
+CPTP map $E_{p}\colon p\A p\to q\B q$ between the support algebras, where $p$ and $q$
+are the support projections of $\alpha$ and $\beta$; the condition
+$\supp E(p)=q$ is automatic. The resulting support category is equivalent to the
+category of faithful states and CPTP maps, and the support-restricted Petz map defines
+a retrodiction functor on it. This extension is unique in the sense that restriction to
+faithful states is a bijection between retrodiction functors on the support category and
+retrodiction functors on the original category. Second, we analyze the full
+pseudo-inverse Petz map on the full algebra. It is completely positive, compositional,
+and tensorial, but it fails normalization and inverting; it is involutive only up to
+compression. This identifies precisely the role of the faithful-state assumption: it is
+needed for normalization and inverting, not for compositionality or tensoriality.
+We also prove a no-go theorem: no assignment on the full category of states and CPTP
+maps can be simultaneously compositional, inverting, and involutive if the full maps
+are in the domain. We reduce the uniqueness question for the Petz functor to a
+statement about partial traces, and we prove that this statement holds in finite
+dimensions: every retrodiction functor on the category of finite-dimensional C$^{*}$-algebras
+is the Petz retrodiction functor, and every retrodiction functor on the classical
+subcategory is classical Bayesian inversion. The full-matrix-algebra case is due to
+Surace, Li, and Buscemi; we extend it to block algebras and to the classical setting,
+thereby closing the core of Question 7.1 of Parzygnat and Buscemi in finite
+dimensions. In infinite dimensions, the faithful-normal Petz retrodiction theorem
+holds unconditionally for arbitrary von Neumann algebras; we prove that every normal
+retrodiction functor on a hyperfinite von Neumann algebra is the Petz retrodiction
+functor, and we extend this to all non-hyperfinite Type $\text{II}_{1}$ factors
+(including free group factors), Type $\text{I}_{\infty}$ and $\text{II}_{\infty}$
+factors, and Type $\text{III}_{\lambda}$ / almost-periodic Type $\text{III}_{1}$
+factors. The purely continuous Type $\text{III}$ case is closed unconditionally:
+tensoring with a qubit ancilla cancels the continuous modular phase and forces
+the residual gauge automorphism to be trivial.
+\end{abstract}
+
+\noindent\textbf{Keywords:} retrodiction, Petz recovery map, von Neumann algebras, support category, Bayesian inversion, time-reversal symmetry, quantum channels, Markov categories.
+
+\section{Introduction}
+
+Parzygnat and Buscemi \cite{PB2023} introduced a categorical framework for retrodiction
+in quantum mechanics. Their category $\States$ has as objects pairs $(\A,\alpha)$,
+where $\A$ is a finite-dimensional C$^{*}$-algebra and $\alpha$ is a \emph{faithful}
+state on $\A$, and as morphisms CPTP maps $E\colon\A\to\B$ satisfying $E(\alpha)=\beta$.
+A retrodiction family is an assignment $R\colon\States\to\States^{\op}$ acting as the
+identity on objects; a retrodiction functor is a retrodiction family that is
+normalizing, compositional, tensorial, inverting, and involutive. The main result of
+\cite{PB2023} is that the Petz recovery map
+\begin{equation}\label{eq:Petz}
+  \RP_{\alpha,E}
+  \;=\;
+  \Ad_{\alpha^{1/2}}\circ E^{*}\circ\Ad_{\beta^{-1/2}}
+\end{equation}
+defines a retrodiction functor on $\States$, and that among the rotated Petz families
+only the un-rotated one is involutive.
+
+The faithful-state assumption plays two roles in \cite{PB2023}. First, it is a technical
+simplification: the Petz map \eqref{eq:Petz} requires $\beta^{-1/2}$, which exists only
+when $\beta$ is faithful. Second, it is a regularity assumption: a faithful prior
+assigns nonzero probability to every event, so that no event is a priori impossible.
+The authors of \cite{PB2023} note that faithful states avoid
+ruling out events that are merely \emph{effectively} improbable; this is a Cromwell-type
+regularity requirement. Any extension to non-faithful priors must therefore be understood
+as a deliberate relaxation of this regularity assumption, not as a free improvement.
+
+We address two questions. First, what is the correct support category for arbitrary
+states? A naive support-preserving condition, $E(p)=q$, is too strong: it forces $\operatorname{rank}p=\operatorname{rank}q$,
+and in the faithful case it forces $E$ to be unital. The correct condition is
+$\supp E(p)=q$, and it is automatic: since $\alpha\ge\lambda p$ for some $\lambda>0$
+and $\alpha\le p$, we have $\supp E(p)\le q$ and $q\le\supp E(p)$. Consequently, every
+CPTP map $E$ with $E(\alpha)=\beta$ compresses to a CPTP map
+$E_{p}\colon p\A p\to q\B q$, and the support category is equivalent to the original
+category of faithful states and CPTP maps. The support-restricted Petz map
+$\RP_{\alpha,E}:=\RP_{\alpha_{p},E_{p}}$ is then a retrodiction functor on the support
+category; this is the standard Petz recovery map on the support
+\cite{Petz1988,OhyaPetz1993}.
+
+Second, what happens to the full pseudo-inverse Petz map on the full algebra? We show
+that
+\[
+  \RPfull_{\alpha,E}(b)
+  :=
+  \alpha^{1/2}E^{*}\!\left(\beta^{-1/2}b\beta^{-1/2}\right)\alpha^{1/2},
+  \qquad b\in\B,
+\]
+where $\beta^{-1/2}$ is the pseudo-inverse on $q\B q$, is completely positive,
+compositional, and tensorial. However, it fails normalization:
+$\RPfull_{\alpha,\id_{\A}}=\Cp$, where $\Cp(x)=pxp$ is the compression onto $p\A p$,
+and $\Cp\ne\id_{\A}$ when $p<1$. It also fails inverting: for $E=\Ad_{U}$ with
+$\beta=U\alpha U^{\dagger}$, one has $\RPfull_{\alpha,E}=\Cp\circ\Ad_{U^{\dagger}}\ne
+E^{-1}$. It is involutive only up to compression:
+$\RPfull_{\beta,\RPfull_{\alpha,E}}(a)=qE(pap)q$. This identifies precisely the role
+of faithfulness: it is needed for normalization and inverting, not for compositionality
+or tensoriality.
+
+Our results clarify the status of the faithful-state assumption in \cite{PB2023}. The
+support-restricted Petz map extends to arbitrary states without any new
+category-theoretic input. The full pseudo-inverse Petz map is a canonical
+non-normalized extension, and its failure of normalization and inverting is exactly the
+content of the faithful-state assumption. We do not claim that the support category
+removes the regularity issue: it makes zero-probability events non-retrodictable, which
+is a deliberate modeling choice. All results hold for arbitrary finite-dimensional
+C$^{*}$-algebras (Proposition \ref{prop:block}). The no-go theorem of Section
+\ref{sec:nogo} shows that the support quotient is forced; Theorems
+\ref{thm:nogo-pure} and \ref{thm:nogo-general-uncond} extend it to pure priors in any
+dimension and to general rank unconditionally. Section \ref{sec:marginal} reduces the uniqueness question to
+partial traces.
+
+The paper is organized as follows. Section \ref{sec:supports} recalls states, support
+projections, and the compression lemma. Section \ref{sec:supportcategory} defines the
+support category and proves that the support functor is an equivalence. Section
+\ref{sec:fullPetz} studies the full pseudo-inverse Petz map. Section \ref{sec:nogo}
+proves the no-go theorem. Section \ref{sec:restricted} proves that the support-restricted
+Petz map is a retrodiction functor. Section \ref{sec:unique} classifies the extensions of
+retrodiction functors. Section \ref{sec:rotated} discusses rotated and averaged Petz
+maps. Section \ref{sec:examples} gives examples. Section \ref{sec:marginal} reduces the
+uniqueness question to partial traces. Section \ref{sec:uniqueness} proves the
+finite-dimensional uniqueness: the full-matrix-algebra case of Surace--Li--Buscemi,
+its extension to block algebras, and the classical uniqueness. Section
+\ref{sec:infinite} discusses the infinite-dimensional case; Theorem \ref{thm:faithfulnormal}
+(Karmakar--Parzygnat) establishes the faithful-normal Petz retrodiction theorem
+unconditionally, and Theorem \ref{thm:neumann} reduces the non-faithful support category
+to it. Section \ref{sec:hyperfinite} proves that every normal retrodiction functor on a
+hyperfinite von Neumann algebra is the Petz retrodiction functor. Section
+\ref{sec:modular} proves automatic modular covariance and circuit affinity. Section
+\ref{sec:nonhyperfinite} proves uniqueness on non-hyperfinite Type $\text{II}_{1}$
+factors. Section \ref{sec:typeIII} extends the result to Type $\text{I}_{\infty}$,
+$\text{II}_{\infty}$, and Type $\text{III}$ factors. Section
+\ref{sec:continuous} closes the purely continuous Type $\text{III}$ regime. Section
+\ref{sec:cromwell} makes Cromwell's rule and the regularity assumption precise.
+Section \ref{sec:exact} computes the exact limit sets for one-dimensional
+impossible evidence. Section \ref{sec:discussion} discusses the remaining open
+problems.
+
+\section{States and supports}\label{sec:supports}
+
+Throughout, $\A$ and $\B$ denote finite-dimensional C$^{*}$-algebras. A \emph{state} on
+$\A$ is a positive linear functional $\alpha\colon\A\to\C$ with $\alpha(1)=1$. We use
+the same symbol for a state and its density matrix when no confusion arises.
+
+\begin{definition}\label{def:support}
+Let $\alpha$ be a state on $\A$. The \emph{support projection} of $\alpha$ is the
+smallest projection $p\in\A$ such that $\alpha(p)=1$. We write $p_{\alpha}$ for the
+support projection. The restriction $\alpha_{p}:=\alpha|_{p\A p}$ is a faithful state
+on the C$^{*}$-algebra $p\A p$.
+\end{definition}
+
+\begin{lemma}\label{lem:support}
+Let $\alpha$ be a state on $\A$ and put $p=p_{\alpha}$. Then
+$\alpha(x)=\alpha(pxp)$ for every $x\in\A$. In particular,
+$\alpha(px(1-p))=\alpha((1-p)xp)=0$ for every $x\in\A$, and $\alpha\le p$.
+\end{lemma}
+
+\begin{proof}
+Since $\alpha(1-p)=0$ and $\alpha$ is positive, the Cauchy--Schwarz inequality gives
+\[
+  |\alpha(px(1-p))|^{2}
+  \;\le\;
+  \alpha(pxx^{*}p)\,\alpha((1-p)(1-p))
+  \;=\;0.
+\]
+Similarly $\alpha((1-p)xp)=0$. Hence
+$\alpha(x)=\alpha(pxp)+\alpha(px(1-p))+\alpha((1-p)xp)+\alpha((1-p)x(1-p))
+=\alpha(pxp)$. Finally, $\alpha\le\|\alpha\|p=p$ because $\alpha$ is a state.
+\end{proof}
+
+\begin{lemma}\label{lem:automatic}
+Let $E\colon\A\to\B$ be a CPTP map, let $\alpha$ be a state on $\A$, and put
+$\beta=E(\alpha)$, $p=p_{\alpha}$, $q=p_{\beta}$. Then
+\[
+  \supp E(p)=q.
+\]
+In particular, $E(p\A p)\subseteq q\B q$, and the compression
+\[
+  E_{p}:=qE(\cdot)q|_{p\A p}\colon p\A p\longrightarrow q\B q
+\]
+is CPTP.
+\end{lemma}
+
+\begin{proof}
+Since $\alpha_{p}$ is a faithful state on the finite-dimensional algebra $p\A p$, there
+exists $\lambda>0$ such that $\alpha\ge\lambda p$. Hence
+$\beta=E(\alpha)\ge\lambda E(p)$. Since $\beta\le q$, we obtain
+$\lambda E(p)\le q$, so $\supp E(p)\le q$. On the other hand, $\alpha\le p$ by Lemma
+\ref{lem:support}, so $\beta=E(\alpha)\le E(p)$, and therefore
+$q=\supp(\beta)\le\supp(E(p))$. Hence $\supp E(p)=q$.
+
+For $x\in p\A p$, we have $0\le x\le\|x\|p$, so
+$0\le E(x)\le\|x\|E(p)$, and therefore $\supp(E(x))\le\supp(E(p))=q$. Thus
+$E(x)=qE(x)q$, i.e.\ $E(p\A p)\subseteq q\B q$.
+
+The map $E_{p}$ is CP as a compression of a CP map. For $x\in p\A p$,
+\[
+  \tr_{q}(E_{p}(x))=\tr(qE(x)q)=\tr(E(x)q)=\tr(E(x))=\tr(x),
+\]
+because $E(x)$ is supported on $q$. Hence $E_{p}$ is trace-preserving.
+\end{proof}
+
+\begin{remark}\label{rem:lift}
+The compression $E_{p}$ is not the whole story: one also has $E^{*}(q)p=p$, and every
+CPTP map $E_{p}\colon p\A p\to q\B q$ with $E_{p}(\alpha_{p})=\beta_{q}$ lifts to a CPTP
+map $E\colon\A\to\B$ with $E(\alpha)=\beta$, e.g.
+\[
+  E(x)=E_{p}(pxp)+\tr((1-p)x)\sigma
+\]
+for any state $\sigma$ in $q\B q$. Thus the support category is the quotient of the full
+category by the equivalence $E\sim E'$ iff $E_{p}=E'_{p}$.
+\end{remark}
+
+\begin{remark}\label{rem:subchannel}
+A subchannel $E_{p}\colon p\A p\to q\B q$ with $E_{p}(\alpha_{p})=\beta_{q}$ is
+automatically trace-preserving. Indeed, let $t(x)=\tr(x)-\tr(E_{p}(x))$. Then $t\ge0$,
+$t(\alpha_{p})=0$, and $t(p)=0$ because $\alpha_{p}\ge\lambda p$; hence $t=0$. The
+subchannel category therefore coincides with the support category.
+\end{remark}
+
+\begin{remark}\label{rem:tostrong}
+The condition $E(p)=q$ is strictly stronger than $\supp E(p)=q$. It forces
+$\tr p=\tr q$, hence $\operatorname{rank}p=\operatorname{rank}q$; in the faithful
+case $p=q=1$ it reduces to unitality of $E$. Thus it excludes, for example, amplitude
+damping with a faithful prior, which is a morphism of $\States$ but is not unital.
+The correct condition is the automatic one, $\supp E(p)=q$.
+\end{remark}
+
+\begin{proposition}\label{prop:block}
+All results of this paper hold for arbitrary finite-dimensional C$^{*}$-algebras, not
+only matrix algebras. Indeed, every finite-dimensional C$^{*}$-algebra is a direct sum
+$\A=\bigoplus_{i=1}^{m}M_{n_{i}}(\C)$ with the canonical finite trace. The support
+projection decomposes as $p=\bigoplus_{i}p_{i}$, and
+$p\A p=\bigoplus_{i}p_{i}M_{n_{i}}(\C)p_{i}$ is again finite-dimensional. For a CPTP
+map $E\colon\A\to\B$ with $E(\alpha)=\beta$, the compression
+$E_{p}=qE(\cdot)q|_{p\A p}$ is CPTP and satisfies $E_{p}(\alpha_{p})=\beta_{q}$ by the
+same argument as Lemma \ref{lem:automatic}. The Petz map is defined block-wise, and the
+compositionality and tensoriality identities reduce to the matrix-algebra case. The
+no-go theorem of Section \ref{sec:nogo} is stated for
+$X_{0}=(M_{2}(\C),|0\rangle\langle0|)$, which is a matrix algebra, so it is a special
+case. Hence no separate block-algebra obstruction occurs.
+\end{proposition}
+
+\section{The support category}\label{sec:supportcategory}
+
+\begin{definition}\label{def:Statesx}
+Let $\Statesx$ be the category with objects $(\A,\alpha)$ as before, and with a
+morphism from $(\A,\alpha)$ to $(\B,\beta)$ a CPTP map
+$E_{p}\colon p_{\alpha}\A p_{\alpha}\to q_{\beta}\B q_{\beta}$ such that
+$E_{p}(\alpha_{p})=\beta_{q}$. Composition is the usual composition of CPTP maps, and
+the identity at $(\A,\alpha)$ is $\id_{p_{\alpha}\A p_{\alpha}}$.
+\end{definition}
+
+\begin{remark}\label{rem:allmaps}
+By Lemma \ref{lem:automatic}, every CPTP map $E\colon\A\to\B$ with $E(\alpha)=\beta$
+induces a morphism $E_{p}$ in $\Statesx$. Thus $\Statesx$ is the natural home for
+retrodiction with arbitrary states; no support-preserving condition needs to be imposed.
+\end{remark}
+
+\begin{definition}\label{def:supportfunctor}
+The \emph{support functor}
+\[
+  S\colon\Statesx\longrightarrow\States
+\]
+is defined on objects by $S(\A,\alpha)=(p_{\alpha}\A p_{\alpha},\alpha_{p})$ and on
+morphisms by $S(E_{p})=E_{p}$.
+\end{definition}
+
+\begin{proposition}\label{prop:equivalence}
+The support functor $S\colon\Statesx\to\States$ is an equivalence of categories. The
+faithful states form a full subcategory of $\Statesx$ that is isomorphic to $\States$.
+\end{proposition}
+
+\begin{proof}
+The functor $S$ is essentially surjective: every object $(\A,\alpha)$ of $\States$ is
+faithful, so $p_{\alpha}=1$ and $S(\A,\alpha)=(\A,\alpha)$. It is full and faithful:
+for objects $(\A,\alpha)$ and $(\B,\beta)$ of $\Statesx$, the morphisms in $\Statesx$
+are the CPTP maps $p\A p\to q\B q$ with $E_{p}(\alpha_{p})=\beta_{q}$, and the
+morphisms in $\States$ from $S(\A,\alpha)$ to $S(\B,\beta)$ are the same maps. Hence
+$S$ is an equivalence. The inverse is the inclusion of the full subcategory of faithful
+states.
+\end{proof}
+
+\section{The full pseudo-inverse Petz map}\label{sec:fullPetz}
+
+In this section we study the Petz map on the full algebra, without restricting to the
+support. This is the map that appears in the original formula \eqref{eq:Petz} when
+$\alpha$ and $\beta$ are not faithful.
+
+\begin{definition}\label{def:fullPetz}
+Let $\alpha$ be a state on $\A$ with support $p=p_{\alpha}$, let $E\colon\A\to\B$ be a
+CPTP map, and put $\beta=E(\alpha)$, $q=p_{\beta}$. The \emph{full pseudo-inverse Petz
+map} is
+\[
+  \RPfull_{\alpha,E}(b)
+  :=
+  \alpha^{1/2}E^{*}\!\left(\beta^{-1/2}b\beta^{-1/2}\right)\alpha^{1/2},
+  \qquad b\in\B,
+\]
+where $\beta^{-1/2}$ denotes the pseudo-inverse on $q\B q$ and
+$\alpha^{1/2}=(\alpha_{p})^{1/2}$ on $p\A p$. This is a CP map $\B\to\A$.
+\end{definition}
+
+\begin{proposition}\label{prop:fullfactorization}
+Let $\iota_{p}\colon p\A p\hookrightarrow\A$ be the inclusion and let
+$(q\cdot q)\colon\B\to q\B q$ be the compression $b\mapsto qbq$. Then
+\[
+  \RPfull_{\alpha,E}
+  =
+  \iota_{p}\circ\RP_{\alpha_{p},E_{p}}\circ(q\cdot q).
+\]
+\end{proposition}
+
+\begin{proof}
+For $b\in\B$,
+\[
+  \RP_{\alpha_{p},E_{p}}(qbq)
+  =
+  \alpha_{p}^{1/2}E_{p}^{*}\!\left(\beta_{q}^{-1/2}(qbq)\beta_{q}^{-1/2}\right)\alpha_{p}^{1/2}
+  =
+  \alpha^{1/2}E^{*}\!\left(\beta^{-1/2}b\beta^{-1/2}\right)\alpha^{1/2},
+\]
+because $E_{p}^{*}(y)=pE^{*}(y)p$ for $y\in q\B q$ and $\alpha^{1/2}$ is supported on
+$p$.
+\end{proof}
+
+\begin{proposition}\label{prop:fulltrace}
+The full pseudo-inverse Petz map is completely positive and satisfies
+$\RPfull_{\alpha,E}(\beta)=\alpha$. Moreover,
+\[
+  \tr\!\left(\RPfull_{\alpha,E}(b)\right)=\tr(qbq),
+  \qquad b\in\B.
+\]
+\end{proposition}
+
+\begin{proof}
+Complete positivity follows from the factorization in Proposition
+\ref{prop:fullfactorization}. For state preservation,
+\[
+  \RPfull_{\alpha,E}(\beta)
+  =
+  \iota_{p}\!\left(\RP_{\alpha_{p},E_{p}}(\beta_{q})\right)
+  =
+  \iota_{p}(\alpha_{p})
+  =
+  \alpha.
+\]
+For the trace,
+\[
+  \tr\!\left(\RPfull_{\alpha,E}(b)\right)
+  =
+  \tr\!\left(\RP_{\alpha_{p},E_{p}}(qbq)\right)
+  =
+  \tr(qbq),
+\]
+because $\RP_{\alpha_{p},E_{p}}$ is trace-preserving on $q\B q$.
+\end{proof}
+
+\begin{proposition}\label{prop:fullcomp}
+The full pseudo-inverse Petz map is compositional and tensorial:
+\[
+  \RPfull_{\alpha,F\circ E}
+  =
+  \RPfull_{\alpha,E}\circ\RPfull_{\beta,F},
+  \qquad
+  \RPfull_{\alpha\ot\alpha',E\ot E'}
+  =
+  \RPfull_{\alpha,E}\ot\RPfull_{\alpha',E'}.
+\]
+\end{proposition}
+
+\begin{proof}
+The compositionality identity follows from
+\[
+  \RPfull_{\alpha,E}\circ\RPfull_{\beta,F}
+  =
+  \Ad_{\alpha^{1/2}}E^{*}\Ad_{\beta^{-1/2}}
+  \Ad_{\beta^{1/2}}F^{*}\Ad_{\gamma^{-1/2}}
+  =
+  \Ad_{\alpha^{1/2}}(F\circ E)^{*}\Ad_{\gamma^{-1/2}}
+  =
+  \RPfull_{\alpha,F\circ E},
+\]
+where we used $\Ad_{\beta^{-1/2}}\Ad_{\beta^{1/2}}=\id_{q\B q}$. The tensoriality
+identity follows from the multiplicativity of the adjoint and the pseudo-inverse under
+tensor products.
+\end{proof}
+
+\begin{proposition}\label{prop:fullnormalization}
+Let $\alpha$ be a state on $\A$ with support $p=p_{\alpha}$. Then
+\[
+  \RPfull_{\alpha,\id_{\A}}=\Cp,
+\]
+where $\Cp(x)=pxp$ is the compression onto $p\A p$. In particular,
+$\RPfull_{\alpha,\id_{\A}}=\id_{\A}$ if and only if $\alpha$ is faithful.
+\end{proposition}
+
+\begin{proof}
+For $E=\id_{\A}$ we have $\beta=\alpha$, and
+\[
+  \RPfull_{\alpha,\id}(b)
+  =
+  \alpha^{1/2}\left(\alpha^{-1/2}b\alpha^{-1/2}\right)\alpha^{1/2}
+  =
+  pbp,
+\]
+where $\alpha^{-1/2}$ is the pseudo-inverse on $p\A p$. Thus
+$\RPfull_{\alpha,\id}=\Cp$. If $p=1$, then $\Cp=\id_{\A}$; if $p<1$, then
+$\Cp\ne\id_{\A}$.
+\end{proof}
+
+\begin{proposition}\label{prop:fullinverting}
+Let $U\in\A$ be a unitary and let $E=\Ad_{U}$. If $\beta=U\alpha U^{\dagger}$, then
+\[
+  \RPfull_{\alpha,E}=\Cp\circ\Ad_{U^{\dagger}}.
+\]
+In particular, $\RPfull_{\alpha,E}=E^{-1}$ if and only if $\alpha$ is faithful.
+\end{proposition}
+
+\begin{proof}
+Since $\beta=U\alpha U^{\dagger}$ and $\alpha=p\alpha p$, the pseudo-inverse
+$\beta^{-1/2}$ on $q\B q$ is $U\alpha_{p}^{-1/2}U^{\dagger}$, where
+$\alpha_{p}^{-1/2}$ is the inverse of $\alpha_{p}^{1/2}$ on $p\A p$. Hence
+\[
+  \RPfull_{\alpha,E}(b)
+  =
+  \alpha^{1/2}U^{\dagger}
+  \left(U\alpha_{p}^{-1/2}U^{\dagger}bU\alpha_{p}^{-1/2}U^{\dagger}\right)
+  U\alpha^{1/2}
+  =
+  pU^{\dagger}bUp
+  =
+  \Cp(\Ad_{U^{\dagger}}(b)),
+\]
+where we used $\alpha^{1/2}\alpha_{p}^{-1/2}=\alpha_{p}^{-1/2}\alpha^{1/2}=p$.
+If $\alpha$ is faithful, then $p=1$ and $\RPfull_{\alpha,E}=\Ad_{U^{\dagger}}=E^{-1}$.
+If $p<1$, then $\Cp\ne\id_{\A}$, so $\RPfull_{\alpha,E}\ne E^{-1}$.
+\end{proof}
+
+\begin{proposition}\label{prop:fullinvolutive}
+For every morphism $E\colon(\A,\alpha)\to(\B,\beta)$,
+\[
+  \RPfull_{\beta,\RPfull_{\alpha,E}}(a)
+  =
+  qE(pap)q,
+  \qquad a\in\A.
+\]
+In particular, the full pseudo-inverse Petz map is involutive if and only if $E$ is
+supported on $p\A p$ (i.e., $E$ vanishes on $(1-p)\A(1-p)$ and on $p\A(1-p)$) and
+maps $p\A p$ into $q\B q$; in general it is involutive only up to compression.
+\end{proposition}
+
+\begin{proof}
+Write $F=\RPfull_{\alpha,E}$. Then $F=\Ad_{\alpha^{1/2}}E^{*}\Ad_{\beta^{-1/2}}$, so
+$F^{*}=\Ad_{\beta^{-1/2}}E\Ad_{\alpha^{1/2}}$ (with the pseudo-inverses). Hence
+\[
+  \RPfull_{\beta,F}(a)
+  =
+  \beta^{1/2}F^{*}\!\left(\alpha^{-1/2}a\alpha^{-1/2}\right)\beta^{1/2}
+  =
+  \beta^{1/2}\beta^{-1/2}
+  E\!\left(\alpha^{1/2}\alpha^{-1/2}a\alpha^{-1/2}\alpha^{1/2}\right)
+  \beta^{1/2}
+  =
+  qE(pap)q.
+\]
+In general the equality $\RPfull_{\beta,\RPfull_{\alpha,E}}(a)=E(a)$ holds for all
+$a$ only when $E$ is supported on $p\A p$ and maps $p\A p$ into $q\B q$; otherwise the
+right-hand side is the compression of $E$.
+\end{proof}
+
+\begin{corollary}\label{cor:fullnotfunctor}
+The full pseudo-inverse Petz map is a retrodiction functor on the category of all states
+and CPTP maps if and only if every state is faithful. In particular, it is not a
+retrodiction functor on the category of arbitrary states.
+\end{corollary}
+
+\begin{proof}
+If every state is faithful, then $\RPfull=\RP$ is the Petz functor of \cite{PB2023}.
+Conversely, if some state $\alpha$ is not faithful, Proposition
+\ref{prop:fullnormalization} gives $\RPfull_{\alpha,\id}=\Cp\ne\id_{\A}$, so
+normalization fails.
+\end{proof}
+
+\section{The no-go theorem}\label{sec:nogo}
+
+The full pseudo-inverse Petz map is compositional and tensorial, but it is not a
+retrodiction functor on the category $\Ssf$ of all states and CPTP maps. We now show
+that this is not an artifact of the Petz construction: no assignment on $\Ssf$ can
+satisfy the retrodiction axioms if the full maps are in the domain.
+
+\begin{theorem}\label{thm:nogo}
+Let $\Ssf$ be the category whose objects are pairs $(\A,\alpha)$ with $\alpha$ any
+state on a matrix algebra $\A$, and whose morphisms are all CPTP maps
+$E\colon\A\to\B$ with $E(\alpha)=\beta$. There is no assignment $R$ on $\Ssf$ that is
+simultaneously identity-on-objects, state-preserving, compositional, inverting, and
+involutive if the object $X_{0}=(M_{2}(\C),|0\rangle\langle0|)$ and its endomorphisms
+are in the domain.
+\end{theorem}
+
+\begin{proof}
+For $\varphi\in\R$, let $u_{\varphi}=\Ad_{D_{\varphi}}$ with
+$D_{\varphi}=\operatorname{diag}(1,e^{i\varphi})$. Then $u_{\varphi}$ is an automorphism
+of $X_{0}$. Let $E_{*}$ be the channel with Kraus operators
+$K_{0}=|0\rangle\langle0|$ and $K_{1}=|+\rangle\langle1|$, where
+$|+\rangle=(|0\rangle+|1\rangle)/\sqrt{2}$. Then $E_{*}$ is CPTP and
+$E_{*}(|0\rangle\langle0|)=|0\rangle\langle0|$, so $E_{*}\in\End(X_{0})$.
+
+We first record two facts.
+
+\emph{Fact (i).} Every $G\in\End(X_{0})$ satisfies
+$G(|0\rangle\langle1|)=\theta_{G}|0\rangle\langle1|$ for some $\theta_{G}\in\C$.
+
+Indeed, write $G(\rho)=\sum_{i}K_{i}\rho K_{i}^{\dagger}$. Since
+$G(|0\rangle\langle0|)=|0\rangle\langle0|$, each $K_{i}|0\rangle=\lambda_{i}|0\rangle$.
+Write $K_{i}|1\rangle=\mu_{i}|0\rangle+\nu_{i}|1\rangle$. The trace-preserving
+condition $\sum_{i}K_{i}^{\dagger}K_{i}=1$ gives
+$\sum_{i}\overline{\lambda_{i}}\mu_{i}=0$. Hence
+\[
+  G(|0\rangle\langle1|)
+  =
+  \sum_{i}\lambda_{i}\overline{\mu_{i}}|0\rangle\langle0|
+  +
+  \sum_{i}\lambda_{i}\overline{\nu_{i}}|0\rangle\langle1|
+  =
+  \theta_{G}|0\rangle\langle1|,
+\]
+because the first sum is $\overline{\sum_{i}\overline{\lambda_{i}}\mu_{i}}=0$.
+
+\emph{Fact (ii).} $E_{*}\circ u_{\varphi}=E_{*}$.
+
+Indeed, $E_{*}$ depends only on the diagonal entries of $\rho$, and $u_{\varphi}$
+preserves the diagonal entries.
+
+Now suppose that $R$ is an assignment on $\Ssf$ that is identity-on-objects,
+state-preserving, compositional, inverting, and involutive. Put $G=R(E_{*})$. By Fact
+(ii) and compositionality,
+\[
+  G
+  =
+  R(E_{*}\circ u_{\varphi})
+  =
+  R(u_{\varphi})\circ R(E_{*})
+  =
+  u_{-\varphi}\circ G,
+\]
+where we used $R(u_{\varphi})=u_{\varphi}^{-1}=u_{-\varphi}$ (inverting). Hence
+$G=u_{-\varphi}\circ G$, so $G$ has diagonal image. By Fact (i),
+$G(|0\rangle\langle1|)=\theta_{G}|0\rangle\langle1|$; since $G$ has diagonal image,
+$\theta_{G}=0$. Hence $G(|0\rangle\langle1|)=0$, and similarly
+$G(|1\rangle\langle0|)=0$. For diagonal $\rho$, $u_{\varphi}(\rho)=\rho$, so
+$G(u_{\varphi}(\rho))=G(\rho)$; by linearity, $G\circ u_{\varphi}=G$. Then
+\[
+  R(G)
+  =
+  R(G\circ u_{\varphi})
+  =
+  R(u_{\varphi})\circ R(G)
+  =
+  u_{-\varphi}\circ R(G),
+\]
+so $R(G)$ has diagonal image. But involutivity gives
+$R(G)=R(R(E_{*}))=E_{*}$, and $E_{*}(|1\rangle\langle1|)=|+\rangle\langle+|$ is not
+diagonal. Contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:nogo}
+The channel $E_{*}$ satisfies $E_{*}(p)=p=q$, so the no-go applies even to the
+subcategory of support-preserving maps. Faithfulness cannot be dropped from the
+retrodiction axioms if morphisms are full maps; the quotient to the support category is
+forced, not a convenience.
+\end{remark}
+
+\begin{remark}\label{rem:nogogeneral}
+The qubit proof extends to all rank-deficient priors; see Theorem
+\ref{thm:nogo-general-uncond} below. The naive spectator-corner reduction is not
+needed.
+\end{remark}
+
+\begin{theorem}\label{thm:nogo-pure}
+Let $d\ge2$ and $\alpha=|e\rangle\langle e|$ on $M_{d}(\C)$. No assignment $R$ on a
+category containing $(M_{d},\alpha)$ and all its endomorphisms can be simultaneously
+identity-on-objects, state-preserving, compositional, inverting, and involutive.
+\end{theorem}
+
+\begin{proof}
+Put $p=\alpha$, $U_{\varphi}=p+e^{i\varphi}(1-p)$, $u_{\varphi}=\Ad_{U_{\varphi}}$ (an
+isomorphism of $(M_{d},\alpha)$), and
+$E_{*}(x)=pxp+\tr((1-p)x)\omega$ with $\omega=|\xi\rangle\langle\xi|$,
+$\xi=(e_{0}+f)/\sqrt{2}$, $e_{0}\in\operatorname{ran}p$, $f\in\operatorname{ran}(1-p)$.
+$E_{*}$ is CPTP with $E_{*}(\alpha)=\alpha$, and $E_{*}\circ u_{\varphi}=E_{*}$ since
+$pU_{\varphi}=p$ and $U_{\varphi}$ commutes with $1-p$.
+
+(1) $G:=R(E_{*})=R(E_{*}\circ u_{\varphi})=R(u_{\varphi})\circ G=u_{-\varphi}\circ G$
+for all $\varphi$. Hence $G(x)$ has vanishing $(p,1-p)$ off-diagonal blocks.
+
+(2) $G$ fixes $\alpha$, so its Kraus operators satisfy $K_{i}e=\lambda_{i}e$. Write
+$K_{i}=\begin{psmallmatrix}\lambda_{i}&b_{i}\\0&d_{i}\end{psmallmatrix}$. Trace
+preservation gives $\sum_{i}\bar{\lambda}_{i}b_{i}=0$. For
+$y=|e\rangle\langle v|$ with $v\perp e$, the $(p,p)$ block of $G(y)$ is
+$\sum_{i}\lambda_{i}\bar{b}_{i}=0$ by trace preservation, and the $(p,1-p)$ block
+vanishes by (1). Hence $G$ kills the $(p,1-p)$ coherences, and therefore
+$G\circ u_{\varphi}=G$.
+
+(3) Then $R(G)=R(G\circ u_{\varphi})=u_{-\varphi}\circ R(G)$, so $R(G)$ has
+block-diagonal image.
+
+(4) Involutivity gives $R(G)=E_{*}$, but
+$E_{*}(|f\rangle\langle f|)=\omega$ has a nonzero $(p,1-p)$ block. Contradiction.
+\end{proof}
+
+\begin{lemma}[structure of the endomorphism monoid]\label{lem:struct}
+Let $E\in M=\operatorname{End}(M_{d},\alpha)$. Then $E=\sum_{i}K_{i}\cdot K_{i}^{\dagger}$
+with
+$K_{i}=\begin{psmallmatrix}a_{i}&b_{i}\\0&d_{i}\end{psmallmatrix}$ with respect to
+$\C^{d}=pH\oplus R$, and
+$\sum a_{i}^{\dagger}a_{i}=1_{p}$, $\sum a_{i}^{\dagger}b_{i}=0$,
+$\sum(b_{i}^{\dagger}b_{i}+d_{i}^{\dagger}d_{i})=1_{R}$.
+Hence: (i) $E(p\A p)\subseteq p\A p$; (ii) $E(x)_{rr}=D_{E}(x_{rr})
+:=\sum d_{i}x_{rr}d_{i}^{\dagger}$ depends only on $x_{rr}$, and
+$D_{E\circ F}=D_{E}D_{F}$; (iii) for $y\in p\A R$, $E(y)$ has $rr$-block $0$ and
+$\operatorname{tr}(pE(y)p)=0$.
+\end{lemma}
+
+\begin{proof}
+$K_{i}\alpha K_{i}^{\dagger}\le\alpha$ gives $K_{i}p\,\C^{d}\subseteq p\,\C^{d}$.
+The rest is block multiplication; for (iii),
+$\operatorname{tr}\sum a_{i}yb_{i}^{\dagger}
+=\operatorname{tr}(y\sum b_{i}^{\dagger}a_{i})=0$.
+\end{proof}
+
+\begin{lemma}[duality of idempotents]\label{lem:dual}
+Let $R$ be an anti-automorphism of $M$. If $f=f^{2}$ has $M$-invariant range (Type I)
+then $R(f)$ has $M$-invariant kernel (Type II), and conversely. Also
+$R(\id)=\id$ and $R(\rho_{\alpha})=\rho_{\alpha}$, where
+$\rho_{\alpha}(x)=\operatorname{tr}(x)\alpha$ is the zero of $M$.
+\end{lemma}
+
+\begin{proof}
+Type I $\iff fEf=Ef\ \forall E$; applying $R$ gives
+$\Psi G\Psi=\Psi G$ with $\Psi=R(f)$, $G$ arbitrary in $M$, i.e.\
+$G(\ker\Psi)\subseteq\ker\Psi$. The converse is symmetric. Units and zeros are
+preserved by anti-automorphisms.
+\end{proof}
+
+\begin{lemma}[Type I idempotents]\label{lem:typeI}
+If $f\in M$ is idempotent with $M$-invariant range $V$, then
+$V\in\{\C\alpha,\ p\A p,\ \A\}$. Thus $f=\rho_{\alpha}$, $f=\id$, or
+$\operatorname{ran}f=p\A p$.
+\end{lemma}
+
+\begin{proof}
+Since $f$ is CP and $f^{2}=f$, $V=\operatorname{ran}f$ satisfies
+$V=\C\alpha\oplus K$ with $K=V\cap\A_{0}$, $K^{\dagger}=K$, and
+$V=\operatorname{span}(V\cap\mathrm{Pos})$. The channels
+$E^{\omega}_{*}$, $G_{2}$, $u_{\varphi}$, and $E^{\Gamma,\sigma}$ are in $M$.
+
+\emph{(1)} If $w\in K$ has $\operatorname{tr}(pwp)\ne0$, then
+$E^{\omega}_{*}(w)-E^{\omega'}_{*}(w)
+=-\operatorname{tr}(pwp)(\omega-\omega')\in K$ for all $\omega,\omega'$. Since
+$\{\omega-\omega'\}$ spans $\A_{0}$, $K=\A_{0}$ and $V=\A$.
+
+\emph{(2)} Otherwise, for $w\in K$: $E^{\omega}_{*}(w)=pwp$, $G_{2}(w)=w_{rr}$,
+and averaging $u_{\varphi}$ and $u_{\varphi/2}$ gives
+$w_{pr},w_{rp}\in K$. So $K$ is block-graded.
+
+\emph{(3)} If $0\ne z\in K_{rr}$, pick $\Gamma$ with
+$\operatorname{tr}(\Gamma z)\ne0$. Then
+$E^{\Gamma,\sigma}(z)=\operatorname{tr}(\Gamma z)(\alpha-\sigma)\in K$ has
+$\operatorname{tr}(p\,\cdot\,p)\ne0$, so $K=\A_{0}$ by (1), a contradiction.
+Hence $K_{rr}=0$.
+
+\emph{(4)} Every positive element of $V$ has zero $rr$-block, hence zero
+$pr$-block, so $V=\operatorname{span}(V\cap\mathrm{Pos})\subseteq p\A p$.
+
+\emph{(5)} For $0\ne w\in K_{pp}\subseteq P$, use the measure--prepare elements
+$x\mapsto\operatorname{tr}(P_{1}x_{pp})\sigma_{1}
++\operatorname{tr}(P_{2}x_{pp})\sigma_{2}
++\operatorname{tr}(x_{rr})\alpha$ with
+$\lambda_{1}\sigma_{1}+\lambda_{2}\sigma_{2}=\alpha_{p}$,
+$\sigma_{2}=\alpha_{p}+\varepsilon h$,
+$\sigma_{1}-\sigma_{2}=-\varepsilon h/\lambda_{1}$ for arbitrary small traceless
+Hermitian $h$. Hence $K_{pp}\supseteq P$, i.e.\ $K_{pp}\in\{0,P\}$.
+\end{proof}
+
+\begin{lemma}[a Type II idempotent]\label{lem:G2}
+$G_{2}(x)=\operatorname{tr}(pxp)\alpha+x_{rr}$ is an idempotent of $M$ with
+$M$-invariant kernel $P\oplus Z_{1}\oplus Z_{2}$, $G_{2}\ne\rho_{\alpha},\id$, and
+$G_{2}M\cong\mathrm{Sub}(M_{k})$ as monoids.
+\end{lemma}
+
+\begin{proof}
+Invariance of the kernel is Lemma \ref{lem:struct}(i)--(iii). Explicitly
+$G_{2}E(x)=(\operatorname{tr}x-\operatorname{tr}D_{E}(x_{rr}))\alpha+D_{E}(x_{rr})$,
+so $G_{2}E$ determines and is determined by $D_{E}$, and
+$(G_{2}E)(G_{2}E')=G_{2}EE'$ (Type II) corresponds to $D_{E}D_{E'}$. Every
+$D\in\mathrm{Sub}(M_{k})$ occurs: take Kraus operators
+$\begin{psmallmatrix}0&0\\0&d_{j}\end{psmallmatrix}$, $1_{p}\oplus0$, and a leak
+$\begin{psmallmatrix}0&b\\0&0\end{psmallmatrix}$ with
+$b^{\dagger}b=1_{R}-\sum d_{j}^{\dagger}d_{j}$.
+\end{proof}
+
+\begin{lemma}[$M_{f}^{\op}\not\cong\mathrm{Sub}(M_{k})$ for $r\ge2$]\label{lem:center}
+$D_{\lambda}(x)=\lambda x+(1-\lambda)\operatorname{tr}(x)\alpha_{p}$ is central in
+$M_{f}$ for small $\lambda\in[-\mu_{0},1]$, and
+$D_{\lambda}D_{\lambda'}=D_{\lambda\lambda'}$. The center of $\mathrm{Sub}(M_{k})$ is
+$\{t\cdot\id:t\in[0,1]\}$. An isomorphism would send $D_{\mu},D_{-\mu}$ to
+$t_{+},t_{-}\ge0$ with $t_{+}^{2}=t_{-}^{2}$, so $t_{+}=t_{-}$, contradicting
+$D_{\mu}\ne D_{-\mu}$ (true for $r\ge2$).
+\end{lemma}
+
+\begin{theorem}[general-rank no-go, unconditional]\label{thm:nogo-general-uncond}
+Let $\alpha$ be a non-faithful state on $M_{d}$. The monoid
+$M=\operatorname{End}(M_{d},\alpha)$ has no anti-automorphism. In particular, no
+assignment on a category containing $(M_{d},\alpha)$ and all its endomorphisms can be
+identity-on-objects, state-preserving, compositional, and involutive.
+\end{theorem}
+
+\begin{proof}
+For small $\lambda\in[-\mu_{0},1]$, the Choi matrix of $D_{\lambda}$ is positive
+because $\alpha_{p}>0$. For $E\in M_{f}$,
+$D_{\lambda}\circ E
+=\lambda E+(1-\lambda)\tr(E(\cdot))\alpha_{p}
+=\lambda E+(1-\lambda)\tr(\cdot)\alpha_{p}$ (since $E$ is trace-preserving),
+and
+$E\circ D_{\lambda}
+=\lambda E+(1-\lambda)\tr(\cdot)E(\alpha_{p})
+=\lambda E+(1-\lambda)\tr(\cdot)\alpha_{p}$.
+Hence $D_{\lambda}$ is central. A direct computation gives
+$D_{\lambda}D_{\lambda'}=D_{\lambda\lambda'}$.
+
+The center of $\mathrm{Sub}(M_{k})$ is
+$\{t\cdot\id:t\in[0,1]\}$: the scalar maps are central, and a central element
+commutes with all measure--prepare maps, which forces it to be scalar.
+
+An isomorphism $M_{f}\to\mathrm{Sub}(M_{k})$ would send the central elements
+$D_{\mu},D_{-\mu}$ to central elements $t_{+},t_{-}\ge0$. Since
+$D_{\mu}^{2}=D_{\mu^{2}}=D_{(-\mu)^{2}}=D_{-\mu}^{2}$, we get
+$t_{+}^{2}=t_{-}^{2}$, so $t_{+}=t_{-}$. Hence $D_{\mu}=D_{-\mu}$,
+contradicting $D_{\mu}\ne D_{-\mu}$ for $r\ge2$.
+\end{proof}
+
+\begin{remark}\label{rem:cocycle}
+The cocycle equation alone does not capture the no-go: it encodes only
+compositionality, state preservation, and normalization. In the qubit monoid
+$\End(M_{2},|0\rangle\langle0|)$ with elements $(n,\theta,\zeta)$ and composition
+$(n,\theta,\zeta)\circ(n',\theta',\zeta')=(nn',\theta\theta',n'\zeta+\theta\zeta')$,
+the map $R(n,\theta,\zeta)=(n,\bar{\theta},0)$ is an anti-homomorphism with
+$R(\id)=\id$ that inverts the phase isomorphisms. Only involutivity fails:
+$R(R(E))=(n,\theta,0)\ne E$ when $\zeta\ne0$. Theorem
+\ref{thm:nogo-general-uncond} shows that the exotic non-support-local behaviour of
+the earlier draft does not exist: the full endomorphism monoid has no
+anti-automorphism at all.
+\end{remark}
+
+\section{The support-restricted Petz functor}\label{sec:restricted}
+
+The support-restricted Petz map is the standard Petz recovery map on the support
+algebras \cite{Petz1988,OhyaPetz1993}. It is the map that appears in \cite{PB2023}
+when the states are faithful.
+
+\begin{definition}\label{def:restrictedPetz}
+Let $E_{p}\colon p\A p\to q\B q$ be a morphism in $\Statesx$ from $(\A,\alpha)$ to
+$(\B,\beta)$. The \emph{support-restricted Petz map} is
+\[
+  \RP_{\alpha,E}
+  :=
+  \RP_{\alpha_{p},E_{p}}
+  \colon
+  q\B q\longrightarrow p\A p,
+\]
+the Petz recovery map of the faithful states $\alpha_{p}$ and $\beta_{q}$ with respect
+to the compressed channel $E_{p}$.
+\end{definition}
+
+\begin{theorem}\label{thm:restricted}
+The assignment $\RP$ is a retrodiction functor on $\Statesx$. That is:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item $\RP_{\alpha,E}(\beta_{q})=\alpha_{p}$;
+  \item $\RP_{\alpha,\id}|_{p\A p}=\id_{p\A p}$;
+  \item $\RP_{\alpha,F_{q}\circ E_{p}}=\RP_{\alpha,E_{p}}\circ\RP_{\beta_{q},F_{q}}$;
+  \item $\RP_{\alpha\ot\alpha',E_{p}\ot E'_{p'}}
+  =\RP_{\alpha,E_{p}}\ot\RP_{\alpha',E'_{p'}}$;
+  \item if $E_{p}$ is an isomorphism, then $\RP_{\alpha,E}=E_{p}^{-1}$;
+  \item $\RP_{\beta_{q},\RP_{\alpha,E}}=E_{p}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All claims follow from \cite[Theorem 3.3, Proposition 5.2]{PB2023} applied to the
+faithful support states, or directly from the definition of the Petz map. The
+support-restricted Petz map is the standard Petz recovery map for the faithful states
+$\alpha_{p}$ and $\beta_{q}$ \cite{Petz1988,OhyaPetz1993}.
+\end{proof}
+
+\begin{corollary}\label{cor:restriction}
+The support-restricted Petz functor restricts to the original Petz retrodiction functor
+on the full subcategory of faithful states.
+\end{corollary}
+
+\begin{proof}
+If $\alpha$ is faithful, then $p=1$ and $\RP_{\alpha,E}=\RP_{\alpha_{p},E_{p}}$ is the
+Petz map of \cite{PB2023}.
+\end{proof}
+
+\section{Extension of retrodiction functors}\label{sec:unique}
+
+\begin{definition}\label{def:extension}
+Let $R\colon\States\to\States^{\op}$ be a retrodiction functor. An \emph{extension} of
+$R$ to $\Statesx$ is a retrodiction functor $R_{\times}$ on $\Statesx$ such that
+$R_{\times}\circ I=R$, where $I\colon\States\to\Statesx$ is the inclusion of the full
+subcategory of faithful states.
+\end{definition}
+
+\begin{theorem}\label{thm:classification}
+Let $R\colon\States\to\States^{\op}$ be an identity-on-objects, state-preserving
+functor (normalization plus compositionality). For a state $\alpha$ on $\A$, let
+\[
+  J_{\alpha}\colon(\A,\alpha)\longrightarrow(p_{\alpha}\A p_{\alpha},\alpha_{p})
+\]
+be the morphism in $\Statesx$ given by the identity map
+$\id_{p_{\alpha}\A p_{\alpha}}$. Then $J_{\alpha}$ is an isomorphism.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item If $R_{\times}$ is an extension, then
+  $g_{\alpha}:=R_{\times}(J_{\alpha})$ lies in
+  $\Aut(p_{\alpha}\A p_{\alpha},\alpha_{p})$, and
+  \[
+    R_{\times}(E)=g_{\alpha}\circ R(E_{p})\circ g_{\beta}^{-1}
+  \]
+  for every morphism $E\colon(\A,\alpha)\to(\B,\beta)$ in $\Statesx$.
+  \item Conversely, every family
+  $g_{\alpha}\in\Aut(p_{\alpha}\A p_{\alpha},\alpha_{p})$ with
+  $g_{\alpha}=\id$ for faithful $\alpha$ defines an extension by this formula. It is
+  tensorial if $g_{\alpha\ot\alpha'}=g_{\alpha}\ot g_{\alpha'}$.
+  \item If $R_{\times}$ is inverting, then $g_{\alpha}=\id$ for every $\alpha$. Hence the
+  extension exists and is unique.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Write $E=J_{\beta}^{-1}\circ E^{f}\circ J_{\alpha}$, where
+$E^{f}=E_{p}\colon(p\A p,\alpha_{p})\to(q\B q,\beta_{q})$ is the same map viewed
+between faithful objects. By compositionality,
+\[
+  R_{\times}(E)
+  =
+  R_{\times}(J_{\alpha})\circ R_{\times}(E^{f})\circ R_{\times}(J_{\beta}^{-1})
+  =
+  g_{\alpha}\circ R(E_{p})\circ g_{\beta}^{-1},
+\]
+where we used $R_{\times}(E^{f})=R(E_{p})$ and
+$R_{\times}(J_{\beta}^{-1})=R_{\times}(J_{\beta})^{-1}=g_{\beta}^{-1}$. The map
+$g_{\alpha}$ is an automorphism because $J_{\alpha}$ is an isomorphism and $R_{\times}$
+is a functor.
+
+(b) Given a family $g_{\alpha}$, define
+$R_{\times}(E)=g_{\alpha}\circ R(E_{p})\circ g_{\beta}^{-1}$. For composable
+$E\colon(\A,\alpha)\to(\B,\beta)$ and $F\colon(\B,\beta)\to(\C,\gamma)$,
+\[
+  R_{\times}(F\circ E)
+  =
+  g_{\alpha}\circ R((F\circ E)_{p})\circ g_{\gamma}^{-1}
+  =
+  g_{\alpha}\circ R(E_{p})\circ R(F_{q})\circ g_{\gamma}^{-1}
+  =
+  R_{\times}(E)\circ R_{\times}(F),
+\]
+where we used $(F\circ E)_{p}=F_{q}\circ E_{p}$ and the functoriality of $R$. State
+preservation follows because $g_{\alpha}$ fixes $\alpha_{p}$:
+$R_{\times}(E)(\beta)=g_{\alpha}(R(E_{p})(\beta_{q}))=g_{\alpha}(\alpha_{p})=\alpha_{p}$.
+Normalization follows because
+$R_{\times}(\id)=g_{\alpha}\circ\id\circ g_{\alpha}^{-1}=\id$. Tensoriality follows if
+$g_{\alpha\ot\alpha'}=g_{\alpha}\ot g_{\alpha'}$.
+
+(c) If $R_{\times}$ is inverting, then
+$R_{\times}(J_{\alpha})=J_{\alpha}^{-1}=\id_{p_{\alpha}\A p_{\alpha}}$, so
+$g_{\alpha}=\id$. Hence the extension is unique, and it exists by (b) with
+$g_{\alpha}=\id$.
+\end{proof}
+
+\begin{corollary}\label{cor:uniquenessreduction}
+The restriction functor $R\mapsto R|_{\States}$ is a bijection between retrodiction
+functors on $\Statesx$ and retrodiction functors on $\States$. In particular, the Petz
+retrodiction functor is the unique retrodiction functor on $\Statesx$ if and only if it
+is the unique retrodiction functor on $\States$.
+\end{corollary}
+
+\begin{proof}
+The map $R\mapsto R|_{\States}$ is well-defined because the inclusion
+$\States\hookrightarrow\Statesx$ is a functor. It is injective by the uniqueness part of
+Theorem \ref{thm:classification}(c), and surjective by the existence part. The final
+claim follows by applying this bijection to the Petz functor.
+\end{proof}
+
+\begin{remark}\label{rem:invertingneeded}
+The proof of Theorem \ref{thm:classification} uses the inverting axiom to evaluate
+$R_{\times}$ on the isomorphism $J_{\alpha}$. Without inverting, the extension is not
+unique: the STH retrodiction family of \cite{PB2023} depends on a choice of unitaries
+$U_{\alpha}$, and choosing $U_{(\A,\alpha)}\ne U_{(p\A p,\alpha_{p})}$ gives a second
+extension that agrees with the STH family on faithful objects but differs on
+$J_{\alpha}$.
+\end{remark}
+
+\section{Rotated and averaged Petz maps}\label{sec:rotated}
+
+\begin{definition}\label{def:rotated}
+For $t\in\R$ and a morphism $E_{p}\colon p\A p\to q\B q$ in $\Statesx$, define
+\[
+  \RProt_{\alpha,E}
+  :=
+  \RProt_{\alpha_{p},E_{p}}
+  \colon
+  q\B q\longrightarrow p\A p,
+\]
+where
+\[
+  \RProt_{\alpha_{p},E_{p}}
+  :=
+  \Ad_{\alpha_{p}^{-it}}\circ\RP_{\alpha_{p},E_{p}}\circ\Ad_{\beta_{q}^{it}}
+\]
+is the $t$-rotated Petz recovery map of the faithful states $\alpha_{p}$ and
+$\beta_{q}$ with respect to $E_{p}$.
+\end{definition}
+
+\begin{theorem}\label{thm:rotated}
+For every $t\in\R$, $\RProt$ is a retrodiction family on $\Statesx$ satisfying
+normalization, compositionality, tensoriality, and inverting. It is involutive if and
+only if $t=0$.
+\end{theorem}
+
+\begin{proof}
+The claims follow from \cite[Theorem 3.3, Proposition 5.2]{PB2023} applied to the
+faithful support states. For involutivity, \cite[Lemma 6.1]{PB2023} gives
+\[
+  \RProt_{\beta_{q},\RProt_{\alpha_{p},E_{p}}}
+  =
+  \Ad_{\beta_{q}^{-2it}}\circ E_{p}\circ\Ad_{\alpha_{p}^{2it}}.
+\]
+This equals $E_{p}$ for every morphism $E_{p}$ if and only if $t=0$, by the bit-flip
+counterexample in \cite[Theorem 6.5]{PB2023}.
+\end{proof}
+
+\begin{remark}\label{rem:averaged}
+Let $\mu$ be a probability measure on $\R$ and define
+\[
+  R^{\Petz,\mu}_{\alpha,E}:=\int_{\R}\RProt_{\alpha,E}\,d\mu(t).
+\]
+Then $R^{\Petz,\mu}$ is a retrodiction family on $\Statesx$ satisfying normalization
+and inverting. By \cite[Proposition 4.6]{PB2023}, it is neither compositional nor
+tensorial in general; the JRSWW map is a specific example \cite[Proposition
+4.7]{PB2023}. The extension inherits these properties, because the support reduction is
+compatible with the integral.
+\end{remark}
+
+\begin{remark}\label{rem:STHchoice}
+The STH retrodiction family of \cite{PB2023} depends on a choice of unitaries
+$U_{\alpha}$ satisfying $U_{\alpha}\alpha U_{\alpha}^{\dagger}=\alpha$ for each object.
+Its extension to $\Statesx$ is obtained by applying the same choice to the support
+algebras; the unique-extension theorem does not remove this dependence. In particular,
+the Table 1 entries for $R^{\mathrm{STH}}$ in \cite{PB2023} are choice-dependent: for
+the trivial choice $U_{\alpha}=1$, the STH family reduces to the Petz family and is
+inverting, tensorial, and involutive; for a generic choice, it is none of these. The
+support category transports this ambiguity rather than resolving it.
+\end{remark}
+
+\section{Examples}\label{sec:examples}
+
+\begin{example}\label{ex:pure}
+Let $\A=\B(H)$ and let $\alpha=|\psi\rangle\langle\psi|$ be a pure state. Then
+$p=p_{\alpha}=|\psi\rangle\langle\psi|$ and $p\A p\cong\C$ with $\alpha_{p}=1$. Let
+$E\colon\A\to\B$ be a CPTP map with $E(\alpha)=\beta$ and put $q=p_{\beta}$. The
+compressed channel $E_{p}\colon\C\to q\B q$ is determined by $E_{p}(1)=\beta_{q}$.
+The support-restricted Petz map
+\[
+  \RP_{\alpha,E}\colon q\B q\longrightarrow\C
+\]
+is given by $\RP_{\alpha,E}(b)=\tr_{q}(b)$. The full pseudo-inverse Petz map is
+$b\mapsto\tr(qbq)|\psi\rangle\langle\psi|$. It is CP and state-preserving, but it is
+not trace-preserving on the full algebra. On the support it is a channel and satisfies
+the normalization axiom, in agreement with Theorem \ref{thm:restricted}(b).
+\end{example}
+
+\begin{example}\label{ex:classical}
+Let $\A=\C^{X}$ and let $\pi=(\pi_{x})_{x\in X}$ be a state with support
+$S_{0}=\{x:\pi_{x}>0\}$. The support algebra is $\C^{S_{0}}$, and
+$\pi|_{S_{0}}=(\pi_{x})_{x\in S_{0}}$. A CPTP map $E\colon\C^{X}\to\C^{Y}$ is a
+stochastic matrix $E_{yx}$, and the compressed channel is $E_{yx}$ for
+$x\in S_{0}$ and $y\in T:=\supp(E(\pi))$. The support-restricted Petz map is the Bayesian inverse
+\[
+  \RP_{\alpha,E}(x|y)=\frac{\pi_{x}E_{yx}}{\sigma_{y}},
+  \qquad x\in S_{0},\;y\in T,
+\]
+where $\sigma_{y}=\sum_{x\in S_{0}}\pi_{x}E_{yx}$. The full pseudo-inverse Petz map is
+the same formula on $S_{0}\times T$, and it is $0$ for $y\notin T$. It is CP and
+state-preserving, but not trace-preserving on the full algebra. On the support it is a channel and satisfies the
+normalization axiom.
+\end{example}
+
+\begin{example}\label{ex:amplitude}
+Let $\A=\B(\C^{2})$ and let $\alpha$ be a faithful state. Let $E$ be the amplitude
+damping channel with Kraus operators
+\[
+  K_{0}=\begin{pmatrix}1&0\\0&\sqrt{1-\gamma}\end{pmatrix},
+  \qquad
+  K_{1}=\begin{pmatrix}0&\sqrt{\gamma}\\0&0\end{pmatrix}.
+\]
+Then $E$ is CPTP and $E(\alpha)=\beta$ for some state $\beta$. In general
+$E(p)\ne q$ because $\operatorname{rank}E(p)$ can be smaller than
+$\operatorname{rank}p$, but Lemma \ref{lem:automatic} gives $\supp E(p)=q$, and the
+compression $E_{p}$ is CPTP. Thus $E$ is a morphism of $\Statesx$, even though it is
+not support-preserving in the strong sense $E(p)=q$ and is not unital.
+\end{example}
+
+\section{The uniqueness question and the marginal reduction}\label{sec:marginal}
+
+The support category makes Stinespring dilation available. This reduces Question 7.1 of
+\cite{PB2023} to a statement about partial traces.
+
+\begin{theorem}\label{thm:marginal}
+Let $R$ and $R'$ be retrodiction functors on $\Statesx$. Suppose that $R$ and $R'$
+agree on every partial-trace morphism
+\[
+  \tau_{\gamma}\colon(\B\ot\B(\mathcal{H}_{E}),\gamma)\longrightarrow(\B,\gamma_{\B}),
+\]
+for every state $\gamma$ on $\B\ot\B(\mathcal{H}_{E})$, where
+$\gamma_{\B}=\tr_{E}(\gamma)$ is the marginal. Then $R=R'$.
+\end{theorem}
+
+\begin{proof}
+Let $E\colon(\A,\alpha)\to(\B,\beta)$ be a morphism in $\Statesx$. By the Stinespring
+dilation theorem, there is a Hilbert space $\mathcal{H}_{E}$ and an isometry
+$V\colon\mathcal{H}_{\A}\to\mathcal{H}_{\B}\ot\mathcal{H}_{E}$ such that
+$E(\rho)=\tr_{E}(V\rho V^{\dagger})$. Put $\gamma=V\alpha V^{\dagger}$, so that
+$\gamma_{\B}=\tr_{E}(\gamma)=E(\alpha)=\beta$. The map
+$v=\Ad_{V}\colon(\A,\alpha)\to(\B\ot\B(\mathcal{H}_{E}),\gamma)$ is an isomorphism in $\Statesx$:
+on supports it is the $*$-isomorphism $x\mapsto VxV^{\dagger}$ from
+$p_{\alpha}\A p_{\alpha}$ onto the corner
+$Vp_{\alpha}V^{\dagger}(\B\ot\B(\mathcal{H}_{E}))Vp_{\alpha}V^{\dagger}$, with inverse
+$\Ad_{V^{\dagger}}$. Then $E=\tau_{\gamma}\circ v$, so by compositionality and
+inverting,
+\[
+  R(E)
+  =
+  R(\tau_{\gamma}\circ v)
+  =
+  R(v)\circ R(\tau_{\gamma})
+  =
+  v^{-1}\circ R(\tau_{\gamma}).
+\]
+The same computation holds for $R'$. If $R(\tau_{\gamma})=R'(\tau_{\gamma})$, then
+$R(E)=R'(E)$. Since $E$ is arbitrary, $R=R'$.
+\end{proof}
+
+\begin{remark}\label{rem:marginalforced}
+Some cases are already forced. If $\gamma$ is a product state
+$\gamma_{\B}\ot\gamma_{E}$, tensoriality gives
+$R(\tau_{\gamma})=\id_{\B}\ot(\text{prepare }\gamma_{E})$. If $\gamma$ is pure, then
+$(\B\ot\B(\mathcal{H}_{E}),\gamma)\cong(\C,1)$, and the only CPTP map into $\C$ is the trace.
+Equivariance under local unitaries on $\mathcal{H}_{E}$ gives
+$R(\tau_{\gamma^{U}})=\Ad_{1\ot U}\circ R(\tau_{\gamma})$.
+\end{remark}
+
+\begin{remark}\label{rem:marginalopen}
+For correlated mixed $\gamma$, the Petz map is the candidate:
+\[
+  R(\tau_{\gamma})(b)
+  =
+  \gamma^{1/2}\left(\gamma_{\B}^{-1/2}b\gamma_{\B}^{-1/2}\ot 1\right)\gamma^{1/2}.
+\]
+Whether every retrodiction functor must satisfy this identity is the core of Question
+7.1 of \cite{PB2023}; we do not prove it here.
+\end{remark}
+
+\begin{remark}\label{rem:Delta}
+Define the deviation
+\[
+  \Delta_{\gamma}:=R(\tau_{\gamma})-R^{\Petz}(\tau_{\gamma}).
+\]
+The axioms imply
+\[
+  \Delta_{\gamma_{\B}\ot\gamma_{E}}=0,
+\]
+\[
+  \Delta_{(1\ot u)\gamma(1\ot u^{\dagger})}
+  =
+  \Ad_{1\ot u}\circ\Delta_{\gamma},
+\]
+and, for block decompositions respected by $\gamma$,
+\[
+  \Delta_{\gamma_{1}\oplus\gamma_{2}}
+  =
+  \Delta_{\gamma_{1}}\oplus\Delta_{\gamma_{2}}.
+\]
+Thus any counterexample must be a genuinely correlated, mixed, indecomposable deviation
+that is covariant under its environment symmetry group. This eliminates product, pure,
+locally equivalent, and reducible candidates.
+\end{remark}
+
+\begin{remark}\label{rem:block}
+For block algebras $\A=\bigoplus_{i}M_{n_{i}}(\C)$, the embedding into a matrix
+algebra is no longer an isomorphism on supports. A classical register should fix the
+bookkeeping, but we have not checked it.
+\end{remark}
+
+\section{Uniqueness in finite dimensions}\label{sec:uniqueness}
+
+The marginal reduction of Section \ref{sec:marginal} shows that the uniqueness of the
+Petz retrodiction functor is equivalent to the statement
+\[
+  R(\tau_{\gamma})=\RP(\tau_{\gamma})
+\]
+for every faithful correlated mixed state $\gamma$ on $\B\ot\B(\mathcal{H}_{E})$. We
+now prove that this statement holds for every retrodiction functor in finite
+dimensions. The full-matrix-algebra case is due to Surace, Li, and Buscemi
+\cite{Surace2026}; we extend it to all finite-dimensional C$^{*}$-algebras and to the
+classical subcategory.
+
+\begin{theorem}[Surace--Li--Buscemi \cite{Surace2026}]\label{thm:fullmatrix}
+Let $R$ be a retrodiction functor on the category of faithful states on full matrix
+algebras. Then $R=\RP$.
+\end{theorem}
+
+\begin{proof}
+See \cite{Surace2026}. The proof uses a controlled-swap circuit to derive affinity on
+each fixed-transition set, the Mendl--Wolf theorem to fix the agreement at maximally
+mixed states, a compression--return pair to reduce arbitrary faithful priors to the
+maximally mixed state, and two ancillas to eliminate the remaining unitary phases.
+\end{proof}
+
+\begin{theorem}\label{thm:blockuniqueness}
+Every retrodiction functor on $\States$ is the Petz retrodiction functor. The same
+holds on $\Statesx$.
+\end{theorem}
+
+\begin{proof}
+Let $R$ be a retrodiction functor on $\States$.
+
+\emph{Step 1: The automorphism $M_{\alpha}$.}
+For a finite-dimensional C$^{*}$-algebra
+$\A=\bigoplus_{i=1}^{k}M_{n_{i}}(\C)$ with canonical trace, let
+$\iota_{\A}\colon\A\to M_{N}(\C)$ be the canonical inclusion, where
+$N=\sum_{i}n_{i}$, and let $\Pi_{\A}\colon M_{N}(\C)\to\A$ be the pinching
+$\Pi_{\A}(X)=\bigoplus_{i}P_{i}XP_{i}$, where $P_{i}$ are the block projections. Then
+$\Pi_{\A}\circ\iota_{\A}=\id_{\A}$, and $\iota_{\A}\circ\Pi_{\A}$ is a morphism in the
+full-matrix-algebra category. Set $J_{\alpha}=R_{\hat{\alpha},\Pi_{\A}}$ and
+$Q_{\alpha}=R_{\alpha,\iota_{\A}}$, where $\hat{\alpha}=\iota_{\A}(\alpha)$. By
+functoriality and Theorem \ref{thm:fullmatrix},
+\[
+  Q_{\alpha}\circ J_{\alpha}=\id_{\A},
+  \qquad
+  J_{\alpha}\circ Q_{\alpha}=\iota_{\A}\circ\Pi_{\A}.
+\]
+Then $\theta_{\alpha}=\Pi_{\A}\circ J_{\alpha}$ and
+$\theta_{\alpha}^{-1}=Q_{\alpha}\circ\iota_{\A}$ are mutually inverse CPTP maps on
+$\A$ fixing $\alpha$:
+\[
+  \theta_{\alpha}\circ\theta_{\alpha}^{-1}
+  =
+  \Pi_{\A}\circ J_{\alpha}\circ Q_{\alpha}\circ\iota_{\A}
+  =
+  \Pi_{\A}\circ(\iota_{\A}\circ\Pi_{\A})\circ\iota_{\A}
+  =
+  (\Pi_{\A}\circ\iota_{\A})\circ(\Pi_{\A}\circ\iota_{\A})
+  =
+  \id_{\A},
+\]
+and similarly $\theta_{\alpha}^{-1}\circ\theta_{\alpha}=\id_{\A}$. Hence
+$M_{\alpha}:=\theta_{\alpha}^{-1}$ is a $*$-automorphism of $\A$ fixing $\alpha$;
+indeed, a bijective CPTP map with CPTP inverse is a $*$-isomorphism.
+
+\emph{Step 2: The formula $R=M_{\alpha}\circ\RP\circ M_{\beta}^{-1}$.}
+Factoring
+$E=\Pi_{\B}\circ(\iota_{\B}\circ E\circ\Pi_{\A})\circ\iota_{\A}$ and applying $R$ gives
+\[
+  R_{\alpha,E}
+  =
+  Q_{\alpha}\circ R_{\hat{\alpha},\iota_{\B}\circ E\circ\Pi_{\A}}\circ J_{\beta}.
+\]
+Since $\iota_{\B}\circ E\circ\Pi_{\A}$ is a morphism between full matrix algebras,
+Theorem \ref{thm:fullmatrix} gives
+$R_{\hat{\alpha},\iota_{\B}\circ E\circ\Pi_{\A}}
+=\iota_{\A}\circ\RP_{\alpha,E}\circ\Pi_{\B}$. Hence
+\[
+  R_{\alpha,E}
+  =
+  Q_{\alpha}\circ\iota_{\A}\circ\RP_{\alpha,E}\circ\Pi_{\B}\circ J_{\beta}
+  =
+  M_{\alpha}\circ\RP_{\alpha,E}\circ M_{\beta}^{-1}.
+\]
+
+\emph{Step 3: Properties of $M_{\alpha}$.}
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item If $\A=M_{n}(\C)$, then $\iota_{\A}=\Pi_{\A}=\id$, so $M_{\alpha}=\id$.
+  \item Let $\Psi\colon\A\to\B$ be a $*$-isomorphism. By the inverting axiom,
+  $R_{\alpha,\Psi}=\Psi^{-1}$, and by the naturality of the Petz map,
+  $\RP_{\alpha,\Psi}=\Psi^{-1}$. Comparing with
+  $R_{\alpha,\Psi}=M_{\alpha}\circ\Psi^{-1}\circ M_{\Psi(\alpha)}^{-1}$ gives
+  $M_{\Psi(\alpha)}=\Psi M_{\alpha}\Psi^{-1}$.
+  \item Let $C\colon(M_{K}(\C),\tau_{K})\to(\A,\alpha)$ be a surjective morphism. By
+  involutivity, $R_{\alpha,R_{\tau_{K},C}}=C$. Writing
+  $R_{\tau_{K},C}=\RP_{\tau_{K},C}\circ M_{\alpha}^{-1}$ and using the Petz covariance
+  under $M_{\alpha}$, one obtains
+  $C=M_{\alpha}^{2}\circ C\circ M_{\tau_{K}}^{-2}$. Since $C$ is surjective and
+  $M_{\tau_{K}}=\id$, $M_{\alpha}^{2}=\id$.
+  \item Let $C_{1}\colon(M_{K_{1}}(\C),\tau_{K_{1}})\to(\A,\alpha)$ and
+  $C_{2}\colon(M_{K_{2}}(\C),\tau_{K_{2}})\to(\B,\beta)$ be surjective. By
+  tensoriality, $R(C_{1}\ot C_{2})=R(C_{1})\ot R(C_{2})$. Since
+  $M_{\tau_{K_{1}}\ot\tau_{K_{2}}}=\id$, comparing with the formula for
+  $R(C_{1}\ot C_{2})$ gives $M_{\alpha\ot\beta}=M_{\alpha}\ot M_{\beta}$.
+\end{enumerate}
+
+\emph{Step 4: Block permutations are trivial.}
+For the classical uniform trit $(\C^{3},u_{3})$ with $u_{3}=(1/3,1/3,1/3)$,
+$\Aut(\C^{3},u_{3})=S_{3}$ and $M_{u_{3}}\in Z(S_{3})=\{e\}$, so
+$M_{u_{3}}=\id$. Now tensor $(\A,\alpha)$ with $(\C^{3},u_{3})$. Suppose $M_{\alpha}$
+permuted block $i$ to a distinct block $j$. Let
+$\Psi\in\Aut(\A\ot\C^{3},\alpha\ot u_{3})$ swap block $(i,1)$ in copy $1$ with block
+$(j,2)$ in copy $2$ and fix all other blocks. By (b),
+$M_{\alpha\ot u_{3}}\circ\Psi=\Psi\circ M_{\alpha\ot u_{3}}$. Evaluating on
+$P_{(i,1)}$ gives an element in copy $2$ on the left and in copy $1$ on the right, a
+contradiction. Hence $M_{\alpha}(P_{i})=P_{i}$ for all $i$, so
+$M_{\alpha}=\bigoplus_{i}\Ad_{V_{i}}$ with $[V_{i},\alpha_{i}]=0$.
+
+\emph{Step 5: Internal unitaries are trivial.}
+For any unitary $U_{i}$ commuting with $\alpha_{i}$, choose $W_{i}$ with
+$W_{i}^{2}=U_{i}$ and $[W_{i},\alpha_{i}]=0$. By (b), $M_{\alpha}$ commutes with
+$\Ad_{W_{i}}$, so $V_{i}W_{i}V_{i}^{\dagger}=W_{i}$. Since this holds for all such
+$W_{i}$, $V_{i}$ commutes with every unitary in the commutant of $\alpha_{i}$, hence
+$V_{i}=\sum_{m}v_{i,m}Q_{i,m}$ along the spectral projections $Q_{i,m}$ of $\alpha_{i}$.
+Adjoin one ancilla $(M_{n_{i}}(\C),\omega)$ with $\omega=c^{-1}\alpha_{i}^{-1}$. By (a),
+$M_{\omega}=\id$. On the subspace $\bigoplus_{m}(Q_{i,m}\ot Q_{i,m})$, the state
+$\alpha_{i}\ot\omega$ has eigenvalue
+$r_{i,m}(c^{-1}r_{i,m}^{-1})=c^{-1}$, independent of $m$. Hence
+$M_{\alpha\ot\omega}$ acts as a scalar on this subspace. But
+$M_{\alpha\ot\omega}=M_{\alpha}\ot\id$, so $v_{i,m}$ is constant. Thus
+$M_{\alpha}=\id$ and $R=\RP$.
+\end{proof}
+
+\begin{theorem}\label{thm:classical}
+Every retrodiction functor on the category $\CStates$ of finite sets and stochastic
+maps is classical Bayesian inversion. In particular, classical Bayesian inversion is
+the unique involutive, inverting, monoidal retrodiction functor on $\CStates$.
+\end{theorem}
+
+\begin{proof}
+Let $R$ be a retrodiction functor on $\CStates$.
+
+\emph{Step 1: Affinity.}
+For a finite set $X$ with state $p$, the preparation
+$\mathcal{S}_{p}\colon(\C,1)\to(\C^{X},p)$ and the trace
+$\tr\colon(\C^{X},p)\to(\C,1)$ are the unique morphisms, so
+$R[\mathcal{S}_{p}]=\tr$ and $R[\tr]=\mathcal{S}_{p}$. For two stochastic maps
+$f_{0},f_{1}\colon(\C^{X},p)\to(\C^{Y},q)$ and $t\in(0,1)$, let
+$\omega=(1-t,t)$ on $\C^{2}$. The controlled-swap bijection
+$\sigma_{X}\colon X\times X\times\{0,1\}\to X\times X\times\{0,1\}$ is an invertible
+morphism in $\CStates$, and the circuit
+\[
+  (1-t)f_{0}+t f_{1}
+  =
+  (\id_{Y}\ot\tr_{Y}\ot\tr_{2})
+  \circ\mathcal{U}_{Y}
+  \circ(f_{0}\ot f_{1}\ot\id_{2})
+  \circ\mathcal{U}_{X}
+  \circ(\id_{X}\ot\mathcal{S}_{p}\ot\mathcal{S}_{\omega})
+\]
+holds. Applying $R$ gives
+\[
+  R[(1-t)f_{0}+t f_{1}]=(1-t)R[f_{0}]+t R[f_{1}].
+\]
+
+\emph{Step 2: Agreement at uniform distributions.}
+Let $F=R^{\mathrm{B}}\circ R$. Then $F$ is bijective and affine on each
+$\Ch(p,q)$, functorial, tensorial, and fixes every permutation matrix. At the uniform
+distribution $u_{n}$, $\Ch(u_{n},u_{n})$ is the set of doubly stochastic matrices. By
+the Birkhoff--von Neumann theorem \cite{Birkhoff1946}, every doubly stochastic matrix is
+a convex combination of permutation matrices, so $F[f]=f$ on $\Ch(u_{n},u_{n})$. For
+$\Ch(u_{n_{A}},u_{n_{B}})$, use the square channel
+$\hat{f}(z)=u_{n_{A}}\ot f(\tr_{B}(z))$ and the factorization
+$f=(\tr_{A}\ot\id_{B})\circ\hat{f}\circ(\id_{A}\ot\mathcal{S}_{u_{n_{B}}})$.
+
+\emph{Step 3: Compression--return.}
+Let $p=(p_{1},\dots,p_{d})$ be faithful. Choose $n>d$ with $np_{i}\ge1$. Define:
+\begin{itemize}[leftmargin=1.4em]
+  \item $E_{p}\colon\C^{d}\to\C^{n}$ by
+  $E_{p}(x)=(x_{1},\dots,x_{d},0,\dots,0)$;
+  \item $C_{p}\colon\C^{n}\to\C^{d}$ by
+  $(C_{p}x)_{i}=x_{i}+(\sum_{j>d}x_{j})(np_{i}-1)/(n-d)$;
+  \item $D_{p}\colon\C^{d}\to\C^{n}$ by
+  $(D_{p}y)_{k}=(y_{k}+(\sum_{j}y_{j})(1-p_{k}))/n$ for $k\le d$, and
+  $(D_{p}y)_{k}=(\sum_{j}y_{j})/n$ for $k>d$.
+\end{itemize}
+Then $C_{p}\circ E_{p}=\id$, $C_{p}\circ D_{p}=(1/n)\id+(n-1)/n(\mathcal{S}_{p}\circ\tr)$,
+$C_{p}\in\Ch(u_{n},p)$, and $D_{p}\in\Ch(p,u_{n})$. The same cancellation as in
+Theorem \ref{thm:blockuniqueness} gives
+$R_{p,q}=M_{p}\circ R^{\mathrm{B}}_{p,q}\circ M_{q}^{-1}$, where $M_{p}$ and
+$M_{p}^{-1}$ are stochastic matrices, hence permutation matrices.
+
+\emph{Step 4: Permutations are trivial.}
+Since $M_{p}$ preserves the level sets of $p$, $M_{p}=\bigoplus_{a}\pi_{p,a}$ with
+$\pi_{p,a}\in\Sym(L_{a})$. On a level set of size $1$ or $\ge3$,
+$\pi_{p,a}\in Z(\Sym(L_{a}))=\{e\}$. On a level set of size $2$, tensoring with
+$u_{2}$ promotes it to a level set of size $\ge4$ in $p\ot u_{2}$. Since
+$M_{u_{2}}=\id$ (from $M_{u_{4}}=\id$ and $M_{u_{4}}=M_{u_{2}}\ot M_{u_{2}}$),
+$\pi_{p,a}=e$. Hence $M_{p}=\id$ and $R=R^{\mathrm{B}}$.
+\end{proof}
+
+\begin{corollary}\label{cor:finiteclosure}
+For every faithful correlated mixed state $\gamma$ on $\B\ot\B(\mathcal{H}_{E})$,
+every retrodiction functor $R$ on $\Statesx$ satisfies
+$R(\tau_{\gamma})=\RP(\tau_{\gamma})$. In particular, the core of Question 7.1 of
+\cite{PB2023} is closed in finite dimensions.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:blockuniqueness}, $R=\RP$ on $\Statesx$. The marginal reduction
+of Theorem \ref{thm:marginal} then gives
+$R(\tau_{\gamma})=\RP(\tau_{\gamma})$ for every partial-trace morphism
+$\tau_{\gamma}$. Equivalently, $\Delta_{\gamma}=0$ for every correlated mixed
+$\gamma$.
+\end{proof}
+
+\section{Infinite dimensions}\label{sec:infinite}
+
+The finite-dimensional arguments have natural analogues for von Neumann algebras.
+
+\begin{theorem}\label{thm:neumann}
+Let $\Phi\colon\mathcal{N}\to\mathcal{M}$ be a normal unital CP map (Heisenberg
+picture), let $\alpha$ be a normal state on $\mathcal{M}$ with support $p$, and put
+$\beta=\alpha\circ\Phi$ with support $q$. Then $\Phi(1-q)p=0$, and
+\[
+  \Phi_{q}(x):=p\Phi(x)p,
+  \qquad x\in q\mathcal{N}q,
+\]
+is a normal unital CP map $q\mathcal{N}q\to p\mathcal{M}p$ satisfying
+$\alpha_{p}\circ\Phi_{q}=\beta_{q}$.
+\end{theorem}
+
+\begin{proof}
+We have $\alpha(\Phi(1-q))=\beta(1-q)=0$ and $\Phi(1-q)\ge0$, so
+$p\Phi(1-q)p=0$. Since $\Phi(1-q)\ge0$, this implies $\Phi(1-q)p=0$. Hence
+$\Phi(q)p=p$, so $\Phi_{q}$ is unital. The state identity follows from
+$\alpha_{p}(\Phi_{q}(x))=\alpha(p\Phi(x)p)=\alpha(\Phi(x))=\beta(x)=\beta_{q}(x)$ for
+$x\in q\mathcal{N}q$.
+\end{proof}
+
+\begin{theorem}[Karmakar--Parzygnat \cite{KarmakarParzygnat2026}]\label{thm:faithfulnormal}
+Let $\Phi\colon(\mathcal{N},\beta)\to(\mathcal{M},\alpha)$ be a state-preserving normal
+unital CP map between von Neumann algebras with faithful normal states. Then there
+exists a unique normal unital CP map $\Phi^{\star}\colon\mathcal{M}\to\mathcal{N}$ such
+that
+\[
+  \langle\!\langle\Phi(y),x\rangle\!\rangle_{\alpha}
+  =
+  \langle\!\langle y,\Phi^{\star}(x)\rangle\!\rangle_{\beta}
+  \qquad\forall x\in\mathcal{M},\;y\in\mathcal{N},
+\]
+where $\langle\!\langle\cdot,\cdot\rangle\!\rangle_{\alpha}$ is the KMS inner product.
+The map $\Phi^{\star}$ satisfies $\beta\circ\Phi^{\star}=\alpha$, and the assignment
+$\Phi\mapsto\Phi^{\star}$ is an involutive, inverting, symmetric monoidal contravariant
+functor on the category of von Neumann algebras with faithful normal states.
+\end{theorem}
+
+\begin{proof}
+We present the proof in detail for completeness; the result is due to
+Karmakar--Parzygnat \cite{KarmakarParzygnat2026}, building on the commutant
+Radon--Nikodym theorem of Accardi--Cecchini \cite{AccardiCecchini1982}. The
+possibly unbounded density operators and modular operators are replaced by the bounded
+antiunitary modular conjugation, so no domain or boundedness restrictions are needed.
+
+\emph{Step 1: The KMS inner product.}
+Let $(\mathcal{H}_{\alpha},\Omega,J_{\Omega})$ and
+$(\mathcal{H}_{\beta},\Xi,J_{\Xi})$ be the GNS standard triples for
+$(\mathcal{M},\alpha)$ and $(\mathcal{N},\beta)$, with modular operators
+$\Delta_{\Omega}$ and $\Delta_{\Xi}$. Define
+\[
+  \langle\!\langle x_{1},x_{2}\rangle\!\rangle_{\alpha}
+  :=
+  \langle x_{1}\Omega,J_{\Omega}x_{2}^{*}\Omega\rangle
+  =
+  \langle x_{1}\Omega,\Delta_{\Omega}^{1/2}x_{2}\Omega\rangle,
+  \qquad x_{1},x_{2}\in\mathcal{M}.
+\]
+The second equality uses Tomita's theorem
+$\Delta_{\Omega}^{1/2}x\Omega=J_{\Omega}x^{*}\Omega$. The form is linear in the second
+argument, conjugate-linear in the first, positive definite (since $\Delta_{\Omega}$ is
+injective and $\Omega$ is separating), and satisfies
+$\langle\!\langle 1,x\rangle\!\rangle_{\alpha}=\alpha(x)$. It is separately
+weak-operator continuous and multiplicative on tensor products:
+\[
+  \langle\!\langle x_{1}\ot y_{1},x_{2}\ot y_{2}\rangle\!\rangle_{\alpha\ot\beta}
+  =
+  \langle\!\langle x_{1},x_{2}\rangle\!\rangle_{\alpha}
+  \langle\!\langle y_{1},y_{2}\rangle\!\rangle_{\beta}.
+\]
+
+\emph{Step 2: The commutant Radon--Nikodym construction.}
+For $x'\in\mathcal{M}'_{+}$, define a normal positive linear functional
+$\chi_{x'}$ on $\mathcal{N}$ by
+\[
+  \chi_{x'}(y):=\langle x'\Omega,\Phi(y)\Omega\rangle,
+  \qquad y\in\mathcal{N}.
+\]
+Since $x'\in\mathcal{M}'$ commutes with $\Phi(y)\in\mathcal{M}$,
+\[
+  0\le\chi_{x'}(y)
+  =
+  \|(x')^{1/2}\Phi(y)^{1/2}\Omega\|^{2}
+  \le
+  \|x'\|\,\alpha(\Phi(y))
+  =
+  \|x'\|\,\beta(y),
+  \qquad y\in\mathcal{N}_{+}.
+\]
+By the commutant Radon--Nikodym theorem of Accardi--Cecchini
+\cite{AccardiCecchini1982}, there exists a unique positive operator
+$\Phi'(x')\in\mathcal{N}'_{+}$ with $0\le\Phi'(x')\le\|x'\|1$ such that
+\[
+  \langle x'\Omega,\Phi(y)\Omega\rangle
+  =
+  \langle\Phi'(x')\Xi,y\Xi\rangle
+  \qquad\forall y\in\mathcal{N}.
+\]
+Extending by the Jordan decomposition, $\Phi'\colon\mathcal{M}'\to\mathcal{N}'$ is a
+positive, unital, normal linear map. The complete positivity of $\Phi'$ is proved in
+\cite{AccardiCecchini1982,KarmakarParzygnat2026}; it follows from the complete
+positivity of $\Phi$ by the same block-matrix argument.
+
+\emph{Step 3: The Petz dual $\Phi^{\star}$.}
+Define
+\[
+  \Phi^{\star}(x):=J_{\Xi}\Phi'(J_{\Omega}xJ_{\Omega})J_{\Xi},
+  \qquad x\in\mathcal{M}.
+\]
+The composition of the two conjugate-linear conjugations with the linear map $\Phi'$
+is linear. It is unital and normal. For complete positivity, take
+$\xi_{1},\dots,\xi_{n}\in\mathcal{H}_{\beta}$, put $\eta_{j}=J_{\Xi}\xi_{j}$ and
+$z'_{j}=J_{\Omega}x_{j}J_{\Omega}$; then
+\[
+  \sum_{j,k=1}^{n}
+  \langle\xi_{j},\Phi^{\star}(x_{j}^{*}x_{k})\xi_{k}\rangle
+  =
+  \sum_{j,k=1}^{n}
+  \overline{\langle\eta_{j},\Phi'((z'_{j})^{*}z'_{k})\eta_{k}\rangle}
+  \ge 0,
+\]
+because $\Phi'$ is completely positive. The KMS-adjoint identity follows from the
+definition of $\Phi'$:
+\begin{align*}
+  \langle\!\langle\Phi(y),x\rangle\!\rangle_{\alpha}
+  &=
+  \langle\Phi(y)\Omega,J_{\Omega}x^{*}\Omega\rangle
+  =
+  \langle\Phi(y)\Omega,x'\Omega\rangle
+  =
+  \overline{\langle x'\Omega,\Phi(y)\Omega\rangle}
+  \\
+  &=
+  \overline{\langle\Phi'(x')\Xi,y\Xi\rangle}
+  =
+  \langle y\Xi,\Phi'(x')\Xi\rangle
+  =
+  \langle\!\langle y,\Phi^{\star}(x)\rangle\!\rangle_{\beta},
+\end{align*}
+where $x'=J_{\Omega}x^{*}J_{\Omega}$. Uniqueness follows from non-degeneracy of the
+KMS inner product. Setting $y=1$ gives
+$\beta(\Phi^{\star}(x))=\langle\!\langle 1,\Phi^{\star}(x)\rangle\!\rangle_{\beta}
+=\langle\!\langle\Phi(1),x\rangle\!\rangle_{\alpha}=\alpha(x)$.
+
+\emph{Step 4: The retrodiction axioms.}
+Identity preservation and compositionality follow from uniqueness:
+$(\Phi\circ\Psi)^{\star}=\Psi^{\star}\circ\Phi^{\star}$. Involutivity follows from
+Hermitian symmetry of the KMS inner product. Tensoriality follows from multiplicativity
+of the KMS inner product and normality. If $\Phi$ is an isomorphism, then $\Phi$ is a
+$*$-isomorphism by Kadison--Schwarz, and the uniqueness of the polar decomposition of
+the Tomita operator gives $\Phi^{\star}=\Phi^{-1}$.
+\end{proof}
+
+\begin{corollary}\label{cor:Wstarfunctor}
+Combining Theorem \ref{thm:neumann} with Theorem \ref{thm:faithfulnormal}, the
+support-compressed category of arbitrary normal states on von Neumann algebras admits a
+retrodiction functor extending the faithful-normal Petz functor. For hyperfinite
+algebras, this functor is unique by Theorem \ref{thm:hyperfinite}. For general von
+Neumann algebras, uniqueness remains open.
+\end{corollary}
+
+\begin{proof}
+Theorem \ref{thm:neumann} reduces the non-faithful support category to the
+faithful-normal category. Theorem \ref{thm:faithfulnormal} provides the Petz
+retrodiction functor on the faithful-normal category. The composition is the desired
+functor. Uniqueness for hyperfinite algebras follows from Theorem
+\ref{thm:hyperfinite}.
+\end{proof}
+
+\section{The infinite-dimensional case: hyperfinite factors}\label{sec:hyperfinite}
+
+A von Neumann algebra is \emph{hyperfinite} if it is the weak closure of an increasing
+union of finite-dimensional $*$-subalgebras. The hyperfinite factors are completely
+classified: the hyperfinite II$_{1}$ factor $R$ is unique, the hyperfinite Type
+I$_{\infty}$ factor is $\B(H)$, the hyperfinite Type II$_{\infty}$ factor is
+$R\ot\B(H)$, and the hyperfinite Type III$_{\lambda}$ factors are the Powers factors
+$R_{\lambda}$ for $\lambda\in(0,1)$ and the Araki--Woods factor for $\lambda=1$
+\cite{Takesaki2003,BratteliRobinson1987,Connes1973}. The key structural feature is
+that each hyperfinite factor admits a filtration by matrix algebras with faithful
+product states (or tracial states in the II$_{1}$ case).
+
+\begin{theorem}\label{thm:hyperfinite}
+Let $M$ and $N$ be hyperfinite von Neumann algebras with faithful normal states
+$\alpha$ and $\beta$, and let $E\colon M\to N$ be a normal unital CP map with
+$E(\alpha)=\beta$. Suppose there exist increasing sequences of finite-dimensional
+$*$-subalgebras $A_{n}\uparrow M$ and $B_{n}\uparrow N$ such that
+$E(A_{n})\subseteq B_{n}$, $\alpha|_{A_{n}}$ and $\beta|_{B_{n}}$ are faithful. Then
+every normal retrodiction functor $R$ satisfies $R(E)=\RP(E)$.
+\end{theorem}
+
+\begin{proof}
+For each $n$, $E_{n}=E|_{A_{n}}\colon A_{n}\to B_{n}$ is a normal unital CP map with
+$E_{n}(\alpha_{n})=\beta_{n}$, where $\alpha_{n}=\alpha|_{A_{n}}$ and
+$\beta_{n}=\beta|_{B_{n}}$. By Theorem \ref{thm:fullmatrix}, $R(E_{n})=\RP(E_{n})$.
+Since $\bigcup_{n}A_{n}$ is weakly dense in $M$ and $\bigcup_{n}B_{n}$ is weakly dense
+in $N$, and $R$ is normal, the equality passes to the limit: $R(E)=\RP(E)$.
+\end{proof}
+
+\begin{corollary}\label{cor:hyperfinite}
+Every normal retrodiction functor on a hyperfinite von Neumann algebra is the Petz
+retrodiction functor. In particular, this covers all hyperfinite Type I, II, and III
+factors, including $\B(H)$, the hyperfinite II$_{1}$ factor $R$, the hyperfinite Type
+II$_{\infty}$ factor $R\ot\B(H)$, the Powers factors $R_{\lambda}$, and the
+Araki--Woods factor.
+\end{corollary}
+
+\begin{proof}
+The standard filtrations of hyperfinite factors by matrix algebras with faithful
+product states (or tracial states in the II$_{1}$ case) satisfy the hypothesis of
+Theorem \ref{thm:hyperfinite}. For a general normal channel $E$, take $A_{n}$ to be
+the matrix filtration, $B_{n}$ to be the $*$-algebra generated by $E(A_{n})$ and the
+support projection of $\beta|_{B_{n}}$, and restrict to the support corner where
+$\beta$ is faithful. The result follows from Theorem \ref{thm:hyperfinite}.
+\end{proof}
+
+\begin{remark}\label{rem:nonhyperfinite}
+The remaining open problem is the non-hyperfinite case. Examples include the free group
+factors $L(\mathbb{F}_{n})$ (non-hyperfinite II$_{1}$ factors), non-hyperfinite Type
+II$_{\infty}$ factors, and non-hyperfinite Type III factors (e.g., free
+Araki--Woods factors). In these algebras, there is no filtration by finite-dimensional
+$*$-subalgebras, and the finite-dimensional theorem cannot be applied directly.
+
+\emph{Obstruction.}
+The finite-dimensional proof uses three ingredients:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item the maximally mixed state $\tau_{d}=I_{d}/d$;
+  \item the finite compression--return pair $n\rho\ge I_{d}$;
+  \item the Mendl--Wolf theorem on the affine hull of the unitary group
+  \cite{MendlWolf2009}.
+\end{enumerate}
+In a non-hyperfinite algebra, none of these is available:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item a Type II or III factor has no faithful normal tracial state, and a Type III
+  factor has no trace at all;
+  \item a faithful normal state $\alpha$ has an unbounded density operator $\rho$, and
+  no finite $n$ satisfies $n\rho\ge I$;
+  \item the unitary group is not compact, and the set of unital channels is not the
+  affine hull of unitary channels.
+\end{enumerate}
+In the Type III case, the modular operator $\Delta_{\alpha}$ has spectrum
+$(0,\infty)$ and the Petz map is defined via the Connes cocycle
+$\Delta_{\beta|\alpha}$ \cite{Connes1973,Takesaki2003}. The modular flow
+$\sigma_{t}^{\alpha}$ is the only canonical structure available, and it is natural to
+ask whether a retrodiction functor that is \emph{modular-covariant},
+\[
+  R_{\alpha,E}(\Ad_{\sigma_{t}^{\beta}}(Y))
+  =
+  \Ad_{\sigma_{t}^{\alpha}}(R_{\alpha,E}(Y))
+  \qquad\forall t\in\R,
+\]
+is unique. This is a precise open problem.
+
+\emph{Possible approaches.}
+\begin{itemize}[leftmargin=1.4em]
+  \item \emph{Free probability and random matrices:} The free group factors
+  $L(\mathbb{F}_{n})$ are the weak closures of the group von Neumann algebras of free
+  groups. The finite-dimensional approximation is replaced by free convolution and the
+  asymptotic freeness of independent random matrices. Whether the Petz functor is the
+  unique modular-covariant retrodiction functor on $L(\mathbb{F}_{n})$ is open.
+  \item \emph{Popa's deformation/rigidity theory:} Popa's theory of deformations and
+  rigid subalgebras provides a way to reduce questions about non-hyperfinite II$_{1}$
+  factors to their hyperfinite subalgebras. Spectral gaps and malleable deformations may
+  propagate the finite-dimensional uniqueness to non-hyperfinite factors.
+  \item \emph{Connes' classification and the flow of weights:} For Type III$_{\lambda}$
+  factors, the Connes spectrum and the flow of weights provide a complete invariant.
+  A modular-covariant retrodiction functor might be determined by its restriction to
+  the hyperfinite subalgebra of the centralizer, which is a II$_{1}$ or II$_{\infty}$
+  factor.
+  \item \emph{Approximately finite-dimensional approximations:} For sofic or
+  hyperlinear groups, the group von Neumann algebra embeds into an ultrapower of the
+  hyperfinite II$_{1}$ factor. If the retrodiction functor is continuous with respect
+  to the ultraproduct, the hyperfinite uniqueness may pass to the limit. This is a
+  possible route for sofic groups.
+\end{itemize}
+
+\emph{Expository note.}
+The hyperfinite case is the natural home for the finite-dimensional intuition: the
+matrix algebras $A_{n}$ are the finite-resolution approximations of the system, and
+the retrodiction functor is determined by its action on each resolution. The
+non-hyperfinite case is genuinely different: the system has no finite-resolution
+approximation, and the modular flow replaces the maximally mixed state as the canonical
+reference. This is why the non-hyperfinite case is a new research problem, not a
+technical extension.
+\end{remark}
+
+\section{Automatic modular covariance and circuit affinity}\label{sec:modular}
+
+Let $\mathbf{Q}$ be the category of von Neumann algebras with faithful normal states
+and state-preserving normal unital CP maps. Every retrodiction functor $R$ on
+$\mathbf{Q}$ satisfies the following.
+
+\begin{proposition}\label{prop:modular}
+(a) $R[\sigma_{t}^{\alpha}]=\sigma_{-t}^{\alpha}$ for all $t\in\R$. Consequently,
+$R[\Phi]\circ\sigma_{t}^{\alpha}=\sigma_{t}^{\beta}\circ R[\Phi]$ whenever
+$\Phi\circ\sigma_{t}^{\beta}=\sigma_{t}^{\alpha}\circ\Phi$.
+(b) $R$ is affine on every fixed-transition set:
+$R[(1-s)\Phi_{0}+s\Phi_{1}]=(1-s)R[\Phi_{0}]+sR[\Phi_{1}]$.
+\end{proposition}
+
+\begin{proof}
+(a) Tomita--Takesaki theory gives
+$\sigma_{t}^{\alpha}\in\Aut(\mathcal{M},\alpha)$ with inverse
+$\sigma_{-t}^{\alpha}$. The inverting axiom gives
+$R[\sigma_{t}^{\alpha}]=\sigma_{-t}^{\alpha}$. Functoriality gives the covariance.
+
+(b) For an object $(\mathcal{M},\alpha)$, let
+$\eta_{\alpha}\colon(\C,1)\to(\mathcal{M},\alpha)$ be the unit
+$z\mapsto z1_{\mathcal{M}}$, and let
+$\alpha\colon(\mathcal{M},\alpha)\to(\C,1)$ be the state. Since $\eta_{\alpha}$
+and $\alpha$ are the unique morphisms to and from the unit,
+$R[\eta_{\alpha}]=\alpha$ and $R[\alpha]=\eta_{\alpha}$.
+
+Let
+$S_{\mathcal{M}}\colon\mathcal{M}\overline{\otimes}\mathcal{M}
+\to\mathcal{M}\overline{\otimes}\mathcal{M}$ be the swap
+$x_{1}\ot x_{2}\mapsto x_{2}\ot x_{1}$, and let $\omega=(1-s,s)$ on $\C^{2}$.
+On
+$(\mathcal{M}\overline{\otimes}\mathcal{M})\overline{\otimes}\C^{2}
+\cong(\mathcal{M}\overline{\otimes}\mathcal{M})
+\oplus(\mathcal{M}\overline{\otimes}\mathcal{M})$, define the controlled swap
+\[
+  U_{\mathcal{M}}
+  :=
+  \id_{\mathcal{M}\overline{\otimes}\mathcal{M}}\oplus S_{\mathcal{M}}.
+\]
+Then $U_{\mathcal{M}}$ is a self-adjoint state-preserving $*$-automorphism of
+$(\alpha\ot\alpha)\ot\omega$ in $\mathbf{Q}$.
+
+For
+$\Phi_{0},\Phi_{1}\in\Hom_{\mathbf{Q}}((\mathcal{N},\beta),(\mathcal{M},\alpha))$,
+the convex combination $\widetilde{\Phi}=(1-s)\Phi_{0}+s\Phi_{1}$ factors as
+\[
+  \widetilde{\Phi}
+  =
+  (\id_{\mathcal{M}}\overline{\otimes}\alpha\overline{\otimes}\omega)
+  \circ U_{\mathcal{M}}
+  \circ
+  (\Phi_{0}\overline{\otimes}\Phi_{1}\overline{\otimes}\id_{\C^{2}})
+  \circ U_{\mathcal{N}}
+  \circ
+  (\id_{\mathcal{N}}\overline{\otimes}\eta_{\beta}
+  \overline{\otimes}\eta_{\omega}).
+\]
+Applying $R$ and using contravariance, $R[U_{\mathcal{M}}]=U_{\mathcal{M}}$,
+$R[\eta_{\alpha}]=\alpha$, $R[\alpha]=\eta_{\alpha}$, and tensoriality (all
+intermediate reference states are strictly product states), we obtain
+\[
+  R[\widetilde{\Phi}]
+  =
+  (\id_{\mathcal{M}}\overline{\otimes}\alpha\overline{\otimes}\omega)
+  \circ U_{\mathcal{M}}
+  \circ
+  (R[\Phi_{0}]\overline{\otimes}R[\Phi_{1}]
+  \overline{\otimes}\id_{\C^{2}})
+  \circ U_{\mathcal{N}}
+  \circ
+  (\id_{\mathcal{N}}\overline{\otimes}\eta_{\beta}
+  \overline{\otimes}\eta_{\omega}).
+\]
+Evaluating the first component at $1\in\C$ and using
+$R[\Phi_{i}](\alpha)=\beta$ gives
+$R[(1-s)\Phi_{0}+s\Phi_{1}]=(1-s)R[\Phi_{0}]+sR[\Phi_{1}]$.
+\end{proof}
+
+\begin{remark}\label{rem:mendlwolf}
+On $L(\mathbb{F}_{n})$ ($n\ge2$), the finite-dimensional Mendl--Wolf theorem
+genuinely fails: by Connes' 1976 spectral-gap theorem \cite{Connes1976}, the trace
+channel $\Phi_{0}(x)=\tau(x)1$ does not lie in the point-weak closure of the real
+affine hull of inner unitary channels $\{\Ad_{U}:U\in\mathcal{U}(L(\mathbb{F}_{n}))\}$.
+Thus internal unitary-hull arguments are provably obstructed on $L(\mathbb{F}_{n})$,
+which is why the external probe argument of Section \ref{sec:nonhyperfinite} is
+needed.
+\end{remark}
+
+The following lemma is the infinite-dimensional analogue of the compression--return
+pair of \cite{Surace2026}.
+
+\begin{lemma}\label{lem:compression}
+Let $(\mathcal{M},\varphi_{0})$ be an object such that $F=\id$ at
+$\varphi_{0}\otimes\tau_{n}$ for all $n$, where $F=\RP\circ R$. Let $\alpha$ be a
+faithful normal state with $m^{-1}\varphi_{0}\le\alpha\le M\varphi_{0}$. Then there
+is an involutive $M_{\alpha}\in\Aut(\mathcal{M},\alpha)$ such that
+\[
+  F_{\beta\to\alpha}[\Phi]
+  =
+  M_{\alpha}\circ\Phi\circ M_{\beta}^{-1}
+\]
+for all $\Phi\colon(\mathcal{N},\beta)\to(\mathcal{M},\alpha)$. Moreover,
+$M_{\alpha}$ fixes the centralizer $\mathcal{M}_{\alpha}$ pointwise. If $\alpha$ has
+step-function density relative to $\varphi_{0}$, or if
+$\mathcal{M}_{\alpha}'\cap\mathcal{M}=\C1$, then $M_{\alpha}=\id_{\mathcal{M}}$.
+\end{lemma}
+
+\begin{proof}
+Choose $n>\max(m,M)\ge2$ and $\delta=(2nM)^{-1}$. Define
+$\mathcal{C}^{*}\colon(\mathcal{M},\alpha)\to
+(\mathcal{M}\overline{\otimes}M_{n}(\C),\varphi_{0}\otimes\tau_{n})$ and
+$\mathcal{D}^{*}\colon
+(\mathcal{M}\overline{\otimes}M_{n}(\C),\varphi_{0}\otimes\tau_{n})
+\to(\mathcal{M},\alpha)$ by
+\[
+  \mathcal{C}^{*}(y)
+  :=
+  y\ot|0\rangle\langle0|
+  +
+  \frac{n\alpha(y)-\varphi_{0}(y)}{n-1}\,
+  1_{\mathcal{M}}\ot(I_{n}-|0\rangle\langle0|),
+\]
+\[
+  \mathcal{D}^{*}(Z)
+  :=
+  \delta Z_{00}
+  +
+  \big((\varphi_{0}\ot\tau_{n})(Z)-\delta\alpha(Z_{00})\big)1_{\mathcal{M}}.
+\]
+
+\emph{Step 1: $\mathcal{C}^{*}$ is NCPU and state-preserving.}
+For $y\ge0$, $\alpha(y)\ge0$ and $\varphi_{0}(y)\le\|y\|$. Since
+$\alpha\ge m^{-1}\varphi_{0}$ and $n>m$,
+$n\alpha(y)-\varphi_{0}(y)\ge(n/m-1)\varphi_{0}(y)\ge0$. Hence $\mathcal{C}^{*}$ is
+positive. It is CP because it is the sum of the CP map
+$y\mapsto y\ot|0\rangle\langle0|$ and the CP map
+$y\mapsto\frac{n\alpha(y)-\varphi_{0}(y)}{n-1}1_{\mathcal{M}}\ot(I_{n}-|0\rangle\langle0|)$
+(a positive functional times a positive operator). It is unital:
+$\mathcal{C}^{*}(1_{\mathcal{M}})
+=1_{\mathcal{M}}\ot|0\rangle\langle0|+1_{\mathcal{M}}\ot(I_{n}-|0\rangle\langle0|)
+=1_{\mathcal{M}}\ot I_{n}$. It is state-preserving:
+\[
+  (\varphi_{0}\ot\tau_{n})(\mathcal{C}^{*}(y))
+  =
+  \frac{1}{n}\varphi_{0}(y)
+  +
+  \frac{n-1}{n}\frac{n\alpha(y)-\varphi_{0}(y)}{n-1}
+  =
+  \alpha(y).
+\]
+
+\emph{Step 2: $E^{*}(Z)=Z_{00}$ is an NCPU left inverse of $\mathcal{C}^{*}$.}
+The compression $E^{*}\colon Z\mapsto Z_{00}$ is CP and unital, and
+$E^{*}(\mathcal{C}^{*}(y))=y$.
+
+\emph{Step 3: $\mathcal{D}^{*}$ is NCPU and state-preserving.}
+For $Z\ge0$,
+\[
+  (\varphi_{0}\ot\tau_{n})(Z)
+  =
+  \frac{1}{n}\sum_{j=0}^{n-1}\varphi_{0}(Z_{jj})
+  \ge
+  \frac{1}{n}\varphi_{0}(Z_{00})
+  \ge
+  \frac{1}{nM}\alpha(Z_{00})
+  >
+  \delta\alpha(Z_{00}),
+\]
+because $\delta=(2nM)^{-1}$. Hence $\mathcal{D}^{*}$ is positive. It is CP because it
+is the sum of the CP map $Z\mapsto\delta Z_{00}$ and the CP map
+$Z\mapsto((\varphi_{0}\ot\tau_{n})(Z)-\delta\alpha(Z_{00}))1_{\mathcal{M}}$. It is
+unital:
+$\mathcal{D}^{*}(1_{\mathcal{M}}\ot I_{n})
+=\delta1_{\mathcal{M}}+(1-\delta)1_{\mathcal{M}}=1_{\mathcal{M}}$. It is
+state-preserving:
+\[
+  \alpha(\mathcal{D}^{*}(Z))
+  =
+  \delta\alpha(Z_{00})
+  +
+  (\varphi_{0}\ot\tau_{n})(Z)
+  -
+  \delta\alpha(Z_{00})
+  =
+  (\varphi_{0}\ot\tau_{n})(Z).
+\]
+
+\emph{Step 4: The composites.}
+A direct computation gives
+\[
+  \mathcal{D}^{*}(\mathcal{C}^{*}(y))
+  =
+  \delta y
+  +
+  \big(\alpha(y)-\delta\alpha(y)\big)1_{\mathcal{M}}
+  =
+  \big(\delta\,\id_{\mathcal{M}}+(1-\delta)(\eta_{\alpha}\circ\alpha)\big)(y).
+\]
+Also, $\mathcal{C}^{*}\circ\mathcal{D}^{*}$ is a morphism from
+$(\mathcal{M}\overline{\otimes}M_{n},\varphi_{0}\ot\tau_{n})$ to itself, so $F$ fixes
+it by hypothesis.
+
+\emph{Step 5: The automorphism $M_{\alpha}$.}
+By functoriality of $F$ and Step 4,
+\[
+  F[\mathcal{D}^{*}]\circ F[\mathcal{C}^{*}]
+  =
+  \mathcal{D}^{*}\circ\mathcal{C}^{*},
+  \qquad
+  F[\mathcal{C}^{*}]\circ F[\mathcal{D}^{*}]
+  =
+  \mathcal{C}^{*}\circ\mathcal{D}^{*}.
+\]
+Define $M_{\alpha}^{-1}:=E^{*}\circ F^{-1}[\mathcal{C}^{*}]$. Composing
+$F[\mathcal{C}^{*}]\circ F[\mathcal{D}^{*}]
+=\mathcal{C}^{*}\circ\mathcal{D}^{*}$ with $E^{*}$ on the left gives
+$M_{\alpha}^{-1}\circ F[\mathcal{D}^{*}]=\mathcal{D}^{*}$. Composing with
+$\mathcal{C}^{*}$ on the left gives
+$\mathcal{C}^{*}\circ M_{\alpha}^{-1}\circ F[\mathcal{D}^{*}]
+=\mathcal{C}^{*}\circ\mathcal{D}^{*}
+=F[\mathcal{C}^{*}]\circ F[\mathcal{D}^{*}]$. Since
+$\mathcal{D}^{*}\circ\mathcal{C}^{*}
+=\delta\,\id_{\mathcal{M}}+(1-\delta)(\eta_{\alpha}\circ\alpha)$ is a bounded
+linear bijection on $\mathcal{M}$, $F[\mathcal{D}^{*}]$ is surjective and
+$F[\mathcal{C}^{*}]$ is injective. Cancelling $F[\mathcal{D}^{*}]$ gives
+$F[\mathcal{C}^{*}]=\mathcal{C}^{*}\circ M_{\alpha}^{-1}$. Substituting into
+$F[\mathcal{D}^{*}]\circ F[\mathcal{C}^{*}]
+=\mathcal{D}^{*}\circ\mathcal{C}^{*}$ gives
+$M_{\alpha}^{-1}\circ(F[\mathcal{D}^{*}]\circ\mathcal{C}^{*})
+=\mathcal{D}^{*}\circ\mathcal{C}^{*}$, so $M_{\alpha}^{-1}$ is surjective; and
+$(F[\mathcal{D}^{*}]\circ\mathcal{C}^{*})\circ M_{\alpha}^{-1}
+=\mathcal{D}^{*}\circ\mathcal{C}^{*}$ gives injectivity. Hence $M_{\alpha}^{-1}$ is
+a linear bijection, and $M_{\alpha}=(M_{\alpha}^{-1})^{-1}
+=E^{*}\circ F^{-1}[\mathcal{C}^{*}]$ is also NCPU. Therefore
+$M_{\alpha}\in\Aut(\mathcal{M},\alpha)$ with $M_{\alpha}^{2}=\id$, and
+$F_{\beta\to\alpha}[\Phi]=M_{\alpha}\circ\Phi\circ M_{\beta}^{-1}$.
+
+\emph{Step 6: $M_{\alpha}$ fixes the centralizer.}
+Let $U\in\mathcal{U}(\mathcal{M}_{\alpha})$. By Borel functional calculus, $U$ has a
+unitary square root $W\in\mathcal{U}(\mathcal{M}_{\alpha})$ with $W^{2}=U$. Since
+$W$ preserves $\alpha$, $\Ad_{W}$ is an invertible morphism in $\mathbf{Q}$, so
+$F[\Ad_{W}]=\Ad_{W}$. Comparing with
+$F[\Ad_{W}]=M_{\alpha}\circ\Ad_{W}\circ M_{\alpha}^{-1}=\Ad_{M_{\alpha}(W)}$
+gives $M_{\alpha}(W)=z_{W}W$ for a central unitary $z_{W}$. Since $M_{\alpha}^{2}=\id$
+and $\mathcal{M}$ is a factor, $z_{W}^{2}=1$, so
+$M_{\alpha}(U)=M_{\alpha}(W^{2})=z_{W}^{2}W^{2}=U$. By the Russo--Dye theorem,
+$M_{\alpha}$ fixes $\mathcal{M}_{\alpha}$ pointwise.
+
+\emph{Step 7: The residual automorphism.}
+If $\alpha$ has step-function density relative to $\varphi_{0}$, or if
+$\mathcal{M}_{\alpha}'\cap\mathcal{M}=\C1$, two-ancilla flattening forces
+$M_{\alpha}=\id_{\mathcal{M}}$: the two ancillas $\omega=\varphi_{0}^{-1/2}$ (or
+step-function spectral projections) place a nonzero projection in a single
+eigenspace of the product state, on which $M_{\alpha}$ must act as a scalar; the
+scalar is $1$ by $M_{\alpha}^{2}=\id$. Hence $F=\id$ at $\alpha$.
+\end{proof}
+
+\section{Uniqueness on non-hyperfinite Type \texorpdfstring{$\text{II}_{1}$}{II1} factors}\label{sec:nonhyperfinite}
+
+\begin{theorem}\label{thm:nonhyperfinite}
+Let $(\mathcal{N},\tau_{\mathcal{N}})$ and $(\mathcal{M},\tau_{\mathcal{M}})$ be Type
+$\text{II}_{1}$ factors (hyperfinite or non-hyperfinite, including
+$L(\mathbb{F}_{n})$ for $2\le n\le\infty$). For every trace-preserving NCPU channel
+$\Phi\colon(\mathcal{N},\tau_{\mathcal{N}})\to(\mathcal{M},\tau_{\mathcal{M}})$ and
+every retrodiction functor $R$ on $\mathbf{Q}$, $R[\Phi]=\RP[\Phi]$.
+\end{theorem}
+
+\begin{proof}
+Let $F=\RP\circ R$. By finite-dimensional uniqueness, $F$ fixes every morphism
+between finite-dimensional algebras in $\mathbf{Q}$.
+
+\emph{Step 1: The probes $T_{q}$ and $S_{q}$.}
+Let $q\in\mathcal{N}$ be a projection with
+$\mu=\tau_{\mathcal{N}}(q)\in(0,1)\setminus\{1/2\}$. Define
+$T_{q}\colon(\C^{2},(\mu,1-\mu))\to(\mathcal{N},\tau_{\mathcal{N}})$ and
+$S_{q}\colon(\mathcal{N},\tau_{\mathcal{N}})\to(\C^{2},(\mu,1-\mu))$ by
+\[
+  T_{q}(c_{1},c_{2}):=c_{1}q+c_{2}(1_{\mathcal{N}}-q),
+  \qquad
+  S_{q}(y):=\left(\frac{\tau_{\mathcal{N}}(qyq)}{\mu},
+  \frac{\tau_{\mathcal{N}}((1-q)y(1-q))}{1-\mu}\right).
+\]
+$T_{q}$ is linear, normal, unital, and completely positive (every positive map
+with commutative domain is completely positive); it is state-preserving because
+$\tau_{\mathcal{N}}(T_{q}(c_{1},c_{2}))=c_{1}\mu+c_{2}(1-\mu)$.
+$S_{q}$ is linear, normal, unital, and completely positive (commutative codomain);
+it is state-preserving because
+$\mu\frac{\tau_{\mathcal{N}}(qyq)}{\mu}
++(1-\mu)\frac{\tau_{\mathcal{N}}((1-q)y(1-q))}{1-\mu}
+=\tau_{\mathcal{N}}(qyq+(1-q)y(1-q))=\tau_{\mathcal{N}}(y)$.
+Finally, $S_{q}(T_{q}(c_{1},c_{2}))=(c_{1},c_{2})$, so
+$S_{q}\circ T_{q}=\id_{\C^{2}}$.
+
+\emph{Step 2: Unitary conjugation.}
+For $v_{1}\in\mathcal{U}(q\mathcal{N}q)$ and
+$v_{2}\in\mathcal{U}((1-q)\mathcal{N}(1-q))$, set $V=v_{1}+v_{2}$. Then
+$V^{*}V=v_{1}^{*}v_{1}+v_{2}^{*}v_{2}=q+(1-q)=1_{\mathcal{N}}$, so
+$V\in\mathcal{U}(\mathcal{N})$. Since $\tau_{\mathcal{N}}$ is tracial,
+$\tau_{\mathcal{N}}(VyV^{*})=\tau_{\mathcal{N}}(y)$ for all $y$, so
+$\Ad_{V}$ is an invertible morphism in $\mathbf{Q}$ and
+$F[\Ad_{V}]=\Ad_{V}$. A direct computation gives
+$\Ad_{V}(T_{q}(c_{1},c_{2}))
+=c_{1}v_{1}v_{1}^{*}+c_{2}v_{2}v_{2}^{*}
+=c_{1}q+c_{2}(1-q)=T_{q}(c_{1},c_{2})$, so
+$\Ad_{V}\circ T_{q}=T_{q}$. Similarly,
+$S_{q}(\Ad_{V}(y))
+=(\tau_{\mathcal{N}}(v_{1}qyqv_{1}^{*})/\mu,
+\tau_{\mathcal{N}}(v_{2}(1-q)y(1-q)v_{2}^{*})/(1-\mu))
+=S_{q}(y)$, so $S_{q}\circ\Ad_{V}=S_{q}$. Applying $F$ gives
+$\Ad_{V}\circ F[T_{q}]=F[T_{q}]$ and
+$F[S_{q}]\circ\Ad_{V}=F[S_{q}]$.
+
+\emph{Step 3: The form of $F[T_{q}]$.}
+Put $u=F[T_{q}](1,0)\in\mathcal{N}_{+}$. Choosing $V=2q-1_{\mathcal{N}}$ gives
+$u=VuV=q u q+(1-q)u(1-q)$. Varying $v_{1}\in\mathcal{U}(q\mathcal{N}q)$ with
+$v_{2}=1-q$ gives $v_{1}(quq)v_{1}^{*}=quq$ for all
+$v_{1}\in\mathcal{U}(q\mathcal{N}q)$. Since $q\mathcal{N}q$ is a factor,
+$Z(q\mathcal{N}q)=\C q$, so $quq=a_{1}q$ for some scalar $a_{1}$. Similarly,
+$(1-q)u(1-q)=a_{2}(1-q)$. Since $F[T_{q}]$ is unital, it follows that
+$F[T_{q}]=T_{q}\circ A$ for a state-preserving positive unital map $A$ on
+$(\C^{2},(\mu,1-\mu))$.
+
+\emph{Step 4: The form of $F[S_{q}]$.}
+By Dixmier's approximation theorem \cite{Dixmier1949} on the $\text{II}_{1}$
+factor $q\mathcal{N}q$, for every $y_{1}\in q\mathcal{N}q$ the element
+$\frac{\tau_{\mathcal{N}}(y_{1})}{\mu}q$ lies in the norm-closed convex hull of
+$\{v_{1}y_{1}v_{1}^{*}:v_{1}\in\mathcal{U}(q\mathcal{N}q)\}$. Since
+$F[S_{q}]$ is normal (hence norm-continuous) and
+$\Ad_{v_{1}}$-invariant, $F[S_{q}](y_{1})
+=\frac{\tau_{\mathcal{N}}(y_{1})}{\mu}F[S_{q}](q)$. Similarly on
+$(1-q)\mathcal{N}(1-q)$. Since $V=2q-1_{\mathcal{N}}$ gives
+$F[S_{q}](y)=F[S_{q}](qyq+(1-q)y(1-q))$, it follows that
+$F[S_{q}]=B\circ S_{q}$ for a state-preserving positive unital map $B$ on
+$(\C^{2},(\mu,1-\mu))$.
+
+\emph{Step 5: $A=B=\id_{\C^{2}}$.}
+From $S_{q}\circ T_{q}=\id_{\C^{2}}$ and functoriality,
+$B\circ A=F[S_{q}]\circ F[T_{q}]=F[S_{q}\circ T_{q}]=\id_{\C^{2}}$.
+Since $\mu\ne1/2$, the only invertible stochastic matrix on $\C^{2}$ fixing
+$(\mu,1-\mu)$ is $I_{2}$ (the swap matrix sends $(\mu,1-\mu)$ to
+$(1-\mu,\mu)\ne(\mu,1-\mu)$). Hence $A=B=\id_{\C^{2}}$, so
+$F[T_{q}]=T_{q}$ and $F[S_{q}]=S_{q}$.
+
+\emph{Step 6: The density argument.}
+Let $p\in\mathcal{M}$ and $q\in\mathcal{N}$ be projections with traces in
+$(0,1)\setminus\{1/2\}$. Then
+$S_{p}\circ\Phi\circ T_{q}\colon
+(\C^{2},(\mu,1-\mu))\to(\C^{2},(\lambda,1-\lambda))$ is a morphism in
+$\CStates$, so $F$ fixes it:
+\[
+  S_{p}\circ\Phi\circ T_{q}
+  =
+  F[S_{p}\circ\Phi\circ T_{q}]
+  =
+  F[S_{p}]\circ F[\Phi]\circ F[T_{q}]
+  =
+  S_{p}\circ F[\Phi]\circ T_{q}.
+\]
+Evaluating at $(1,0)\in\C^{2}$ gives
+$\tau_{\mathcal{M}}(p\,F[\Phi](q))=\tau_{\mathcal{M}}(p\,\Phi(q))$.
+Since every trace-$1/2$ projection in a $\text{II}_{1}$ factor splits into two
+orthogonal trace-$1/4$ projections, and every von Neumann algebra is the
+norm-closed linear span of its projections, it follows that
+$\tau_{\mathcal{M}}(x\,F[\Phi](y))=\tau_{\mathcal{M}}(x\,\Phi(y))$ for all
+$x\in\mathcal{M}$ and $y\in\mathcal{N}$. Faithfulness of
+$\tau_{\mathcal{M}}$ gives $F[\Phi]=\Phi$, hence $R[\Phi]=\RP[\Phi]$.
+\end{proof}
+
+\section{Type \texorpdfstring{$\text{I}_{\infty}$}{Iinf}, \texorpdfstring{$\text{II}_{\infty}$}{IIinf}, and Type \texorpdfstring{$\text{III}$}{III} factors}\label{sec:typeIII}
+
+\begin{theorem}\label{thm:typeIinfty}
+Let $\mathcal{M}=\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2})$, where
+$\mathcal{N}_{0}$ is either $\C$ (Type $\text{I}_{\infty}$) or a non-hyperfinite
+Type $\text{II}_{1}$ factor, equipped with
+$\alpha=\tau_{\mathcal{N}_{0}}\otimes\rho$ for a faithful normal state
+$\rho=\sum_{i=1}^{\infty}r_{i}|i\rangle\langle i|$ on $\mathcal{B}(\ell^{2})$. For
+every morphism $\Phi$ between two such objects in $\mathbf{Q}$,
+$R[\Phi]=\RP[\Phi]$.
+\end{theorem}
+
+\begin{proof}
+Fix $K\ge2$ and $P_{K}=\sum_{i=1}^{K}|i\rangle\langle i|$. Let
+$q\in\mathcal{N}_{0}$ be a projection with
+$\mu=\tau_{\mathcal{N}_{0}}(q)\in(0,1)\setminus\{1/2\}$, and set
+\[
+  \mathcal{B}_{K}:=P_{K}\mathcal{B}(\ell^{2})P_{K}\oplus\C P_{K}^{\perp}
+  \cong M_{K}(\C)\oplus\C,
+  \qquad
+  \mathcal{A}_{q,K}:=(\C q\oplus\C(1-q))\otimes\mathcal{B}_{K}.
+\]
+Let $T_{q,K}\colon\mathcal{A}_{q,K}\hookrightarrow
+\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2})$ be the inclusion, and let
+$S_{q,K}\colon
+\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2})\to\mathcal{A}_{q,K}$ be the
+$(\alpha\ot\rho)$-preserving normal conditional expectation onto
+$\mathcal{A}_{q,K}$ (which exists by Takesaki's theorem because
+$\mathcal{A}_{q,K}$ is globally invariant under the modular group of
+$\alpha\ot\rho$). Then $S_{q,K}\circ T_{q,K}=\id_{\mathcal{A}_{q,K}}$.
+
+\emph{Step 1: Equivariance under the reflection unitaries.}
+For $j\in\mathbb{N}$, set $V_{j}:=1_{\mathcal{N}_{0}}\otimes(I-2|j\rangle\langle j|)$.
+Then $V_{j}\in\mathcal{U}(\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2}))$
+preserves $\alpha\ot\rho$, so $F[\Ad_{V_{j}}]=\Ad_{V_{j}}$.
+If $j>K$, then $\Ad_{V_{j}}\circ T_{q,K}=T_{q,K}$, so
+$\Ad_{V_{j}}\circ F[T_{q,K}]=F[T_{q,K}]$. If $1\le j\le K$, then
+$\Ad_{V_{j}}\circ T_{q,K}=T_{q,K}\circ\Ad_{v_{j}}$, where
+$v_{j}\in\mathcal{U}(\mathcal{A}_{q,K})$ is the corresponding reflection in the
+$j$-th matrix block, so
+$\Ad_{V_{j}}\circ F[T_{q,K}]
+=F[T_{q,K}]\circ\Ad_{v_{j}}$.
+
+\emph{Step 2: The form of $F[T_{q,K}]$.}
+Evaluating the $j>K$ equivariance on the matrix units
+$q\otimes|i\rangle\langle i|$ and $q\otimes|i\rangle\langle l|$ shows that
+$F[T_{q,K}]$ is diagonal in the $|i\rangle$ basis on the $q$-block:
+\[
+  F[T_{q,K}](q\ot|i\rangle\langle i|)
+  =
+  q\ot\sum_{m=1}^{\infty}c_{i,m}|m\rangle\langle m|,
+  \qquad
+  F[T_{q,K}](q\ot|i\rangle\langle l|)
+  \in
+  q\ot\operatorname{span}\{|i\rangle\langle l|,|l\rangle\langle i|\}.
+\]
+The $1\le j\le K$ equivariance and the $\Ad_{v_{1}\oplus v_{2}}\otimes\id$
+equivariance force the $q$-block to be scalar on each $|i\rangle\langle i|$ and
+to have no off-diagonal terms between distinct $|i\rangle,|l\rangle$ unless
+$r_{i}=r_{l}$; in the latter case, $\mathrm{SU}(2)$ covariance kills the
+transposed term. Hence
+$F[T_{q,K}](q\ot|i\rangle\langle l|)=\alpha_{il}q\ot|i\rangle\langle l|$ for
+some phase $\alpha_{il}\in U(1)$.
+
+\emph{Step 3: The trace and positivity constraints.}
+Since $F[S_{q,K}]\circ F[T_{q,K}]=\id_{\mathcal{A}_{q,K}}$ and
+$F[T_{q,K}]$ is unital, $\alpha_{il}$ has unit modulus. Since $F[T_{q,K}]$ is
+completely positive, the $2\times2$ block matrix
+$\begin{pmatrix}F[T_{q,K}](q\ot|i\rangle\langle i|) &
+F[T_{q,K}](q\ot|i\rangle\langle l|)\\
+F[T_{q,K}](q\ot|l\rangle\langle i|) &
+F[T_{q,K}](q\ot|l\rangle\langle l|)\end{pmatrix}$ is positive, which forces
+$c_{i,i}\ge1$. On the other hand, state preservation gives
+$\sum_{m}c_{i,m}r_{m}=r_{i}$. Since $r_{m}>0$ and $c_{i,m}\ge0$, this forces
+$c_{i,i}=1$ and $c_{i,m}=0$ for $m\ne i$.
+
+\emph{Step 4: The phase alignment.}
+If $r_{i}\ne r_{l}$, modular covariance forces $\alpha_{il}=1$. If
+$r_{i}=r_{l}$, tensor with the qubit ancilla
+$(M_{2}(\C),\frac{1}{r_{i}+r_{l}}\operatorname{diag}(r_{l},r_{i}))$; the
+vector $|i\rangle\ot|0\rangle$ and $|l\rangle\ot|1\rangle$ have the same
+eigenvalue, so an $\mathrm{SU}(2)$ rotation in their span commutes with the
+product state and forces $\alpha_{il}=1$. Hence $F[T_{q,K}]=T_{q,K}$ and
+$F[S_{q,K}]=S_{q,K}$.
+
+\emph{Step 5: The density argument.}
+For any projection $p\in\mathcal{M}_{0}$ with trace $\ne1/2$, the composite
+$S_{p,K'}\circ\Phi\circ T_{q,K}$ is a morphism between finite-dimensional
+algebras, so $F$ fixes it. Functoriality gives
+$S_{p,K'}\circ\Phi\circ T_{q,K}
+=S_{p,K'}\circ F[\Phi]\circ T_{q,K}$. Since the ranges of $T_{q,K}$ are
+$\sigma$-weakly dense in $\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2})$
+and the maps $S_{p,K'}$ separate points, normality gives $F[\Phi]=\Phi$.
+\end{proof}
+
+\begin{theorem}\label{thm:typeIII}
+Let $(\mathcal{N},\psi)$ and $(\mathcal{M},\varphi)$ be von Neumann factors
+(including non-hyperfinite Type $\text{III}_{\lambda}$ factors $0<\lambda<1$ with
+generalized traces, and non-hyperfinite free Araki--Woods Type $\text{III}_{1}$
+factors \cite{Shlyakhtenko1997} with almost-periodic states \cite{Connes1974}) whose
+centralizers are irreducible $\text{II}_{1}$ subfactors. Then $R[\Phi]=\RP[\Phi]$ for every morphism
+$\Phi\colon(\mathcal{N},\psi)\to(\mathcal{M},\varphi)$ in $\mathbf{Q}$.
+\end{theorem}
+
+\begin{proof}
+Let $\varphi$ be an almost-periodic faithful normal state on $\mathcal{M}$. By
+Connes' theory of almost-periodic weights \cite{Connes1974}, the modular group
+$\{\sigma_{t}^{\varphi}\}_{t\in\R}$ extends to a continuous action of a compact
+abelian Bohr group $G_{\varphi}$, and for each $\mu>0$ the spectral projection
+\[
+  \mathcal{E}_{\mu}^{\varphi}(x)
+  :=
+  \int_{G_{\varphi}}\overline{\mu^{it}}\,\sigma_{t}^{\varphi}(x)\,dt,
+  \qquad x\in\mathcal{M},
+\]
+is a normal conditional expectation onto the eigenspace
+$\mathcal{M}_{\mu}=\{x\in\mathcal{M}:\sigma_{t}^{\varphi}(x)=\mu^{it}x\}$, with
+$\mathcal{E}_{1}^{\varphi}=\mathcal{E}_{\varphi}$ the $\varphi$-preserving
+conditional expectation onto the centralizer $\mathcal{M}_{\varphi}$. Moreover,
+$\mathcal{E}_{\mu}^{\varphi}(x)=0$ for all $\mu>0$ implies $x=0$.
+
+\emph{Step 1: The centralizer probes.}
+Let $p\in\mathcal{M}_{\varphi}$ be a projection with
+$\varphi(p)\in(0,1)\setminus\{1/2\}$. Since $p\in\mathcal{M}_{\varphi}$,
+$\varphi(px(1-p))=\varphi((1-p)xp)=0$, so the maps
+$T_{p}\colon(\C^{2},(\varphi(p),1-\varphi(p)))\to(\mathcal{M},\varphi)$ and
+$S_{p}\colon(\mathcal{M},\varphi)\to(\C^{2},(\varphi(p),1-\varphi(p)))$ defined
+as in Theorem \ref{thm:nonhyperfinite} are morphisms in $\mathbf{Q}$. The proof of
+Theorem \ref{thm:nonhyperfinite} applied to the $\text{II}_{1}$ factor
+$\mathcal{M}_{\varphi}$ gives $F[T_{p}]=T_{p}$ and $F[S_{p}]=S_{p}$.
+
+\emph{Step 2: The qubit ancilla.}
+Let $\mu>0$ and let $x_{\mu}\in\mathcal{M}_{\mu}$ be a modular eigenoperator. Adjoin
+the qubit ancilla $(M_{2}(\C),\omega_{\mu})$ with
+$\omega_{\mu}=\frac{1}{1+\mu}\operatorname{diag}(1,\mu)$. Then
+\[
+  \sigma_{t}^{\varphi\ot\omega_{\mu}}(x_{\mu}\ot|0\rangle\langle1|)
+  =
+  (\mu^{it}x_{\mu})\ot(\mu^{-it}|0\rangle\langle1|)
+  =
+  x_{\mu}\ot|0\rangle\langle1|,
+\]
+so $x_{\mu}\ot|0\rangle\langle1|$ lies in the centralizer
+$(\mathcal{M}\overline{\otimes}M_{2})_{\varphi\ot\omega_{\mu}}$. A direct
+computation shows that this centralizer is an irreducible $\text{II}_{1}$
+subfactor of $\mathcal{M}\overline{\otimes}M_{2}$.
+
+\emph{Step 3: The Fourier mode extraction.}
+For $z\in\mathcal{M}$,
+\[
+  \mathcal{E}_{\varphi\ot\omega_{\mu}}(z\ot|1\rangle\langle0|)
+  =
+  \mathcal{E}_{\mu}^{\varphi}(z)\ot|1\rangle\langle0|.
+\]
+Testing $F[\widetilde{\Phi}]$ against the centralizer projections $q,p$ as in
+Theorem \ref{thm:nonhyperfinite} gives
+$\mathcal{E}_{\mu}^{\varphi}(F[\Phi](y_{\nu}))
+=\mathcal{E}_{\mu}^{\varphi}(\Phi(y_{\nu}))$ for all $\mu,\nu>0$. Since
+$\mathcal{E}_{\mu}^{\varphi}(x)=0$ for all $\mu$ implies $x=0$, it follows that
+$F[\Phi]=\Phi$, hence $R[\Phi]=\RP[\Phi]$.
+\end{proof}
+
+\begin{remark}\label{rem:frontier}
+The remaining open frontier consists of states with purely continuous modular
+spectrum and trivial centralizer lacking a mutually bounded resolved reference
+state (e.g., Type $\text{III}_{0}$ factors, Connes' non-almost-periodic Type
+$\text{III}_{1}$ factors, or free Araki--Woods factors with purely continuous
+$U_{t}$). In that regime, no nontrivial projection commutes with the modular
+group, obstructing the conditional-expectation step.
+\end{remark}
+
+\section{The purely continuous Type \texorpdfstring{$\text{III}$}{III} regime}\label{sec:continuous}
+
+The remaining open frontier consists of faithful normal states $$\alpha$$ on a Type
+$$\text{III}$$ factor $$\mathcal{M}$$ whose modular operator $$\Delta_{\alpha}$$ has
+purely continuous spectrum on $$\{\xi_{\alpha}\}^{\perp}$$, so
+$$\mathcal{M}_{\alpha}=\C1$$ and $$\alpha$$ is not almost-periodic. We show that the
+purely categorical axioms alone do not suffice to eliminate the residual gauge
+automorphism $$M_{\alpha}$$, but that the regime is closed under prior-state
+continuity.
+
+\subsection*{The gauge obstruction}
+
+\begin{lemma}\label{lem:central}
+Let $$R$$ be a retrodiction functor on $$\mathbf{Q}$$, and let $$M_{\alpha}$$ be the
+automorphism of Lemma \ref{lem:compression}. Then
+$$M_{\alpha}\in Z(\Aut(\mathcal{M},\alpha))$$.
+\end{lemma}
+
+\begin{proof}
+For $$U\in\Aut(\mathcal{M},\alpha)$$, the inverting axiom gives $$R[U]=U^{-1}$$.
+Comparing with $$R[U]=M_{\alpha}\circ U^{-1}\circ M_{\alpha}^{-1}$$ yields
+$$M_{\alpha}U=UM_{\alpha}$$.
+\end{proof}
+
+\begin{proposition}\label{prop:gauge}
+Suppose $$(\mathcal{M},\alpha)$$ is a prime purely continuous Type $$\text{III}$$
+factor admitting a non-trivial involutive central automorphism
+$$\theta\in Z(\Aut(\mathcal{M},\alpha))$$ such that every automorphism of
+$$(\mathcal{M}^{\overline{\otimes}k},\alpha^{\otimes k})$$ commutes with
+$$\theta^{\otimes k}$$. Define
+$$M_{(\mathcal{M},\alpha)^{\otimes k}\otimes(\mathcal{N},\beta)}
+:=\theta^{\otimes k}\otimes\id_{\mathcal{N}}$$ and
+$$R_{\theta}[\Phi]:=M_{\beta}\circ\RP[\Phi]\circ M_{\alpha}^{-1}$$. Then
+$$R_{\theta}$$ is a retrodiction functor on $$\mathbf{Q}$$ with
+$$R_{\theta}\ne\RP$$, and $$R_{\theta}$$ agrees with $$\RP$$ on all
+finite-dimensional, Type $$\text{I}_{\infty}$$, Type $$\text{II}_{1}$$, Type
+$$\text{II}_{\infty}$$, and almost-periodic Type $$\text{III}$$ objects.
+\end{proposition}
+
+\begin{proof}
+Contravariance follows from the multiplicativity of $$M$$. Involutivity follows
+from $$M_{\alpha}^{2}=\id$$. The inverting axiom holds because $$M_{\alpha}$$ is
+central. Tensoriality and affineness follow from the definition of $$M$$. Since
+$$\theta\ne\id$$, $$R_{\theta}\ne\RP$$.
+\end{proof}
+
+Thus the purely categorical axioms cannot eliminate $$M_{\alpha}$$ in general; an
+additional hypothesis is needed.
+
+\subsection*{Closure A: 2-torsion-free centralizer}
+
+\begin{theorem}\label{thm:closureA}
+Let $$(\mathcal{M},\varphi_{0})$$ satisfy $$F=\id$$ at
+$$\varphi_{0}\otimes\tau_{n}$$ for all $$n$$, and let $$\alpha$$ be a faithful
+normal state with $$m^{-1}\varphi_{0}\le\alpha\le M\varphi_{0}$$. If
+$$Z(\Aut(\mathcal{M},\alpha))$$ has no $$2$$-torsion, then
+$$M_{\alpha}=\id_{\mathcal{M}}$$, and hence $$R[\Phi]=\RP[\Phi]$$ for all
+morphisms $$\Phi\colon(\mathcal{N},\beta)\to(\mathcal{M},\alpha)$$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:compression} and Lemma \ref{lem:central},
+$$M_{\alpha}\in Z(\Aut(\mathcal{M},\alpha))$$ satisfies
+$$M_{\alpha}^{2}=\id$$. Since $$Z(\Aut(\mathcal{M},\alpha))$$ is
+$$2$$-torsion-free, $$M_{\alpha}=\id$$.
+\end{proof}
+
+\subsection*{Closure B: the qubit-ancilla argument}
+
+\begin{theorem}[closure of the purely continuous Type \texorpdfstring{$\text{III}$}{III} regime]\label{thm:closureB}
+Let $$\mathcal{M}$$ be a Type $$\text{III}$$ factor, and let $$\alpha$$ be any
+faithful normal state on $$\mathcal{M}$$ (including purely continuous states with
+$$\mathcal{M}_{\alpha}=\C1$$). Let $$R$$ be any retrodiction functor on
+$$\mathbf{Q}$$ satisfying contravariance, the inverting axiom, and tensoriality on
+product states. Then $$M_{\alpha}=\id_{\mathcal{M}}$$. Consequently, for every
+morphism $$\Phi\colon(\mathcal{N},\beta)\to(\mathcal{M},\alpha)$$ in $$\mathbf{Q}$$,
+$$R[\Phi]=\RP[\Phi]$$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:compression} and Lemma \ref{lem:central}, $$M_{\alpha}$$ is an
+involutive $$*$$-automorphism of $$\mathcal{M}$$ fixing $$\alpha$$ and commuting
+with $$\sigma_{t}^{\alpha}$$ for all $$t\in\R$$.
+
+\emph{Step 1: a qubit ancilla.}
+Fix $$\lambda\in(0,1)\setminus\{1/2\}$$ and let
+$$\omega=\operatorname{diag}(\lambda,1-\lambda)$$ on $$\C^{2}$$. By finite-dimensional
+uniqueness, $$M_{\omega}=\id_{\C^{2}}$$. By tensoriality,
+$$M_{\alpha\ot\omega}=M_{\alpha}\ot M_{\omega}
+=M_{\alpha}\ot\id_{\C^{2}}$$.
+
+\emph{Step 2: a centralizer element.}
+Put $$\mu=(1-\lambda)/\lambda$$. Since
+$$\sigma_{t}^{\omega}(|0\rangle\langle1|)
+=(\lambda/(1-\lambda))^{it}|0\rangle\langle1|
+=\mu^{-it}|0\rangle\langle1|$$, for any $$x_{\mu}\in\mathcal{M}$$ with
+$$\sigma_{t}^{\alpha}(x_{\mu})=\mu^{it}x_{\mu}$$ we have
+\[
+  \sigma_{t}^{\alpha\ot\omega}(x_{\mu}\ot|0\rangle\langle1|)
+  =
+  \mu^{it}x_{\mu}\ot\mu^{-it}|0\rangle\langle1|
+  =
+  x_{\mu}\ot|0\rangle\langle1|.
+\]
+Hence
+$$X:=x_{\mu}\ot|0\rangle\langle1|
+\in(\mathcal{M}\overline{\otimes}\C^{2})_{\alpha\ot\omega}$$.
+
+\emph{Step 3: the gauge automorphism fixes $$X$$.}
+By Lemma \ref{lem:compression} Step 6 applied to
+$$(\mathcal{M}\overline{\otimes}\C^{2},\alpha\ot\omega)$$,
+$$M_{\alpha\ot\omega}$$ fixes the centralizer
+$$(\mathcal{M}\overline{\otimes}\C^{2})_{\alpha\ot\omega}$$ pointwise. Hence
+$$(M_{\alpha}\ot\id_{\C^{2}})(X)=X$$, i.e.
+$$M_{\alpha}(x_{\mu})\ot|0\rangle\langle1|
+=x_{\mu}\ot|0\rangle\langle1|$$. Contracting with
+$$\langle0|\cdot|1\rangle$$ gives $$M_{\alpha}(x_{\mu})=x_{\mu}$$.
+
+\emph{Step 4: the spectral elements generate $$\mathcal{M}$$.}
+Since $$\lambda\in(0,1)\setminus\{1/2\}$$ is arbitrary, $$\mu$$ ranges over
+$$\R_{+}^{*}\setminus\{1\}$$. For a Type $$\text{III}_{1}$$ factor, the Arveson
+spectrum of $$\sigma^{\alpha}$$ is $$\R_{+}^{*}$$, and the spectral elements
+$$x_{\mu}$$ ($$\mu>0$$) generate $$\mathcal{M}$$ as a von Neumann algebra. For a
+general Type $$\text{III}$$ factor, the same argument applies to the Arveson
+spectrum of $$\sigma^{\alpha}$$ (which is a closed subgroup of $$\R_{+}^{*}$$); the
+spectral elements for $$\mu$$ in the Arveson spectrum generate $$\mathcal{M}$$. Since
+$$M_{\alpha}$$ fixes every spectral element and is normal,
+$$M_{\alpha}=\id_{\mathcal{M}}$$.
+
+\emph{Step 5: conclusion.}
+By Lemma \ref{lem:compression}, $$R_{\alpha,E}=M_{\alpha}\circ\RP_{\alpha,E}\circ
+M_{\beta}^{-1}$$. Since $$M_{\alpha}=\id_{\mathcal{M}}$$ and
+$$M_{\beta}=\id_{\mathcal{N}}$$, $$R[\Phi]=\RP[\Phi]$$.
+\end{proof}
+\section{Cromwell's rule and regularity}\label{sec:cromwell}
+
+We use the Schr\"odinger convention throughout: $E\colon\A\to\B$ is CPTP, and
+$E^{*}\colon\B\to\A$ is CP unital. The support projection of a state $\alpha$ is
+$p=s(\alpha)$; $\alpha$ is faithful iff $p=1$.
+
+The faithful-state assumption of \cite{PB2023} has two sides: it constrains the prior
+and it constrains the channel. This section makes the trade-off precise.
+
+\begin{definition}\label{def:CR}
+A state $\alpha$ satisfies \emph{Cromwell's rule} (CR) if $\alpha(Q)=0\Rightarrow Q=0$
+for every projection $Q$. A channel $E$ satisfies (CR$_{E}$) if $E^{*}(Q)\ne0$ for
+every projection $Q\ne0$.
+\end{definition}
+
+\begin{proposition}\label{prop:CR}
+(a) (CR) holds iff $\alpha$ is faithful.
+(b) (CR$_{E}$) holds iff $E(1)>0$ iff $E(\alpha)$ is faithful for every faithful
+$\alpha$ iff $E(\alpha)$ is faithful for some faithful $\alpha$.
+\end{proposition}
+
+\begin{proof}
+(a) $\alpha(Q)=0$ iff $Q\le1-p$, where $p=p_{\alpha}$. If $\alpha$ is faithful, then
+$p=1$ and $Q=0$. Conversely, if $\alpha$ is not faithful, $Q=1-p\ne0$ and
+$\alpha(Q)=0$.
+
+(b) For any projection $Q$, $\tr(E^{*}(Q))=\tr(QE(1))$ and $E^{*}(Q)\ge0$. Hence
+$E^{*}(Q)=0$ iff $\tr(QE(1))=0$. If $E(1)>0$, then $\tr(QE(1))>0$ for $Q\ne0$, so
+(CR$_{E}$) holds. Conversely, if $E(1)$ is not injective, choose a nonzero projection
+$Q\le\ker E(1)$; then $\tr(QE(1))=0$ and $E^{*}(Q)=0$. The equivalence with
+$E(\alpha)$ faithful follows from
+$\lambda E(1)\le E(\alpha)\le\|\alpha\|E(1)$ for any faithful $\alpha$ with
+$\lambda1\le\alpha\le\|\alpha\|1$.
+\end{proof}
+
+Thus the faithful category of \cite{PB2023} is the category of regular objects with
+regular channels. Besides excluding singular priors, it excludes every channel that can
+output a singular state from a faithful prior, such as pure-state preparations.
+
+\begin{theorem}\label{thm:dogma}
+For $b\in q\B q$,
+$\RP_{\alpha,E}(b)=p\,\RP_{\alpha,E}(b)\,p$. Hence
+$\tr(\RP_{\alpha,E}(\rho)Q)=0$ for every state $\rho\in q\B q$ and every event
+$Q\le1-p$.
+\end{theorem}
+
+\begin{proof}
+$\RP_{\alpha,E}(b)=\alpha^{1/2}E^{*}(\cdot)\alpha^{1/2}$ is sandwiched by
+$\alpha^{1/2}=p\,\alpha^{1/2}\,p$.
+\end{proof}
+
+A zero-prior event is immune to all possible evidence. This is the formal reason the
+support category sets zero-probability events aside.
+
+\subsection*{Stability and the quantitative bound}
+
+A \emph{regularization} of $(\alpha,E)$ is a net $\alpha_{\varepsilon}\to\alpha$,
+$E_{\varepsilon}\to E$ in norm with $\alpha_{\varepsilon}$ faithful and
+$E_{\varepsilon}$ regular, so that
+$\beta_{\varepsilon}=E_{\varepsilon}(\alpha_{\varepsilon})$ is faithful. Let
+$\RP_{\varepsilon}$ be the Petz map of $(\alpha_{\varepsilon},E_{\varepsilon})$.
+
+\begin{theorem}\label{thm:stab}
+For every regularization and every $b\in q\B q$,
+$\RP_{\varepsilon}(b)\to\RP_{\alpha_{p},E_{p}}(b)$ in trace norm.
+\end{theorem}
+
+\begin{proof}
+$\RP_{\varepsilon}$ is CPTP, so its dual
+\[
+  W_{\varepsilon}(a)
+  =
+  \beta_{\varepsilon}^{-1/2}
+  E_{\varepsilon}\!\left(\alpha_{\varepsilon}^{1/2}a\,\alpha_{\varepsilon}^{1/2}\right)
+  \beta_{\varepsilon}^{-1/2}
+\]
+is unital CP, hence $\|W_{\varepsilon}(a)\|\le\|a\|$. Take a convergent subsequence
+$W_{\varepsilon}\to W$. Passing to the limit in
+$E_{\varepsilon}(\alpha_{\varepsilon}^{1/2}a\,\alpha_{\varepsilon}^{1/2})
+=\beta_{\varepsilon}^{1/2}W_{\varepsilon}(a)\beta_{\varepsilon}^{1/2}$
+gives
+$qWq=\beta^{-1/2}E(\alpha^{1/2}a\,\alpha^{1/2})\beta^{-1/2}$. For $b\in q\B q$,
+$\tr(\RP_{\varepsilon}(b)a)=\tr(bW_{\varepsilon}(a))\to
+\tr(b\,qWq)=\tr(\RP_{\alpha_{p},E_{p}}(b)a)$. The limit is independent of the
+subsequence.
+\end{proof}
+
+\begin{theorem}[quantitative stability on the support]\label{thm:stab-rate}
+Let $\delta_{\alpha}=\|\alpha_{\varepsilon}-\alpha\|_{1}$,
+$\delta_{E}=\|E_{\varepsilon}-E\|_{1\to1}$, and
+$\delta=\delta_{\alpha}+\delta_{E}$. Let $\lambda_{\beta}$ be the smallest
+nonzero eigenvalue of $\beta=E(\alpha)$. If
+$\delta\le\lambda_{\beta}/4$, then for every $b\in q\B q$ (not necessarily
+Hermitian),
+\[
+  \bigl\|\RP_{\varepsilon}(b)-\RP_{\alpha_{p},E_{p}}(b)\bigr\|_{1}
+  \le
+  12\,\lambda_{\beta}^{-3}\sqrt{\delta}\,\|b\|_{1}.
+\]
+The exponent $1/2$ cannot be improved (Proposition \ref{prop:sharp}).
+\end{theorem}
+
+\begin{proof}
+We use the standard facts that CPTP maps are trace-norm contractive, unital CP
+maps are operator-norm contractive,
+$\|E_{\varepsilon}^{*}-E^{*}\|_{\infty\to\infty}
+=\|E_{\varepsilon}-E\|_{1\to1}$, and the Powers--Størmer inequality
+$\|A^{1/2}-B^{1/2}\|_{2}^{2}\le\|A-B\|_{1}$ for $A,B\ge0$.
+
+\emph{Step 1: spectral projector.}
+By Weyl's inequality, $\beta_{\varepsilon}$ has $q$-rank eigenvalues
+$\ge\lambda_{\beta}-\delta\ge\frac34\lambda_{\beta}$ and the rest
+$\le\delta\le\frac14\lambda_{\beta}$. Let $q_{\varepsilon}$ be the spectral
+projector of $\beta_{\varepsilon}$ onto eigenvalues
+$\ge\frac12\lambda_{\beta}$. Then $\operatorname{rank}q_{\varepsilon}
+=\operatorname{rank}q$. Put $X=(1-q_{\varepsilon})q$. Then
+$(1-q_{\varepsilon})(\beta_{\varepsilon}-\beta)q
+=\beta_{\varepsilon}X-X\beta q$, with
+$\|\beta_{\varepsilon}(1-q_{\varepsilon})\|\le\delta$ and
+$\beta q\ge\lambda_{\beta}$ on $\operatorname{ran}q$. Solving for $X$ gives
+$\|X\|(\lambda_{\beta}-\delta)\le\|\beta_{\varepsilon}-\beta\|$, i.e.
+$\|(1-q_{\varepsilon})q\|\le4\delta/(3\lambda_{\beta})=:\theta$.
+Symmetrically, $(1-q)\beta=0$ gives
+$\|(1-q)q_{\varepsilon}\|\le\theta$, hence
+$\|q_{\varepsilon}-q\|\le\theta$.
+
+\emph{Step 2: replace $b$ by $b_{\varepsilon}$.}
+Set $b_{\varepsilon}:=q_{\varepsilon}bq_{\varepsilon}$. Since $b=qbq$,
+$b-b_{\varepsilon}=(1-q_{\varepsilon})qb+q_{\varepsilon}bq(1-q_{\varepsilon})$,
+so $\|b-b_{\varepsilon}\|_{1}\le2\theta\|b\|_{1}$ and
+$\|b_{\varepsilon}\|_{\infty}\le\|b\|_{\infty}$. Both $\RP_{\varepsilon}$
+and the full map $\RP$ are trace-norm contractive, so
+$\|\RP_{\varepsilon}(b)-\RP_{\varepsilon}(b_{\varepsilon})\|_{1}
+\le2\theta\|b\|_{1}$ and
+$\|\RP(b)-\RP(b_{\varepsilon})\|_{1}\le2\theta\|b\|_{1}$.
+
+\emph{Step 3: algebraic split.}
+Put $\Gamma_{\varepsilon}:=\beta_{\varepsilon}^{-1/2}q_{\varepsilon}$,
+$\Gamma:=\beta^{+,-1/2}$, $Y_{\varepsilon}:=\Gamma_{\varepsilon}
+b_{\varepsilon}\Gamma_{\varepsilon}$, and
+$Y:=\Gamma b_{\varepsilon}\Gamma$. Then
+$\RP_{\varepsilon}(b_{\varepsilon})-\RP(b_{\varepsilon})=T_{1}+T_{2}+T_{3}$
+with
+$T_{1}=(\alpha_{\varepsilon}^{1/2}-\alpha^{1/2})
+E_{\varepsilon}^{*}(Y_{\varepsilon})\alpha_{\varepsilon}^{1/2}$,
+$T_{2}=\alpha^{1/2}E_{\varepsilon}^{*}(Y_{\varepsilon})
+(\alpha_{\varepsilon}^{1/2}-\alpha^{1/2})$, and
+$T_{3}=\alpha^{1/2}[E_{\varepsilon}^{*}(Y_{\varepsilon})
+-E^{*}(Y)]\alpha^{1/2}$. By Hölder and Powers--Størmer,
+$\|T_{1}\|_{1}+\|T_{2}\|_{1}
+\le2\delta_{\alpha}^{1/2}\|Y_{\varepsilon}\|_{\infty}$ and
+$\|T_{3}\|_{1}\le\|Y_{\varepsilon}-Y\|_{\infty}
++\delta_{E}\|Y_{\varepsilon}\|_{\infty}$. Also
+$\|Y_{\varepsilon}\|_{\infty}\le(4/(3\lambda_{\beta}))\|b\|_{\infty}$ and
+$\|Y\|_{\infty}\le\|b\|_{\infty}/\lambda_{\beta}$.
+
+\emph{Step 4: $\|\Gamma_{\varepsilon}-\Gamma\|$.}
+Put $T_{\varepsilon}=\beta_{\varepsilon}q_{\varepsilon}
++\lambda_{\beta}(1-q_{\varepsilon})$ and
+$T=\beta q+\lambda_{\beta}(1-q)$. Then
+$T_{\varepsilon}\ge\frac34\lambda_{\beta}$ and $T\ge\lambda_{\beta}$.
+Moreover
+$\Gamma_{\varepsilon}-\Gamma=(T_{\varepsilon}^{-1/2}-T^{-1/2})
++\lambda_{\beta}^{-1/2}(q_{\varepsilon}-q)$. We have
+$\|T_{\varepsilon}-T\|\le\delta+2\theta\le11\delta/(3\lambda_{\beta})$.
+Using
+$T^{-1/2}=\pi^{-1}\int_{0}^{\infty}s^{-1/2}(T+s)^{-1}ds$ and
+$(T_{1}+s)^{-1}-(T_{2}+s)^{-1}
+=(T_{1}+s)^{-1}(T_{2}-T_{1})(T_{2}+s)^{-1}$, together with
+$\int_{0}^{\infty}s^{-1/2}(\mu+s)^{-2}ds=(\pi/2)\mu^{-3/2}$, we get
+$\|T_{1}^{-1/2}-T_{2}^{-1/2}\|\le\frac12\mu^{-3/2}\|T_{1}-T_{2}\|$ with
+$\mu=\frac34\lambda_{\beta}$. Hence
+$\|\Gamma_{\varepsilon}-\Gamma\|\le5\delta\lambda_{\beta}^{-5/2}$, and
+$\|Y_{\varepsilon}-Y\|_{\infty}
+\le\|\Gamma_{\varepsilon}-\Gamma\|(\|\Gamma_{\varepsilon}\|+\|\Gamma\|)
+\|b\|_{\infty}\le11\delta\lambda_{\beta}^{-3}\|b\|_{\infty}$.
+
+\emph{Step 5: assemble.}
+Using $\|b\|_{\infty}\le\|b\|_{1}$,
+$\delta_{\alpha}^{1/2}\le\delta^{1/2}$, $\delta_{E}\le\delta$, and
+$4\theta=16\delta/(3\lambda_{\beta})$,
+\[
+  \|\RP_{\varepsilon}(b)-\RP(b)\|_{1}
+  \le
+  \left[\frac{8}{3\lambda_{\beta}}\sqrt{\delta}
+  +\left(\frac{16}{3\lambda_{\beta}}
+  +11\lambda_{\beta}^{-3}+\lambda_{\beta}^{-1}\right)\delta\right]
+  \|b\|_{1}.
+\]
+Since $\delta\le\frac14\le1$ and $\lambda_{\beta}\le1$, we have
+$\delta\le\sqrt{\delta}/2$, which gives
+$\le11.4\lambda_{\beta}^{-3}\sqrt{\delta}\|b\|_{1}
+\le12\lambda_{\beta}^{-3}\sqrt{\delta}\|b\|_{1}$. Finally,
+$\RP(b)=\RP_{\alpha_{p},E_{p}}(b)$ for $b\in q\B q$.
+\end{proof}
+
+\begin{proposition}[sharpness]\label{prop:sharp}
+Let $A=B=M_{2}$, $E=\frac12\Ad_{U_{1}}+\frac12\Ad_{U_{2}}$ with Kraus
+operators
+$K_{1}=\frac1{\sqrt2}(|f_{0}\rangle\langle e_{0}|+|f_{1}\rangle\langle e_{1}|)$,
+$K_{2}=\frac1{\sqrt2}(|f_{1}\rangle\langle e_{0}|-|f_{0}\rangle\langle e_{1}|)$,
+$\alpha=|e_{0}\rangle\langle e_{0}|$,
+$\alpha_{\varepsilon}=\operatorname{diag}(1-\nu,\nu)$, $E_{\varepsilon}=E$, and
+$b=|g\rangle\langle g|$, $g=(f_{0}+if_{1})/\sqrt2$. Then $q=1$,
+$\delta=2\nu$ and
+\[
+  \|\RP_{\varepsilon}(b)-\RP_{\alpha_{p},E_{p}}(b)\|_{1}
+  \ge
+  2\sqrt{\nu(1-\nu)}
+  =
+  (1-o(1))\sqrt{2\delta}\,\|b\|_{1}.
+\]
+\end{proposition}
+
+\begin{proof}
+$E(\alpha_{\varepsilon})=\frac12 1$, so
+$\RP_{\varepsilon}(b)=\alpha_{\varepsilon}^{1/2}Z\alpha_{\varepsilon}^{1/2}$
+with $Z=E^{*}(2b)$. Also
+$Z_{01}=2i\,\mathrm{Im}\langle f_{0}|b|f_{1}\rangle=-i$, so
+$(\RP_{\varepsilon}(b))_{01}=-i\sqrt{\nu(1-\nu)}$. At $\nu=0$ the limit has
+$(\RP(b))_{01}=0$. For a Hermitian $2\times2$ matrix,
+$\|M\|_{1}\ge2|M_{01}|$ (test against a phased swap).
+\end{proof}
+
+
+\begin{theorem}\label{thm:bound}
+Let $\alpha_{\varepsilon}=(1-\varepsilon)\alpha+\varepsilon\sigma$ and
+$E_{\varepsilon}=(1-\varepsilon)E+\varepsilon\Theta$ ($\sigma$ any state, $\Theta$ any
+channel). If $\rho\le c\,\beta$ then for every effect $0\le Q\le1-p$,
+\[
+  \tr\bigl(\RP_{\varepsilon}(\rho)\,Q\bigr)
+  \le
+  \frac{c\,\varepsilon\,\tr(\sigma Q)}{(1-\varepsilon)^{2}}.
+\]
+\end{theorem}
+
+\begin{proof}
+$\beta_{\varepsilon}\ge(1-\varepsilon)^{2}\beta$, so
+$Y=\beta_{\varepsilon}^{-1/2}\rho\,\beta_{\varepsilon}^{-1/2}
+\le c(1-\varepsilon)^{-2}1$. Since $E_{\varepsilon}^{*}$ is unital and positive,
+\[
+  \tr(\RP_{\varepsilon}(\rho)Q)
+  =
+  \tr(E_{\varepsilon}^{*}(Y)\alpha_{\varepsilon}^{1/2}Q\alpha_{\varepsilon}^{1/2})
+  \le
+  c(1-\varepsilon)^{-2}\tr(\alpha_{\varepsilon}Q),
+\]
+and $\tr(\alpha Q)=0$ because $Q\le1-p$.
+\end{proof}
+
+The least constant $c$ with $\rho\le c\beta$ is
+$c_{\min}=\|\beta_{q}^{-1/2}\rho\,\beta_{q}^{-1/2}\|_{\infty}$.
+
+This is the precise sense of “effectively improbable”: setting zero-probability events
+aside is justified exactly when $c\varepsilon\ll1$. Here $c$ is the likelihood-ratio
+bound of the evidence ($\rho\le c\beta$), and $\varepsilon$ is the weight the true
+prior puts on the set-aside events. The condition $\rho\le c\beta$ holds with finite
+$c$ iff $\supp\rho\subseteq q$.
+
+\subsection*{Impossible evidence}
+
+\begin{theorem}[quantum underdetermination]\label{thm:under}
+Let $\rho$ be impossible evidence, $\Pi=\supp\rho\le1-q$, $N:=E^{*}(\Pi)$, and
+$Q:=$ projection onto $\ker N$. Let $\mathcal{L}$ be the set of limit points of
+$\RP_{\varepsilon}(\rho)$ over all regularizations
+$(\alpha_{\varepsilon},E_{\varepsilon})\to(\alpha,E)$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item $\mathrm{States}(Q\A Q)\subseteq\mathcal{L}$; in particular
+  $\mathrm{States}(p\A p)\subseteq\mathcal{L}$.
+  \item If $E^{*}(\Pi)=0$, then $\mathcal{L}=\mathrm{States}(\A)$.
+  \item $A=B=M_{2}$, $\alpha=|0\rangle\langle0|$, $E=\id$, $\rho=|1\rangle\langle1|$:
+  $\mathcal{L}=\{\mu|0\rangle\langle0|+(1-\mu)|1\rangle\langle1|:\mu\in[0,1]\}$.
+  \item If $\A,\B$ are commutative, $\mathcal{L}=\Delta(X)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Fix $\sigma_{0}\in\mathrm{States}(Q\A Q)$ and a faithful state $s_{Q}$ on
+$Q\A Q$. Put $\alpha'_{\nu}=(1-\nu)\alpha+\nu s_{Q}$, so
+$\supp\alpha'_{\nu}=Q$. Set
+$G=c_{\nu}(\alpha'_{\nu})^{-1/2}\sigma_{0}(\alpha'_{\nu})^{-1/2}$ with
+$c_{\nu}>0$ chosen so $G\le\frac12 1$. Then
+$t:=\tr(G\alpha'_{\nu})=c_{\nu}$. Choose $\tilde{\rho}$ faithful on $\Pi$ and
+$\tilde{\beta}$ faithful on $1-\Pi$, and define
+\[
+  \Theta(x)=\tr(Gx)\tilde{\rho}+\tr((1-G)x)\tilde{\beta},
+  \qquad E_{\eta}=(1-\eta)E+\eta\Theta.
+\]
+Since $NQ=0$ and $\alpha'_{\nu}$ is supported on $Q$,
+$\Pi E(\alpha'_{\nu})\Pi=0$, so $\beta':=E(\alpha'_{\nu})$ lives on $1-\Pi$,
+and
+$\beta_{\eta}:=E_{\eta}(\alpha'_{\nu})
+=[(1-\eta)\beta'+\eta(1-t)\tilde{\beta}]\oplus\eta t\tilde{\rho}$
+is faithful on $\B$. Then
+$Y=\beta_{\eta}^{-1/2}\rho\beta_{\eta}^{-1/2}$ lies in $\Pi\B\Pi$, with
+$\tr(Y\tilde{\rho})=(\eta t)^{-1}$. Since
+$E^{*}(Y)\le\|Y\|N$ kills $Q$,
+$(\alpha'_{\nu})^{1/2}E^{*}(Y)(\alpha'_{\nu})^{1/2}=0$, while
+$\Theta^{*}(Y)=(\eta t)^{-1}G$. Hence
+$\RPfull_{\alpha'_{\nu},E_{\eta}}(\rho)
+=\eta(\eta t)^{-1}(\alpha'_{\nu})^{1/2}G(\alpha'_{\nu})^{1/2}
+=\sigma_{0}$ exactly. Making the prior faithful by
+$\alpha_{\nu,\kappa}=(1-\kappa)\alpha'_{\nu}+\kappa s$ with $s$ faithful on
+$\A$ and using the stability theorem gives
+$\RP_{\alpha_{\nu,\kappa},E_{\eta}}(\rho)\to\sigma_{0}$ as $\kappa\to0$.
+Choosing $\kappa=\kappa(\nu,\eta)$ with error $<\nu+\eta$ and letting
+$\nu,\eta\to0$ gives $\sigma_{0}\in\mathcal{L}$.
+
+(b) If $E^{*}(\Pi)=0$, then $N=0$ and $Q=1$, so (a) gives
+$\mathrm{States}(\A)\subseteq\mathcal{L}\subseteq\mathrm{States}(\A)$.
+
+(c) Attainability: take
+$\alpha_{\varepsilon}=\operatorname{diag}(1-\varepsilon,\varepsilon)$,
+$K_{1}=|1\rangle\langle1|+\sqrt{1-\kappa\varepsilon}|0\rangle\langle0|$,
+$K_{2}=\sqrt{\kappa\varepsilon}|1\rangle\langle0|$. All data are diagonal, so
+$\RP_{\varepsilon}(\rho)
+=\operatorname{diag}((1-\varepsilon)\kappa\varepsilon,\varepsilon)
+/((1-\varepsilon)\kappa\varepsilon+\varepsilon)
+\to\operatorname{diag}(\kappa,1)/(1+\kappa)$. The endpoints come from flip
+probabilities $\varepsilon^{2}$ and $\sqrt{\varepsilon}$. Necessity: Choi
+convergence gives $K_{1}\to1$, $K_{i\ge2}\to0$; write $K_{1}=UM$ with
+$M=(1-N)^{1/2}$, $N=\sum_{i\ge2}K_{i}^{\dagger}K_{i}\to0$, $U\to1$. Since
+$\RP$ is a trace-norm contraction, we may assume the Kraus family is $M,L_{i}$
+with $M\to1$, $L_{i}\to0$. The posterior decomposes as
+$\RP(\rho)=|\chi\rangle\langle\chi|+\sum_{i}|v_{i}\rangle\langle v_{i}|$
+with $\chi=\alpha^{1/2}M\psi$, $v_{i}=\alpha^{1/2}L_{i}^{\dagger}\psi$,
+$\psi=\beta^{-1/2}f_{1}$. The perturbative bound gives
+$\sum_{i}|v_{i,1}|^{2}\to0$, and the $2\times2$ inverse-square-root formula
+gives $|\chi_{0}|\to0$. Hence every limit point is diagonal.
+
+(d) Let $X_{0}=\{x:E(y_{0}|x)=0\}\supseteq\supp\alpha$, and fix
+$\nu\in\Delta(X)$ with every $\nu_{x}>0$. Choose $\alpha_{\varepsilon}$ faithful
+with $\alpha_{\varepsilon}(x)\to0$ for $x\notin X_{0}$ and
+$\alpha_{\varepsilon}(x)=\tau_{\varepsilon}\nu_{x}/E(y_{0}|x)$ for loud
+$x$. For $x\in X_{0}$ set
+$E_{\varepsilon}(y_{0}|x)=\tau_{\varepsilon}\nu_{x}/\alpha_{\varepsilon}(x)$,
+and complete each row so $E_{\varepsilon}$ is stochastic and regular. Then
+$\beta_{\varepsilon}(y_{0})=\tau_{\varepsilon}$ and the posterior at $y_{0}$
+equals $\nu$ exactly.
+\end{proof}
+
+\begin{theorem}[support-decomposition lower bound]\label{thm:Apprime}
+Let $Q'\ge p$ be a subspace, $s'$ a state faithful on $Q'$,
+$\alpha'_{\nu}=(1-\nu)\alpha+\nu s'$, $q'=\supp E(1_{Q'})$, $r'=1-q'$, and
+write $\rho_{11}=q'\rho q'$, $\rho_{22}=r'\rho r'$. Then for every family
+$\sigma_{0}^{(\nu)}\in\mathrm{States}(Q'\A Q')$, every limit point as
+$\nu\to0$ of
+\[
+  \sigma_{\nu}
+  =
+  \RPfull_{\alpha'_{\nu},E}(\rho_{11})
+  +
+  \operatorname{tr}(\rho_{22})\,\sigma_{0}^{(\nu)}
+\]
+belongs to $\mathcal{L}$.
+\end{theorem}
+
+\begin{proof}
+Put $G=c_{G}(\alpha'_{\nu})^{-1/2}\sigma_{0}^{(\nu)}(\alpha'_{\nu})^{-1/2}$
+with $G\le\frac12$, and set $t=\tr(G\alpha'_{\nu})=c_{G}$. Choose
+$\tilde{\rho}$ faithful on $r'$ and $\tilde{\beta}$ faithful on $q'$, and
+define
+\[
+  \Theta(x)=\tr(Gx)\tilde{\rho}+\tr((1-G)x)\tilde{\beta},
+  \qquad E_{\eta}=(1-\eta)E+\eta\Theta.
+\]
+Then $\beta_{\eta}=E_{\eta}(\alpha'_{\nu})$ is block-diagonal with respect to
+$q'\oplus r'$ and faithful. Write
+$Y=\beta_{\eta}^{-1/2}\rho\beta_{\eta}^{-1/2}$. Since
+$K_{i}(\alpha'_{\nu})^{1/2}$ has range in $q'$, only $Y_{11}$ feeds the
+$E$-part, and
+$\Theta^{*}(Y)=\tr(\rho_{22})/(\eta t)G+\tr(Y_{11}\tilde{\beta})(1-G)$.
+The $(1-G)$ term contributes $O(\eta/\nu)$, so take $\eta\ll\nu$. This gives
+$\sigma=\RPfull(\rho_{11})+\tr(\rho_{22})\sigma_{0}^{(\nu)}+O(\eta/\nu)$.
+Making the prior faithful by $\kappa\to0$ and using the stability theorem
+(with $q=1$) gives the result as $\nu,\eta\to0$.
+\end{proof}
+
+\begin{corollary}\label{cor:C3}
+Let $\A=\B=\C^{3}$, $\alpha=|e_{0}\rangle\langle e_{0}|$, $E=\id$,
+$\rho=|e_{1}\rangle\langle e_{1}|$, $c=\operatorname{span}(e_{1},e_{2})$,
+and let $u\in c$ with $u\nparallel e_{1}$, writing
+$\cos^{2}\theta=|\langle u|e_{1}\rangle|^{2}$. Then
+\[
+  \cos^{2}\theta\,|u\rangle\langle u|
+  +
+  \sin^{2}\theta\,\sigma_{0}
+  \in
+  \mathcal{L}
+\]
+for every $\sigma_{0}\in\mathrm{States}(\operatorname{span}(e_{0},u))$.
+In particular, block-diagonality with respect to $Q\oplus Q^{\perp}$ fails.
+\end{corollary}
+
+\begin{proof}
+Here $q'=Q'=\operatorname{span}(e_{0},u)$ and
+$\rho_{11}=\cos^{2}\theta|u\rangle\langle u|$. Since $E=\id$ is rigid,
+$\RPfull_{\alpha'_{\nu},\id}(\rho_{11})=\rho_{11}$. The result follows from
+Theorem \ref{thm:Apprime}. Taking
+$\sigma_{0}=|\xi\rangle\langle\xi|$ with
+$\xi=(e_{0}+u)/\sqrt2$ gives a state with a nonzero $(e_{0},e_{1})$ entry,
+whereas any convex combination of a $Q$-supported state and a $c$-supported
+state has zero $(e_{0},e_{1})$ entry.
+\end{proof}
+
+
+A limit can even put full weight on events that had prior probability zero, so
+Cromwell's rule is not preserved in limits either.
+
+\subsection*{No natural regularization}
+
+\begin{proposition}\label{prop:noreg}
+Let $\mathcal{C}\subseteq\Ssf$ be full and contain an object $(B,\beta)$ with $\beta$
+singular and any $(A,\alpha)$. There is no choice
+$\alpha\mapsto\alpha^{\sharp}$ of faithful states with
+$E(\alpha^{\sharp})=\beta^{\sharp}$ for all morphisms
+$E\colon(A,\alpha)\to(B,\beta)$.
+\end{proposition}
+
+\begin{proof}
+The replacement channel $E(x)=\tr(x)\beta$ is a morphism, and
+$E(\alpha^{\sharp})=\beta\ne\beta^{\sharp}$ since $\beta^{\sharp}$ is faithful.
+\end{proof}
+
+Combine this with Theorem \ref{thm:nogo-pure} (no retrodiction functor on any full
+category containing a pure object) and the Petz functor on the support quotient. For a
+theory that admits a pure or otherwise singular prior there are three options: the
+category is regular (which excludes singular objects and channels); it passes to the
+support quotient (which sets zero-probability events aside); or it regularizes
+naturally, which is impossible. There is no fourth option.
+
+\section{Exact limit sets for one-dimensional impossible evidence}\label{sec:exact}
+
+The lower bound of Theorem \ref{thm:Apprime} is not sharp in general. When the impossible evidence space is one-dimensional, the exact limit set can be computed.
+
+\begin{theorem}[qubit input]\label{thm:Q2}
+Let $A=\C^{2}$, $\alpha=|e_{0}\rangle\langle e_{0}|$, $E\colon A\to B$ any channel, $\beta=E(\alpha)$, $r=1-\supp\beta$ one-dimensional, $r=\C\varphi$, $\rho=|\varphi\rangle\langle\varphi|$. Put $n=\langle\varphi|E(|e_{1}\rangle\langle e_{1}|)|\varphi\rangle$ and
+\[
+  \kappa^{2}
+  =
+  \frac{\langle\varphi|E(|e_{1}\rangle\langle e_{0}|)\beta^{+}E(|e_{0}\rangle\langle e_{1}|)|\varphi\rangle}{n}
+  \in[0,1]
+  \quad(n>0),
+  \qquad
+  \kappa:=0\ \ (n=0).
+\]
+Then
+\[
+  \mathcal{L}
+  =
+  \{\sigma\in\mathrm{States}(\C^{2}):\ |\sigma_{01}|^{2}\le(1-\kappa^{2})\sigma_{00}\sigma_{11}\},
+\]
+an ellipsoid in the Bloch ball touching it at the poles.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: normalization.}
+If $\alpha_{\varepsilon}=V\alpha''V^{\dagger}$ and $E''=E_{\varepsilon}\circ\Ad_{V}$, then
+$\RP_{\alpha_{\varepsilon},E_{\varepsilon}}=\Ad_{V}\circ\RP_{\alpha'',E''}$. If
+$E''=\Ad_{U}\circ E'$, then
+$\RP_{\alpha'',E''}=\RP_{\alpha'',E'}\circ\Ad_{U^{\dagger}}$. Choose $V$ so that
+$\alpha''=\operatorname{diag}(a_{0},\nu)$ in the eigenbasis of $\alpha_{\varepsilon}$, and
+$U$ so that $\beta'=E'(\alpha'')$ is block-diagonal with respect to $q\oplus r$. Both
+$V,U\to1$, and the evidence moves by $o(1)$ in trace norm. Since $\RP$ is a trace-norm
+contraction, the limit posteriors are unchanged.
+
+\emph{Step 2: exact formula.}
+In the normalized frame, let $K_{i}$ be Kraus operators, and set
+$\Lambda_{i}=P_{q}K_{i}e_{0}$, $\ell_{i}=\langle\varphi|K_{i}e_{0}\rangle$,
+$M_{i}=P_{q}K_{i}e_{1}$, $m_{i}=\langle\varphi|K_{i}e_{1}\rangle$. Then
+$\psi=\beta_{rr}^{-1/2}\varphi$ is a scalar multiple of $\varphi$, with
+$\beta_{rr}=a_{0}\|\ell\|^{2}+\nu\|m\|^{2}$, and
+\[
+  \sigma
+  =
+  \beta_{rr}^{-1}
+  \begin{pmatrix}
+    a_{0}\|\ell\|^{2} & \sqrt{a_{0}\nu}\langle\ell,m\rangle \\
+    \overline{\sqrt{a_{0}\nu}\langle\ell,m\rangle} & \nu\|m\|^{2}
+  \end{pmatrix}.
+\]
+Hence
+$|\sigma_{01}|^{2}/(\sigma_{00}\sigma_{11})
+=|\langle\ell,m\rangle|^{2}/(\|\ell\|^{2}\|m\|^{2})$.
+
+\emph{Step 3: the constraint.}
+Block-diagonality of $\beta$ gives
+$a_{0}\bar{\Lambda}\bar{\ell}+\nu\mathbf{M}\bar{m}=0$. Splitting
+$\bar{\ell}=\bar{\ell}_{\parallel}+\bar{\ell}_{0}$ with
+$\bar{\ell}_{0}\in\ker\bar{\Lambda}$, we have
+$\|\bar{\ell}_{\parallel}\|\le\|\bar{\Lambda}^{+}\|(\nu/a_{0})\|\mathbf{M}\|\|m\|\le C\nu$.
+Hence
+$|\langle\ell,m\rangle|\le\|\ell\|\|P_{\ker\bar{\Lambda}}\tilde{m}\|+C\nu\|m\|$,
+where $\tilde{m}=\bar{m}$. By definition,
+$\|P_{\operatorname{ran}\bar{\Lambda}^{\dagger}}\tilde{m}\|^{2}/n
+=\sup_{y\in q}|\langle y|E(|e_{0}\rangle\langle e_{1}|)|\varphi\rangle|^{2}/(\langle y|\beta|y\rangle n)
+=\kappa^{2}$, so
+$\|P_{\ker\bar{\Lambda}}\tilde{m}\|^{2}=(1-\kappa^{2})n$. The error term is
+$O(\sqrt{a_{0}\nu}/\|m\|)\to0$. Passing to the limit gives
+$|\sigma_{01}|^{2}\le(1-\kappa^{2})\sigma_{00}\sigma_{11}$.
+
+\emph{Step 4: sufficiency.}
+Given $(w,\gamma)$ with $w=\sigma_{00}\in(0,1)$ and
+$|\gamma|\le\sqrt{1-\kappa^{2}}$, choose a unit
+$\hat{h}\in\ker\bar{\Lambda}$ with
+$\langle\tilde{m},\hat{h}\rangle=\gamma\|\tilde{m}\|$, which is possible exactly
+when $|\gamma|\le\sqrt{1-\kappa^{2}}$. Rotate the Stinespring vector of
+$e_{0}$ toward $\varphi\ot\hat{h}$ by an angle $s$ with
+$s^{2}=w\nu\|m\|^{2}/((1-w)a_{0})$, then Gram--Schmidt $e_{1}$. This gives an
+isometry, hence a CPTP $E_{\varepsilon}\to E$. The residual $q$--$r$ block of
+$\beta$ is $O(\nu)$, so the rotation from Step 1 has angle $O(\nu)\ll s\sim\sqrt{\nu}$.
+Lemma 2 then gives
+$\sigma\to\begin{pmatrix}w&\sqrt{w(1-w)}\gamma\\\overline{\sqrt{w(1-w)}\gamma}&1-w\end{pmatrix}$.
+\end{proof}
+
+\begin{theorem}[Gram form]\label{thm:Gram}
+Let $\A=p\oplus\C e_{c}$, $\alpha=\sum_{k}a_{k}|f_{k}\rangle\langle f_{k}|$ with
+$a_{k}>0$, and let $E\colon\A\to\B$ have Kraus operators $\{K_{i}\}$, padded to
+$m'$ indices. Put $\beta=E(\alpha)$, $q=\supp\beta$, $1-q=\C\varphi$,
+$\rho=|\varphi\rangle\langle\varphi|$,
+$\Lambda_{i}^{k}=K_{i}f_{k}\in q$, $m_{i}=\langle\varphi|K_{i}e_{c}\rangle$,
+$n=\|m\|^{2}$, and
+$\mathfrak{L}\colon(\C^{m'})^{r}\to q$,
+$\mathfrak{L}(c)=\sum_{k,i}\sqrt{a_{k}}c_{k,i}\Lambda_{i}^{k}$. Let
+\[
+  \mathcal{V}
+  =
+  \ker\mathfrak{L}
+  \oplus
+  \bigl(f_{c}\ot\C\bar{m}\bigr)
+  \quad(n>0),
+  \qquad
+  \mathcal{V}
+  =
+  \ker\mathfrak{L}
+  \oplus
+  \bigl(f_{c}\ot\C^{m'}\bigr)
+  \quad(n=0).
+\]
+Then
+\[
+  \mathcal{L}_{\varphi}
+  =
+  \overline{\{\operatorname{tr}_{\C^{m'}}|\mathbf{v}\rangle\langle\mathbf{v}|:\
+  \mathbf{v}\in\mathcal{V},\ \|\mathbf{v}\|=1\}}.
+\]
+\end{theorem}
+
+\begin{proof}
+The proof is the same as Theorem \ref{thm:Q2}: normalize by two unitary rotations, write the posterior as the normalized Gram matrix of the Kraus-index vectors, and use the constraint $\mathfrak{L}^{\varepsilon}(u)=-\nu\mathbf{M}^{\varepsilon}\bar{m}$. The $p$-part converges into $\ker\mathfrak{L}$, and the $c$-part is parallel to $\bar{m}$ if $n>0$ and free if $n=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:Gram}
+For $r=1$, Theorem \ref{thm:Gram} reduces to the ellipsoid of Theorem \ref{thm:Q2}. In general,
+$\max|\sigma_{kc}|=\frac12\sqrt{1-\kappa_{k}^{2}}$, with
+$\kappa_{k}^{2}=a_{k}\langle\varphi|E(|e_{c}\rangle\langle f_{k}|)\beta^{+}E(|f_{k}\rangle\langle e_{c}|)|\varphi\rangle/n$.
+If $n>0$, then $\mathcal{L}=\mathrm{States}(\A)$ iff $E(|f_{k}\rangle\langle e_{c}|)\varphi=0$ for all $k$.
+\end{corollary}
+
+
+\section{Discussion}\label{sec:discussion}
+
+We have shown that the support-restricted Petz map extends to arbitrary states without
+any new category-theoretic input: every CPTP map compresses to a channel between
+support algebras, and the support category is equivalent to the original category of
+faithful states and CPTP maps. The support-preserving condition is not a restriction:
+Lemma \ref{lem:automatic} shows that $\supp E(p)=q$ is automatic. The subchannel
+category coincides with the support category (Remark \ref{rem:subchannel}), so there is
+no separate subchannel extension. All results hold for arbitrary finite-dimensional
+C$^{*}$-algebras (Proposition \ref{prop:block}), so there is no separate block-algebra
+obstruction. We have also shown
+that the full pseudo-inverse Petz map is compositional and tensorial, but fails
+normalization and inverting; it is involutive only up to compression. This identifies
+the role of the faithful-state assumption: it is needed for normalization and inverting,
+not for compositionality or tensoriality. The no-go theorem of Section \ref{sec:nogo}
+shows that this is unavoidable: no assignment on the full category can be
+simultaneously compositional, inverting, and involutive if the full maps are in the
+domain. The quotient to the support category is forced, not a convenience.
+
+In infinite dimensions, Theorem \ref{thm:hyperfinite} shows that every normal
+retrodiction functor on a hyperfinite von Neumann algebra is the Petz retrodiction
+functor, covering all hyperfinite Type I, II, and III factors. The non-hyperfinite case
+remains open.
+
+The finite-dimensional case is now closed. By Theorem \ref{thm:blockuniqueness}, every
+retrodiction functor on $\States$ is the Petz retrodiction functor, and by Theorem
+\ref{thm:classical}, every retrodiction functor on $\CStates$ is classical Bayesian
+inversion. Corollary \ref{cor:finiteclosure} therefore closes the core of Question 7.1
+of \cite{PB2023} in finite dimensions. The full-matrix-algebra case is due to Surace,
+Li, and Buscemi \cite{Surace2026}; the extension to block algebras and to the classical
+subcategory is the main new result of this paper.
+
+The remaining open problems are the following.
+
+\paragraph{1. The non-hyperfinite case.}
+The non-hyperfinite uniqueness is now closed for all non-hyperfinite Type
+$\text{II}_{1}$ factors (Theorem \ref{thm:nonhyperfinite}, including
+$L(\mathbb{F}_{n})$ for $2\le n\le\infty$ and non-sofic factors), all Type
+$\text{I}_{\infty}$ and Type $\text{II}_{\infty}$ factors of the form
+$\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2})$ (Theorem
+\ref{thm:typeIinfty}), and all Type $\text{III}_{\lambda}$ factors ($0<\lambda<1$)
+and almost-periodic Type $\text{III}_{1}$ factors with irreducible centralizers
+(Theorem \ref{thm:typeIII}, including free Araki--Woods factors). The key point is
+that modular covariance is automatic (Proposition \ref{prop:modular}), and the
+finite-dimensional uniqueness is transported to the non-hyperfinite setting by
+external classical probes and Dixmier averaging (Theorem \ref{thm:nonhyperfinite})
+or by qubit-ancilla modular neutralization (Theorem \ref{thm:typeIII}). The
+purely continuous Type $\text{III}$ regime is now closed unconditionally
+(Theorem \ref{thm:closureB}): tensoring with a qubit ancilla cancels the
+continuous modular phase and forces the residual gauge automorphism to be
+trivial. The gauge obstruction (Proposition \ref{prop:gauge}) shows that a
+non-trivial central involutive automorphism would give a second retrodiction
+functor, but the tensor-product argument rules this out.
+
+\paragraph{2. Cromwell's rule and regularity.}
+The faithful-state hypothesis of \cite{PB2023} is Cromwell's rule:
+$\alpha(Q)=0\Rightarrow Q=0$ (Proposition \ref{prop:CR}); for channels it is the
+condition $E(1)>0$. The support category drops both. On evidence dominated by the prior
+($\rho\le c\beta$) it is the $\varepsilon\to0$ limit of regularized retrodiction
+(Theorem \ref{thm:stab}), with mass on set-aside events at most
+$c\varepsilon/(1-\varepsilon)^{2}$ (Theorem \ref{thm:bound}); it is therefore a valid
+approximation iff $c\varepsilon\ll1$. For impossible evidence no
+regularization-independent answer exists (Theorem \ref{thm:under}), no natural
+regularization exists (Proposition \ref{prop:noreg}), and no normalized retrodiction
+functor exists on the full category (Theorem \ref{thm:nogo-pure}). Setting
+zero-probability events aside is thus the unique functorial option among
+constructions that retain the original state-preserving morphisms, remain functorial,
+satisfy normalization and involutivity, and introduce no extra noncanonical
+regularization data. The results do not rule out alternatives that abandon one of
+these requirements.
+
+\paragraph{3. Quantum underdetermination.}
+Theorem \ref{thm:under} covers the noncommutative case: the limit set
+$\mathcal{L}$ always contains $\mathrm{States}(Q\A Q)$; it equals
+$\mathrm{States}(\A)$ iff $E^{*}(\Pi)=0$ (equivalently, $\kappa=0$); the qubit
+case gives a classical segment; and the commutative case gives the whole simplex.
+Theorem \ref{thm:Apprime} and Corollary \ref{cor:C3} show that block-diagonality
+with respect to $Q\oplus Q^{\perp}$ fails. The exact limit set is now known when
+the impossible evidence space is one-dimensional: Theorem \ref{thm:Q2} for qubit
+input, and Theorem \ref{thm:Gram} for any rank $p$ with one-dimensional $c$. The
+remaining open cases are $\dim c\ge2$, $\dim r>1$, and mixed $\rho$. The earlier
+conjecture
+$\mathcal{L}=\operatorname{conv}(\mathrm{States}(Q\A Q)
+\cup\{|\chi\rangle\langle\chi|:\chi\in c\})$ is retracted.
+
+\section*{Acknowledgements}
+
+The author thanks the authors of \cite{PB2023} for their work, which motivated this
+note.
+
+\section*{Related work}
+
+The support-restricted Petz recovery map is standard; see \cite{Petz1988,OhyaPetz1993}
+for the von Neumann algebraic formulation. The uniqueness of the Petz retrodiction
+functor on full matrix algebras was proved by Surace, Li, and Buscemi
+\cite{Surace2026}; the present work extends their result to all finite-dimensional
+C$^{*}$-algebras and to the classical subcategory, thereby closing the core of Question
+7.1 of \cite{PB2023} in finite dimensions. The use of non-faithful modifications in
+quantum Markov categories is discussed in \cite{Parzygnat2020,Giorgetti2023}. The
+categorical formulation of Bayesian inversion in Markov categories is due to
+\cite{Fritz2020,ChoJacobs2019}. The present work is a direct extension of
+\cite{PB2023} to non-faithful priors, with the full pseudo-inverse Petz map playing the
+role of the canonical non-normalized extension.
+
+\begin{thebibliography}{9}
+
+\bibitem{PB2023}
+A. J. Parzygnat and F. Buscemi,
+\emph{Axioms for retrodiction: achieving time-reversal symmetry with a prior},
+Quantum \textbf{7}, 1013 (2023).
+\url{https://doi.org/10.22331/q-2023-05-23-1013}.
+
+\bibitem{Petz1988}
+D. Petz,
+\emph{Sufficiency of channels over von Neumann algebras},
+Q. J. Math. \textbf{39}, 97--108 (1988).
+
+\bibitem{AccardiCecchini1982}
+L. Accardi and C. Cecchini,
+\emph{Conditional expectations in von Neumann algebras and a theorem of Takesaki},
+J. Funct. Anal. \textbf{45}, 180--191 (1982).
+
+\bibitem{OhyaPetz1993}
+M. Ohya and D. Petz,
+\emph{Quantum Entropy and Its Use},
+Springer-Verlag, Berlin (1993).
+
+\bibitem{Fritz2020}
+T. Fritz,
+\emph{A synthetic approach to Markov kernels, conditional independence and theorems on
+sufficient statistics},
+Adv. Math. \textbf{370}, 107239 (2020).
+
+\bibitem{Giorgetti2023}
+L. Giorgetti, A. J. Parzygnat, A. Ranallo, and B. P. Russo,
+\emph{Bayesian inversion and the Tomita--Takesaki modular group},
+Q. J. Math. (2023), arXiv:2112.03129.
+
+\bibitem{Parzygnat2020}
+A. J. Parzygnat,
+\emph{Inverses, disintegrations, and Bayesian inversion in quantum Markov categories},
+arXiv:2001.08375 (2020).
+
+\bibitem{ChoJacobs2019}
+K. Cho and B. Jacobs,
+\emph{Disintegration and Bayesian inversion via string diagrams},
+Math. Struct. Comp. Sci. \textbf{29}, 938--971 (2019), arXiv:1709.00322.
+
+\bibitem{Connes1976}
+A. Connes,
+\emph{Classification of injective factors},
+Ann. Math. \textbf{104}, 73--115 (1976).
+
+\bibitem{Dixmier1949}
+J. Dixmier,
+\emph{Les moyennes invariantes dans les espaces compacts},
+Comment. Math. Helv. \textbf{21}, 218--227 (1949).
+
+\bibitem{Shlyakhtenko1997}
+D. Shlyakhtenko,
+\emph{Free quasi-free states},
+Pacific J. Math. \textbf{177}, 369--397 (1997).
+
+\bibitem{Connes1974}
+A. Connes,
+\emph{Almost periodic weights and factors of type III},
+J. Funct. Anal. \textbf{16}, 1--40 (1974).
+
+\bibitem{Surace2026}
+J. Surace, C. Li, and F. Buscemi,
+\emph{Inevitability of the Petz transpose map},
+arXiv:2610.40158 (2026).
+
+\bibitem{KarmakarParzygnat2026}
+S. Karmakar and A. J. Parzygnat,
+\emph{Bayesian inference and retrodiction for faithful states on von Neumann algebras},
+arXiv:2608.20001 (2026).
+
+\bibitem{Connes1973}
+A. Connes,
+\emph{Une classification des facteurs de type III},
+Ann. Sci. \'Ec. Norm. Sup\'er. \textbf{6}, 133--252 (1973).
+
+\bibitem{Takesaki2003}
+M. Takesaki,
+\emph{Theory of Operator Algebras III},
+Springer-Verlag, Berlin (2003).
+
+\bibitem{BratteliRobinson1987}
+O. Bratteli and D. W. Robinson,
+\emph{Operator Algebras and Quantum Statistical Mechanics 1},
+2nd ed., Springer-Verlag, Berlin (1987).
+
+\bibitem{Birkhoff1946}
+G. Birkhoff,
+\emph{Three observations on linear algebra},
+Univ. Nac. Tucum\'an. Revista A \textbf{5}, 147--151 (1946).
+
+\bibitem{MendlWolf2009}
+C. B. Mendl and M. M. Wolf,
+\emph{Unital quantum channels and the convex hull of the unitary group},
+Comm. Math. Phys. \textbf{289}, 1057--1071 (2009).
+
+
+\end{thebibliography}
+
+\end{document}

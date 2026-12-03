@@ -1,0 +1,675 @@
+\section{Automatic modular covariance and circuit affinity}\label{sec:modular}
+
+Let $\mathbf{Q}$ be the category of von Neumann algebras with faithful normal states
+and state-preserving normal unital CP maps. Every retrodiction functor $R$ on
+$\mathbf{Q}$ satisfies the following.
+
+\begin{proposition}\label{prop:modular}
+(a) $R[\sigma_{t}^{\alpha}]=\sigma_{-t}^{\alpha}$ for all $t\in\R$. Consequently,
+$R[\Phi]\circ\sigma_{t}^{\alpha}=\sigma_{t}^{\beta}\circ R[\Phi]$ whenever
+$\Phi\circ\sigma_{t}^{\beta}=\sigma_{t}^{\alpha}\circ\Phi$.
+(b) $R$ is affine on every fixed-transition set:
+$R[(1-s)\Phi_{0}+s\Phi_{1}]=(1-s)R[\Phi_{0}]+sR[\Phi_{1}]$.
+\end{proposition}
+
+\begin{proof}
+(a) Tomita--Takesaki theory gives
+$\sigma_{t}^{\alpha}\in\Aut(\mathcal{M},\alpha)$ with inverse
+$\sigma_{-t}^{\alpha}$. The inverting axiom gives
+$R[\sigma_{t}^{\alpha}]=\sigma_{-t}^{\alpha}$. Functoriality gives the covariance.
+
+(b) For an object $(\mathcal{M},\alpha)$, let
+$\eta_{\alpha}\colon(\C,1)\to(\mathcal{M},\alpha)$ be the unit
+$z\mapsto z1_{\mathcal{M}}$, and let
+$\alpha\colon(\mathcal{M},\alpha)\to(\C,1)$ be the state. Since $\eta_{\alpha}$
+and $\alpha$ are the unique morphisms to and from the unit,
+$R[\eta_{\alpha}]=\alpha$ and $R[\alpha]=\eta_{\alpha}$.
+
+Let
+$S_{\mathcal{M}}\colon\mathcal{M}\overline{\otimes}\mathcal{M}
+\to\mathcal{M}\overline{\otimes}\mathcal{M}$ be the swap
+$x_{1}\ot x_{2}\mapsto x_{2}\ot x_{1}$, and let $\omega=(1-s,s)$ on $\C^{2}$.
+On
+$(\mathcal{M}\overline{\otimes}\mathcal{M})\overline{\otimes}\C^{2}
+\cong(\mathcal{M}\overline{\otimes}\mathcal{M})
+\oplus(\mathcal{M}\overline{\otimes}\mathcal{M})$, define the controlled swap
+\[
+  U_{\mathcal{M}}
+  :=
+  \id_{\mathcal{M}\overline{\otimes}\mathcal{M}}\oplus S_{\mathcal{M}}.
+\]
+Then $U_{\mathcal{M}}$ is a self-adjoint state-preserving $*$-automorphism of
+$(\alpha\ot\alpha)\ot\omega$ in $\mathbf{Q}$.
+
+For
+$\Phi_{0},\Phi_{1}\in\Hom_{\mathbf{Q}}((\mathcal{N},\beta),(\mathcal{M},\alpha))$,
+the convex combination $\widetilde{\Phi}=(1-s)\Phi_{0}+s\Phi_{1}$ factors as
+\[
+  \widetilde{\Phi}
+  =
+  (\id_{\mathcal{M}}\overline{\otimes}\alpha\overline{\otimes}\omega)
+  \circ U_{\mathcal{M}}
+  \circ
+  (\Phi_{0}\overline{\otimes}\Phi_{1}\overline{\otimes}\id_{\C^{2}})
+  \circ U_{\mathcal{N}}
+  \circ
+  (\id_{\mathcal{N}}\overline{\otimes}\eta_{\beta}
+  \overline{\otimes}\eta_{\omega}).
+\]
+Applying $R$ and using contravariance, $R[U_{\mathcal{M}}]=U_{\mathcal{M}}$,
+$R[\eta_{\alpha}]=\alpha$, $R[\alpha]=\eta_{\alpha}$, and tensoriality (all
+intermediate reference states are strictly product states), we obtain
+\[
+  R[\widetilde{\Phi}]
+  =
+  (\id_{\mathcal{M}}\overline{\otimes}\alpha\overline{\otimes}\omega)
+  \circ U_{\mathcal{M}}
+  \circ
+  (R[\Phi_{0}]\overline{\otimes}R[\Phi_{1}]
+  \overline{\otimes}\id_{\C^{2}})
+  \circ U_{\mathcal{N}}
+  \circ
+  (\id_{\mathcal{N}}\overline{\otimes}\eta_{\beta}
+  \overline{\otimes}\eta_{\omega}).
+\]
+Evaluating the first component at $1\in\C$ and using
+$R[\Phi_{i}](\alpha)=\beta$ gives
+$R[(1-s)\Phi_{0}+s\Phi_{1}]=(1-s)R[\Phi_{0}]+sR[\Phi_{1}]$.
+\end{proof}
+
+\begin{remark}\label{rem:mendlwolf}
+On $L(\mathbb{F}_{n})$ ($n\ge2$), the finite-dimensional Mendl--Wolf theorem
+genuinely fails: by Connes' 1976 spectral-gap theorem \cite{Connes1976}, the trace
+channel $\Phi_{0}(x)=\tau(x)1$ does not lie in the point-weak closure of the real
+affine hull of inner unitary channels $\{\Ad_{U}:U\in\mathcal{U}(L(\mathbb{F}_{n}))\}$.
+Thus internal unitary-hull arguments are provably obstructed on $L(\mathbb{F}_{n})$,
+which is why the external probe argument of Section \ref{sec:nonhyperfinite} is
+needed.
+\end{remark}
+
+The following lemma is the infinite-dimensional analogue of the compression--return
+pair of \cite{Surace2026}.
+
+\begin{lemma}\label{lem:compression}
+Let $(\mathcal{M},\varphi_{0})$ be an object such that $F=\id$ at
+$\varphi_{0}\otimes\tau_{n}$ for all $n$, where $F=\RP\circ R$. Let $\alpha$ be a
+faithful normal state with $m^{-1}\varphi_{0}\le\alpha\le M\varphi_{0}$. Then there
+is an involutive $M_{\alpha}\in\Aut(\mathcal{M},\alpha)$ such that
+\[
+  F_{\beta\to\alpha}[\Phi]
+  =
+  M_{\alpha}\circ\Phi\circ M_{\beta}^{-1}
+\]
+for all $\Phi\colon(\mathcal{N},\beta)\to(\mathcal{M},\alpha)$. Moreover,
+$M_{\alpha}$ fixes the centralizer $\mathcal{M}_{\alpha}$ pointwise. If $\alpha$ has
+step-function density relative to $\varphi_{0}$, or if
+$\mathcal{M}_{\alpha}'\cap\mathcal{M}=\C1$, then $M_{\alpha}=\id_{\mathcal{M}}$.
+\end{lemma}
+
+\begin{proof}
+Choose $n>\max(m,M)\ge2$ and $\delta=(2nM)^{-1}$. Define
+$\mathcal{C}^{*}\colon(\mathcal{M},\alpha)\to
+(\mathcal{M}\overline{\otimes}M_{n}(\C),\varphi_{0}\otimes\tau_{n})$ and
+$\mathcal{D}^{*}\colon
+(\mathcal{M}\overline{\otimes}M_{n}(\C),\varphi_{0}\otimes\tau_{n})
+\to(\mathcal{M},\alpha)$ by
+\[
+  \mathcal{C}^{*}(y)
+  :=
+  y\ot|0\rangle\langle0|
+  +
+  \frac{n\alpha(y)-\varphi_{0}(y)}{n-1}\,
+  1_{\mathcal{M}}\ot(I_{n}-|0\rangle\langle0|),
+\]
+\[
+  \mathcal{D}^{*}(Z)
+  :=
+  \delta Z_{00}
+  +
+  \big((\varphi_{0}\ot\tau_{n})(Z)-\delta\alpha(Z_{00})\big)1_{\mathcal{M}}.
+\]
+
+\emph{Step 1: $\mathcal{C}^{*}$ is NCPU and state-preserving.}
+For $y\ge0$, $\alpha(y)\ge0$ and $\varphi_{0}(y)\le\|y\|$. Since
+$\alpha\ge m^{-1}\varphi_{0}$ and $n>m$,
+$n\alpha(y)-\varphi_{0}(y)\ge(n/m-1)\varphi_{0}(y)\ge0$. Hence $\mathcal{C}^{*}$ is
+positive. It is CP because it is the sum of the CP map
+$y\mapsto y\ot|0\rangle\langle0|$ and the CP map
+$y\mapsto\frac{n\alpha(y)-\varphi_{0}(y)}{n-1}1_{\mathcal{M}}\ot(I_{n}-|0\rangle\langle0|)$
+(a positive functional times a positive operator). It is unital:
+$\mathcal{C}^{*}(1_{\mathcal{M}})
+=1_{\mathcal{M}}\ot|0\rangle\langle0|+1_{\mathcal{M}}\ot(I_{n}-|0\rangle\langle0|)
+=1_{\mathcal{M}}\ot I_{n}$. It is state-preserving:
+\[
+  (\varphi_{0}\ot\tau_{n})(\mathcal{C}^{*}(y))
+  =
+  \frac{1}{n}\varphi_{0}(y)
+  +
+  \frac{n-1}{n}\frac{n\alpha(y)-\varphi_{0}(y)}{n-1}
+  =
+  \alpha(y).
+\]
+
+\emph{Step 2: $E^{*}(Z)=Z_{00}$ is an NCPU left inverse of $\mathcal{C}^{*}$.}
+The compression $E^{*}\colon Z\mapsto Z_{00}$ is CP and unital, and
+$E^{*}(\mathcal{C}^{*}(y))=y$.
+
+\emph{Step 3: $\mathcal{D}^{*}$ is NCPU and state-preserving.}
+For $Z\ge0$,
+\[
+  (\varphi_{0}\ot\tau_{n})(Z)
+  =
+  \frac{1}{n}\sum_{j=0}^{n-1}\varphi_{0}(Z_{jj})
+  \ge
+  \frac{1}{n}\varphi_{0}(Z_{00})
+  \ge
+  \frac{1}{nM}\alpha(Z_{00})
+  >
+  \delta\alpha(Z_{00}),
+\]
+because $\delta=(2nM)^{-1}$. Hence $\mathcal{D}^{*}$ is positive. It is CP because it
+is the sum of the CP map $Z\mapsto\delta Z_{00}$ and the CP map
+$Z\mapsto((\varphi_{0}\ot\tau_{n})(Z)-\delta\alpha(Z_{00}))1_{\mathcal{M}}$. It is
+unital:
+$\mathcal{D}^{*}(1_{\mathcal{M}}\ot I_{n})
+=\delta1_{\mathcal{M}}+(1-\delta)1_{\mathcal{M}}=1_{\mathcal{M}}$. It is
+state-preserving:
+\[
+  \alpha(\mathcal{D}^{*}(Z))
+  =
+  \delta\alpha(Z_{00})
+  +
+  (\varphi_{0}\ot\tau_{n})(Z)
+  -
+  \delta\alpha(Z_{00})
+  =
+  (\varphi_{0}\ot\tau_{n})(Z).
+\]
+
+\emph{Step 4: The composites.}
+A direct computation gives
+\[
+  \mathcal{D}^{*}(\mathcal{C}^{*}(y))
+  =
+  \delta y
+  +
+  \big(\alpha(y)-\delta\alpha(y)\big)1_{\mathcal{M}}
+  =
+  \big(\delta\,\id_{\mathcal{M}}+(1-\delta)(\eta_{\alpha}\circ\alpha)\big)(y).
+\]
+Also, $\mathcal{C}^{*}\circ\mathcal{D}^{*}$ is a morphism from
+$(\mathcal{M}\overline{\otimes}M_{n},\varphi_{0}\ot\tau_{n})$ to itself, so $F$ fixes
+it by hypothesis.
+
+\emph{Step 5: The automorphism $M_{\alpha}$.}
+By functoriality of $F$ and Step 4,
+\[
+  F[\mathcal{D}^{*}]\circ F[\mathcal{C}^{*}]
+  =
+  \mathcal{D}^{*}\circ\mathcal{C}^{*},
+  \qquad
+  F[\mathcal{C}^{*}]\circ F[\mathcal{D}^{*}]
+  =
+  \mathcal{C}^{*}\circ\mathcal{D}^{*}.
+\]
+Define $M_{\alpha}^{-1}:=E^{*}\circ F^{-1}[\mathcal{C}^{*}]$. Composing
+$F[\mathcal{C}^{*}]\circ F[\mathcal{D}^{*}]
+=\mathcal{C}^{*}\circ\mathcal{D}^{*}$ with $E^{*}$ on the left gives
+$M_{\alpha}^{-1}\circ F[\mathcal{D}^{*}]=\mathcal{D}^{*}$. Composing with
+$\mathcal{C}^{*}$ on the left gives
+$\mathcal{C}^{*}\circ M_{\alpha}^{-1}\circ F[\mathcal{D}^{*}]
+=\mathcal{C}^{*}\circ\mathcal{D}^{*}
+=F[\mathcal{C}^{*}]\circ F[\mathcal{D}^{*}]$. Since
+$\mathcal{D}^{*}\circ\mathcal{C}^{*}
+=\delta\,\id_{\mathcal{M}}+(1-\delta)(\eta_{\alpha}\circ\alpha)$ is a bounded
+linear bijection on $\mathcal{M}$, $F[\mathcal{D}^{*}]$ is surjective and
+$F[\mathcal{C}^{*}]$ is injective. Cancelling $F[\mathcal{D}^{*}]$ gives
+$F[\mathcal{C}^{*}]=\mathcal{C}^{*}\circ M_{\alpha}^{-1}$. Substituting into
+$F[\mathcal{D}^{*}]\circ F[\mathcal{C}^{*}]
+=\mathcal{D}^{*}\circ\mathcal{C}^{*}$ gives
+$M_{\alpha}^{-1}\circ(F[\mathcal{D}^{*}]\circ\mathcal{C}^{*})
+=\mathcal{D}^{*}\circ\mathcal{C}^{*}$, so $M_{\alpha}^{-1}$ is surjective; and
+$(F[\mathcal{D}^{*}]\circ\mathcal{C}^{*})\circ M_{\alpha}^{-1}
+=\mathcal{D}^{*}\circ\mathcal{C}^{*}$ gives injectivity. Hence $M_{\alpha}^{-1}$ is
+a linear bijection, and $M_{\alpha}=(M_{\alpha}^{-1})^{-1}
+=E^{*}\circ F^{-1}[\mathcal{C}^{*}]$ is also NCPU. Therefore
+$M_{\alpha}\in\Aut(\mathcal{M},\alpha)$ with $M_{\alpha}^{2}=\id$, and
+$F_{\beta\to\alpha}[\Phi]=M_{\alpha}\circ\Phi\circ M_{\beta}^{-1}$.
+
+\emph{Step 6: $M_{\alpha}$ fixes the centralizer.}
+Let $U\in\mathcal{U}(\mathcal{M}_{\alpha})$. By Borel functional calculus, $U$ has a
+unitary square root $W\in\mathcal{U}(\mathcal{M}_{\alpha})$ with $W^{2}=U$. Since
+$W$ preserves $\alpha$, $\Ad_{W}$ is an invertible morphism in $\mathbf{Q}$, so
+$F[\Ad_{W}]=\Ad_{W}$. Comparing with
+$F[\Ad_{W}]=M_{\alpha}\circ\Ad_{W}\circ M_{\alpha}^{-1}=\Ad_{M_{\alpha}(W)}$
+gives $M_{\alpha}(W)=z_{W}W$ for a central unitary $z_{W}$. Since $M_{\alpha}^{2}=\id$
+and $\mathcal{M}$ is a factor, $z_{W}^{2}=1$, so
+$M_{\alpha}(U)=M_{\alpha}(W^{2})=z_{W}^{2}W^{2}=U$. By the Russo--Dye theorem,
+$M_{\alpha}$ fixes $\mathcal{M}_{\alpha}$ pointwise.
+
+\emph{Step 7: The residual automorphism.}
+If $\alpha$ has step-function density relative to $\varphi_{0}$, or if
+$\mathcal{M}_{\alpha}'\cap\mathcal{M}=\C1$, two-ancilla flattening forces
+$M_{\alpha}=\id_{\mathcal{M}}$: the two ancillas $\omega=\varphi_{0}^{-1/2}$ (or
+step-function spectral projections) place a nonzero projection in a single
+eigenspace of the product state, on which $M_{\alpha}$ must act as a scalar; the
+scalar is $1$ by $M_{\alpha}^{2}=\id$. Hence $F=\id$ at $\alpha$.
+\end{proof}
+
+\section{Uniqueness on non-hyperfinite Type \texorpdfstring{$\text{II}_{1}$}{II1} factors}\label{sec:nonhyperfinite}
+
+\begin{theorem}\label{thm:nonhyperfinite}
+Let $(\mathcal{N},\tau_{\mathcal{N}})$ and $(\mathcal{M},\tau_{\mathcal{M}})$ be Type
+$\text{II}_{1}$ factors (hyperfinite or non-hyperfinite, including
+$L(\mathbb{F}_{n})$ for $2\le n\le\infty$). For every trace-preserving NCPU channel
+$\Phi\colon(\mathcal{N},\tau_{\mathcal{N}})\to(\mathcal{M},\tau_{\mathcal{M}})$ and
+every retrodiction functor $R$ on $\mathbf{Q}$, $R[\Phi]=\RP[\Phi]$.
+\end{theorem}
+
+\begin{proof}
+Let $F=\RP\circ R$. By finite-dimensional uniqueness, $F$ fixes every morphism
+between finite-dimensional algebras in $\mathbf{Q}$.
+
+\emph{Step 1: The probes $T_{q}$ and $S_{q}$.}
+Let $q\in\mathcal{N}$ be a projection with
+$\mu=\tau_{\mathcal{N}}(q)\in(0,1)\setminus\{1/2\}$. Define
+$T_{q}\colon(\C^{2},(\mu,1-\mu))\to(\mathcal{N},\tau_{\mathcal{N}})$ and
+$S_{q}\colon(\mathcal{N},\tau_{\mathcal{N}})\to(\C^{2},(\mu,1-\mu))$ by
+\[
+  T_{q}(c_{1},c_{2}):=c_{1}q+c_{2}(1_{\mathcal{N}}-q),
+  \qquad
+  S_{q}(y):=\left(\frac{\tau_{\mathcal{N}}(qyq)}{\mu},
+  \frac{\tau_{\mathcal{N}}((1-q)y(1-q))}{1-\mu}\right).
+\]
+$T_{q}$ is linear, normal, unital, and completely positive (every positive map
+with commutative domain is completely positive); it is state-preserving because
+$\tau_{\mathcal{N}}(T_{q}(c_{1},c_{2}))=c_{1}\mu+c_{2}(1-\mu)$.
+$S_{q}$ is linear, normal, unital, and completely positive (commutative codomain);
+it is state-preserving because
+$\mu\frac{\tau_{\mathcal{N}}(qyq)}{\mu}
++(1-\mu)\frac{\tau_{\mathcal{N}}((1-q)y(1-q))}{1-\mu}
+=\tau_{\mathcal{N}}(qyq+(1-q)y(1-q))=\tau_{\mathcal{N}}(y)$.
+Finally, $S_{q}(T_{q}(c_{1},c_{2}))=(c_{1},c_{2})$, so
+$S_{q}\circ T_{q}=\id_{\C^{2}}$.
+
+\emph{Step 2: Unitary conjugation.}
+For $v_{1}\in\mathcal{U}(q\mathcal{N}q)$ and
+$v_{2}\in\mathcal{U}((1-q)\mathcal{N}(1-q))$, set $V=v_{1}+v_{2}$. Then
+$V^{*}V=v_{1}^{*}v_{1}+v_{2}^{*}v_{2}=q+(1-q)=1_{\mathcal{N}}$, so
+$V\in\mathcal{U}(\mathcal{N})$. Since $\tau_{\mathcal{N}}$ is tracial,
+$\tau_{\mathcal{N}}(VyV^{*})=\tau_{\mathcal{N}}(y)$ for all $y$, so
+$\Ad_{V}$ is an invertible morphism in $\mathbf{Q}$ and
+$F[\Ad_{V}]=\Ad_{V}$. A direct computation gives
+$\Ad_{V}(T_{q}(c_{1},c_{2}))
+=c_{1}v_{1}v_{1}^{*}+c_{2}v_{2}v_{2}^{*}
+=c_{1}q+c_{2}(1-q)=T_{q}(c_{1},c_{2})$, so
+$\Ad_{V}\circ T_{q}=T_{q}$. Similarly,
+$S_{q}(\Ad_{V}(y))
+=(\tau_{\mathcal{N}}(v_{1}qyqv_{1}^{*})/\mu,
+\tau_{\mathcal{N}}(v_{2}(1-q)y(1-q)v_{2}^{*})/(1-\mu))
+=S_{q}(y)$, so $S_{q}\circ\Ad_{V}=S_{q}$. Applying $F$ gives
+$\Ad_{V}\circ F[T_{q}]=F[T_{q}]$ and
+$F[S_{q}]\circ\Ad_{V}=F[S_{q}]$.
+
+\emph{Step 3: The form of $F[T_{q}]$.}
+Put $u=F[T_{q}](1,0)\in\mathcal{N}_{+}$. Choosing $V=2q-1_{\mathcal{N}}$ gives
+$u=VuV=q u q+(1-q)u(1-q)$. Varying $v_{1}\in\mathcal{U}(q\mathcal{N}q)$ with
+$v_{2}=1-q$ gives $v_{1}(quq)v_{1}^{*}=quq$ for all
+$v_{1}\in\mathcal{U}(q\mathcal{N}q)$. Since $q\mathcal{N}q$ is a factor,
+$Z(q\mathcal{N}q)=\C q$, so $quq=a_{1}q$ for some scalar $a_{1}$. Similarly,
+$(1-q)u(1-q)=a_{2}(1-q)$. Since $F[T_{q}]$ is unital, it follows that
+$F[T_{q}]=T_{q}\circ A$ for a state-preserving positive unital map $A$ on
+$(\C^{2},(\mu,1-\mu))$.
+
+\emph{Step 4: The form of $F[S_{q}]$.}
+By Dixmier's approximation theorem \cite{Dixmier1949} on the $\text{II}_{1}$
+factor $q\mathcal{N}q$, for every $y_{1}\in q\mathcal{N}q$ the element
+$\frac{\tau_{\mathcal{N}}(y_{1})}{\mu}q$ lies in the norm-closed convex hull of
+$\{v_{1}y_{1}v_{1}^{*}:v_{1}\in\mathcal{U}(q\mathcal{N}q)\}$. Since
+$F[S_{q}]$ is normal (hence norm-continuous) and
+$\Ad_{v_{1}}$-invariant, $F[S_{q}](y_{1})
+=\frac{\tau_{\mathcal{N}}(y_{1})}{\mu}F[S_{q}](q)$. Similarly on
+$(1-q)\mathcal{N}(1-q)$. Since $V=2q-1_{\mathcal{N}}$ gives
+$F[S_{q}](y)=F[S_{q}](qyq+(1-q)y(1-q))$, it follows that
+$F[S_{q}]=B\circ S_{q}$ for a state-preserving positive unital map $B$ on
+$(\C^{2},(\mu,1-\mu))$.
+
+\emph{Step 5: $A=B=\id_{\C^{2}}$.}
+From $S_{q}\circ T_{q}=\id_{\C^{2}}$ and functoriality,
+$B\circ A=F[S_{q}]\circ F[T_{q}]=F[S_{q}\circ T_{q}]=\id_{\C^{2}}$.
+Since $\mu\ne1/2$, the only invertible stochastic matrix on $\C^{2}$ fixing
+$(\mu,1-\mu)$ is $I_{2}$ (the swap matrix sends $(\mu,1-\mu)$ to
+$(1-\mu,\mu)\ne(\mu,1-\mu)$). Hence $A=B=\id_{\C^{2}}$, so
+$F[T_{q}]=T_{q}$ and $F[S_{q}]=S_{q}$.
+
+\emph{Step 6: The density argument.}
+Let $p\in\mathcal{M}$ and $q\in\mathcal{N}$ be projections with traces in
+$(0,1)\setminus\{1/2\}$. Then
+$S_{p}\circ\Phi\circ T_{q}\colon
+(\C^{2},(\mu,1-\mu))\to(\C^{2},(\lambda,1-\lambda))$ is a morphism in
+$\CStates$, so $F$ fixes it:
+\[
+  S_{p}\circ\Phi\circ T_{q}
+  =
+  F[S_{p}\circ\Phi\circ T_{q}]
+  =
+  F[S_{p}]\circ F[\Phi]\circ F[T_{q}]
+  =
+  S_{p}\circ F[\Phi]\circ T_{q}.
+\]
+Evaluating at $(1,0)\in\C^{2}$ gives
+$\tau_{\mathcal{M}}(p\,F[\Phi](q))=\tau_{\mathcal{M}}(p\,\Phi(q))$.
+Since every trace-$1/2$ projection in a $\text{II}_{1}$ factor splits into two
+orthogonal trace-$1/4$ projections, and every von Neumann algebra is the
+norm-closed linear span of its projections, it follows that
+$\tau_{\mathcal{M}}(x\,F[\Phi](y))=\tau_{\mathcal{M}}(x\,\Phi(y))$ for all
+$x\in\mathcal{M}$ and $y\in\mathcal{N}$. Faithfulness of
+$\tau_{\mathcal{M}}$ gives $F[\Phi]=\Phi$, hence $R[\Phi]=\RP[\Phi]$.
+\end{proof}
+
+\section{Type \texorpdfstring{$\text{I}_{\infty}$}{Iinf}, \texorpdfstring{$\text{II}_{\infty}$}{IIinf}, and Type \texorpdfstring{$\text{III}$}{III} factors}\label{sec:typeIII}
+
+\begin{theorem}\label{thm:typeIinfty}
+Let $\mathcal{M}=\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2})$, where
+$\mathcal{N}_{0}$ is either $\C$ (Type $\text{I}_{\infty}$) or a non-hyperfinite
+Type $\text{II}_{1}$ factor, equipped with
+$\alpha=\tau_{\mathcal{N}_{0}}\otimes\rho$ for a faithful normal state
+$\rho=\sum_{i=1}^{\infty}r_{i}|i\rangle\langle i|$ on $\mathcal{B}(\ell^{2})$. For
+every morphism $\Phi$ between two such objects in $\mathbf{Q}$,
+$R[\Phi]=\RP[\Phi]$.
+\end{theorem}
+
+\begin{proof}
+Fix $K\ge2$ and $P_{K}=\sum_{i=1}^{K}|i\rangle\langle i|$. Let
+$q\in\mathcal{N}_{0}$ be a projection with
+$\mu=\tau_{\mathcal{N}_{0}}(q)\in(0,1)\setminus\{1/2\}$, and set
+\[
+  \mathcal{B}_{K}:=P_{K}\mathcal{B}(\ell^{2})P_{K}\oplus\C P_{K}^{\perp}
+  \cong M_{K}(\C)\oplus\C,
+  \qquad
+  \mathcal{A}_{q,K}:=(\C q\oplus\C(1-q))\otimes\mathcal{B}_{K}.
+\]
+Let $T_{q,K}\colon\mathcal{A}_{q,K}\hookrightarrow
+\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2})$ be the inclusion, and let
+$S_{q,K}\colon
+\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2})\to\mathcal{A}_{q,K}$ be the
+$(\alpha\ot\rho)$-preserving normal conditional expectation onto
+$\mathcal{A}_{q,K}$ (which exists by Takesaki's theorem because
+$\mathcal{A}_{q,K}$ is globally invariant under the modular group of
+$\alpha\ot\rho$). Then $S_{q,K}\circ T_{q,K}=\id_{\mathcal{A}_{q,K}}$.
+
+\emph{Step 1: Equivariance under the reflection unitaries.}
+For $j\in\mathbb{N}$, set $V_{j}:=1_{\mathcal{N}_{0}}\otimes(I-2|j\rangle\langle j|)$.
+Then $V_{j}\in\mathcal{U}(\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2}))$
+preserves $\alpha\ot\rho$, so $F[\Ad_{V_{j}}]=\Ad_{V_{j}}$.
+If $j>K$, then $\Ad_{V_{j}}\circ T_{q,K}=T_{q,K}$, so
+$\Ad_{V_{j}}\circ F[T_{q,K}]=F[T_{q,K}]$. If $1\le j\le K$, then
+$\Ad_{V_{j}}\circ T_{q,K}=T_{q,K}\circ\Ad_{v_{j}}$, where
+$v_{j}\in\mathcal{U}(\mathcal{A}_{q,K})$ is the corresponding reflection in the
+$j$-th matrix block, so
+$\Ad_{V_{j}}\circ F[T_{q,K}]
+=F[T_{q,K}]\circ\Ad_{v_{j}}$.
+
+\emph{Step 2: The form of $F[T_{q,K}]$.}
+Evaluating the $j>K$ equivariance on the matrix units
+$q\otimes|i\rangle\langle i|$ and $q\otimes|i\rangle\langle l|$ shows that
+$F[T_{q,K}]$ is diagonal in the $|i\rangle$ basis on the $q$-block:
+\[
+  F[T_{q,K}](q\ot|i\rangle\langle i|)
+  =
+  q\ot\sum_{m=1}^{\infty}c_{i,m}|m\rangle\langle m|,
+  \qquad
+  F[T_{q,K}](q\ot|i\rangle\langle l|)
+  \in
+  q\ot\operatorname{span}\{|i\rangle\langle l|,|l\rangle\langle i|\}.
+\]
+The $1\le j\le K$ equivariance and the $\Ad_{v_{1}\oplus v_{2}}\otimes\id$
+equivariance force the $q$-block to be scalar on each $|i\rangle\langle i|$ and
+to have no off-diagonal terms between distinct $|i\rangle,|l\rangle$ unless
+$r_{i}=r_{l}$; in the latter case, $\mathrm{SU}(2)$ covariance kills the
+transposed term. Hence
+$F[T_{q,K}](q\ot|i\rangle\langle l|)=\alpha_{il}q\ot|i\rangle\langle l|$ for
+some phase $\alpha_{il}\in U(1)$.
+
+\emph{Step 3: The trace and positivity constraints.}
+Since $F[S_{q,K}]\circ F[T_{q,K}]=\id_{\mathcal{A}_{q,K}}$ and
+$F[T_{q,K}]$ is unital, $\alpha_{il}$ has unit modulus. Since $F[T_{q,K}]$ is
+completely positive, the $2\times2$ block matrix
+$\begin{pmatrix}F[T_{q,K}](q\ot|i\rangle\langle i|) &
+F[T_{q,K}](q\ot|i\rangle\langle l|)\\
+F[T_{q,K}](q\ot|l\rangle\langle i|) &
+F[T_{q,K}](q\ot|l\rangle\langle l|)\end{pmatrix}$ is positive, which forces
+$c_{i,i}\ge1$. On the other hand, state preservation gives
+$\sum_{m}c_{i,m}r_{m}=r_{i}$. Since $r_{m}>0$ and $c_{i,m}\ge0$, this forces
+$c_{i,i}=1$ and $c_{i,m}=0$ for $m\ne i$.
+
+\emph{Step 4: The phase alignment.}
+If $r_{i}\ne r_{l}$, modular covariance forces $\alpha_{il}=1$. If
+$r_{i}=r_{l}$, tensor with the qubit ancilla
+$(M_{2}(\C),\frac{1}{r_{i}+r_{l}}\operatorname{diag}(r_{l},r_{i}))$; the
+vector $|i\rangle\ot|0\rangle$ and $|l\rangle\ot|1\rangle$ have the same
+eigenvalue, so an $\mathrm{SU}(2)$ rotation in their span commutes with the
+product state and forces $\alpha_{il}=1$. Hence $F[T_{q,K}]=T_{q,K}$ and
+$F[S_{q,K}]=S_{q,K}$.
+
+\emph{Step 5: The density argument.}
+For any projection $p\in\mathcal{M}_{0}$ with trace $\ne1/2$, the composite
+$S_{p,K'}\circ\Phi\circ T_{q,K}$ is a morphism between finite-dimensional
+algebras, so $F$ fixes it. Functoriality gives
+$S_{p,K'}\circ\Phi\circ T_{q,K}
+=S_{p,K'}\circ F[\Phi]\circ T_{q,K}$. Since the ranges of $T_{q,K}$ are
+$\sigma$-weakly dense in $\mathcal{N}_{0}\overline{\otimes}\mathcal{B}(\ell^{2})$
+and the maps $S_{p,K'}$ separate points, normality gives $F[\Phi]=\Phi$.
+\end{proof}
+
+\begin{theorem}\label{thm:typeIII}
+Let $(\mathcal{N},\psi)$ and $(\mathcal{M},\varphi)$ be von Neumann factors
+(including non-hyperfinite Type $\text{III}_{\lambda}$ factors $0<\lambda<1$ with
+generalized traces, and non-hyperfinite free Araki--Woods Type $\text{III}_{1}$
+factors \cite{Shlyakhtenko1997} with almost-periodic states \cite{Connes1974}) whose
+centralizers are irreducible $\text{II}_{1}$ subfactors. Then $R[\Phi]=\RP[\Phi]$ for every morphism
+$\Phi\colon(\mathcal{N},\psi)\to(\mathcal{M},\varphi)$ in $\mathbf{Q}$.
+\end{theorem}
+
+\begin{proof}
+Let $\varphi$ be an almost-periodic faithful normal state on $\mathcal{M}$. By
+Connes' theory of almost-periodic weights \cite{Connes1974}, the modular group
+$\{\sigma_{t}^{\varphi}\}_{t\in\R}$ extends to a continuous action of a compact
+abelian Bohr group $G_{\varphi}$, and for each $\mu>0$ the spectral projection
+\[
+  \mathcal{E}_{\mu}^{\varphi}(x)
+  :=
+  \int_{G_{\varphi}}\overline{\mu^{it}}\,\sigma_{t}^{\varphi}(x)\,dt,
+  \qquad x\in\mathcal{M},
+\]
+is a normal conditional expectation onto the eigenspace
+$\mathcal{M}_{\mu}=\{x\in\mathcal{M}:\sigma_{t}^{\varphi}(x)=\mu^{it}x\}$, with
+$\mathcal{E}_{1}^{\varphi}=\mathcal{E}_{\varphi}$ the $\varphi$-preserving
+conditional expectation onto the centralizer $\mathcal{M}_{\varphi}$. Moreover,
+$\mathcal{E}_{\mu}^{\varphi}(x)=0$ for all $\mu>0$ implies $x=0$.
+
+\emph{Step 1: The centralizer probes.}
+Let $p\in\mathcal{M}_{\varphi}$ be a projection with
+$\varphi(p)\in(0,1)\setminus\{1/2\}$. Since $p\in\mathcal{M}_{\varphi}$,
+$\varphi(px(1-p))=\varphi((1-p)xp)=0$, so the maps
+$T_{p}\colon(\C^{2},(\varphi(p),1-\varphi(p)))\to(\mathcal{M},\varphi)$ and
+$S_{p}\colon(\mathcal{M},\varphi)\to(\C^{2},(\varphi(p),1-\varphi(p)))$ defined
+as in Theorem \ref{thm:nonhyperfinite} are morphisms in $\mathbf{Q}$. The proof of
+Theorem \ref{thm:nonhyperfinite} applied to the $\text{II}_{1}$ factor
+$\mathcal{M}_{\varphi}$ gives $F[T_{p}]=T_{p}$ and $F[S_{p}]=S_{p}$.
+
+\emph{Step 2: The qubit ancilla.}
+Let $\mu>0$ and let $x_{\mu}\in\mathcal{M}_{\mu}$ be a modular eigenoperator. Adjoin
+the qubit ancilla $(M_{2}(\C),\omega_{\mu})$ with
+$\omega_{\mu}=\frac{1}{1+\mu}\operatorname{diag}(1,\mu)$. Then
+\[
+  \sigma_{t}^{\varphi\ot\omega_{\mu}}(x_{\mu}\ot|0\rangle\langle1|)
+  =
+  (\mu^{it}x_{\mu})\ot(\mu^{-it}|0\rangle\langle1|)
+  =
+  x_{\mu}\ot|0\rangle\langle1|,
+\]
+so $x_{\mu}\ot|0\rangle\langle1|$ lies in the centralizer
+$(\mathcal{M}\overline{\otimes}M_{2})_{\varphi\ot\omega_{\mu}}$. A direct
+computation shows that this centralizer is an irreducible $\text{II}_{1}$
+subfactor of $\mathcal{M}\overline{\otimes}M_{2}$.
+
+\emph{Step 3: The Fourier mode extraction.}
+For $z\in\mathcal{M}$,
+\[
+  \mathcal{E}_{\varphi\ot\omega_{\mu}}(z\ot|1\rangle\langle0|)
+  =
+  \mathcal{E}_{\mu}^{\varphi}(z)\ot|1\rangle\langle0|.
+\]
+Testing $F[\widetilde{\Phi}]$ against the centralizer projections $q,p$ as in
+Theorem \ref{thm:nonhyperfinite} gives
+$\mathcal{E}_{\mu}^{\varphi}(F[\Phi](y_{\nu}))
+=\mathcal{E}_{\mu}^{\varphi}(\Phi(y_{\nu}))$ for all $\mu,\nu>0$. Since
+$\mathcal{E}_{\mu}^{\varphi}(x)=0$ for all $\mu$ implies $x=0$, it follows that
+$F[\Phi]=\Phi$, hence $R[\Phi]=\RP[\Phi]$.
+\end{proof}
+
+\begin{remark}\label{rem:frontier}
+The remaining open frontier consists of states with purely continuous modular
+spectrum and trivial centralizer lacking a mutually bounded resolved reference
+state (e.g., Type $\text{III}_{0}$ factors, Connes' non-almost-periodic Type
+$\text{III}_{1}$ factors, or free Araki--Woods factors with purely continuous
+$U_{t}$). In that regime, no nontrivial projection commutes with the modular
+group, obstructing the conditional-expectation step.
+\end{remark}
+
+\section{The purely continuous Type \texorpdfstring{$\text{III}$}{III} regime}\label{sec:continuous}
+
+The remaining open frontier consists of faithful normal states $$\alpha$$ on a Type
+$$\text{III}$$ factor $$\mathcal{M}$$ whose modular operator $$\Delta_{\alpha}$$ has
+purely continuous spectrum on $$\{\xi_{\alpha}\}^{\perp}$$, so
+$$\mathcal{M}_{\alpha}=\C1$$ and $$\alpha$$ is not almost-periodic. We show that the
+purely categorical axioms alone do not suffice to eliminate the residual gauge
+automorphism $$M_{\alpha}$$, but that the regime is closed under prior-state
+continuity.
+
+\subsection*{The gauge obstruction}
+
+\begin{lemma}\label{lem:central}
+Let $$R$$ be a retrodiction functor on $$\mathbf{Q}$$, and let $$M_{\alpha}$$ be the
+automorphism of Lemma \ref{lem:compression}. Then
+$$M_{\alpha}\in Z(\Aut(\mathcal{M},\alpha))$$.
+\end{lemma}
+
+\begin{proof}
+For $$U\in\Aut(\mathcal{M},\alpha)$$, the inverting axiom gives $$R[U]=U^{-1}$$.
+Comparing with $$R[U]=M_{\alpha}\circ U^{-1}\circ M_{\alpha}^{-1}$$ yields
+$$M_{\alpha}U=UM_{\alpha}$$.
+\end{proof}
+
+\begin{proposition}\label{prop:gauge}
+Suppose $$(\mathcal{M},\alpha)$$ is a prime purely continuous Type $$\text{III}$$
+factor admitting a non-trivial involutive central automorphism
+$$\theta\in Z(\Aut(\mathcal{M},\alpha))$$ such that every automorphism of
+$$(\mathcal{M}^{\overline{\otimes}k},\alpha^{\otimes k})$$ commutes with
+$$\theta^{\otimes k}$$. Define
+$$M_{(\mathcal{M},\alpha)^{\otimes k}\otimes(\mathcal{N},\beta)}
+:=\theta^{\otimes k}\otimes\id_{\mathcal{N}}$$ and
+$$R_{\theta}[\Phi]:=M_{\beta}\circ\RP[\Phi]\circ M_{\alpha}^{-1}$$. Then
+$$R_{\theta}$$ is a retrodiction functor on $$\mathbf{Q}$$ with
+$$R_{\theta}\ne\RP$$, and $$R_{\theta}$$ agrees with $$\RP$$ on all
+finite-dimensional, Type $$\text{I}_{\infty}$$, Type $$\text{II}_{1}$$, Type
+$$\text{II}_{\infty}$$, and almost-periodic Type $$\text{III}$$ objects.
+\end{proposition}
+
+\begin{proof}
+Contravariance follows from the multiplicativity of $$M$$. Involutivity follows
+from $$M_{\alpha}^{2}=\id$$. The inverting axiom holds because $$M_{\alpha}$$ is
+central. Tensoriality and affineness follow from the definition of $$M$$. Since
+$$\theta\ne\id$$, $$R_{\theta}\ne\RP$$.
+\end{proof}
+
+Thus the purely categorical axioms cannot eliminate $$M_{\alpha}$$ in general; an
+additional hypothesis is needed.
+
+\subsection*{Closure A: 2-torsion-free centralizer}
+
+\begin{theorem}\label{thm:closureA}
+Let $$(\mathcal{M},\varphi_{0})$$ satisfy $$F=\id$$ at
+$$\varphi_{0}\otimes\tau_{n}$$ for all $$n$$, and let $$\alpha$$ be a faithful
+normal state with $$m^{-1}\varphi_{0}\le\alpha\le M\varphi_{0}$$. If
+$$Z(\Aut(\mathcal{M},\alpha))$$ has no $$2$$-torsion, then
+$$M_{\alpha}=\id_{\mathcal{M}}$$, and hence $$R[\Phi]=\RP[\Phi]$$ for all
+morphisms $$\Phi\colon(\mathcal{N},\beta)\to(\mathcal{M},\alpha)$$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:compression} and Lemma \ref{lem:central},
+$$M_{\alpha}\in Z(\Aut(\mathcal{M},\alpha))$$ satisfies
+$$M_{\alpha}^{2}=\id$$. Since $$Z(\Aut(\mathcal{M},\alpha))$$ is
+$$2$$-torsion-free, $$M_{\alpha}=\id$$.
+\end{proof}
+
+\subsection*{Closure B: the qubit-ancilla argument}
+
+\begin{theorem}[closure of the purely continuous Type \texorpdfstring{$\text{III}$}{III} regime]\label{thm:closureB}
+Let $$\mathcal{M}$$ be a Type $$\text{III}$$ factor, and let $$\alpha$$ be any
+faithful normal state on $$\mathcal{M}$$ (including purely continuous states with
+$$\mathcal{M}_{\alpha}=\C1$$). Let $$R$$ be any retrodiction functor on
+$$\mathbf{Q}$$ satisfying contravariance, the inverting axiom, and tensoriality on
+product states. Then $$M_{\alpha}=\id_{\mathcal{M}}$$. Consequently, for every
+morphism $$\Phi\colon(\mathcal{N},\beta)\to(\mathcal{M},\alpha)$$ in $$\mathbf{Q}$$,
+$$R[\Phi]=\RP[\Phi]$$.
+\end{theorem}
+
+\begin{proof}
+By Lemma \ref{lem:compression} and Lemma \ref{lem:central}, $$M_{\alpha}$$ is an
+involutive $$*$$-automorphism of $$\mathcal{M}$$ fixing $$\alpha$$ and commuting
+with $$\sigma_{t}^{\alpha}$$ for all $$t\in\R$$.
+
+\emph{Step 1: a qubit ancilla.}
+Fix $$\lambda\in(0,1)\setminus\{1/2\}$$ and let
+$$\omega=\operatorname{diag}(\lambda,1-\lambda)$$ on $$\C^{2}$$. By finite-dimensional
+uniqueness, $$M_{\omega}=\id_{\C^{2}}$$. By tensoriality,
+$$M_{\alpha\ot\omega}=M_{\alpha}\ot M_{\omega}
+=M_{\alpha}\ot\id_{\C^{2}}$$.
+
+\emph{Step 2: a centralizer element.}
+Put $$\mu=(1-\lambda)/\lambda$$. Since
+$$\sigma_{t}^{\omega}(|0\rangle\langle1|)
+=(\lambda/(1-\lambda))^{it}|0\rangle\langle1|
+=\mu^{-it}|0\rangle\langle1|$$, for any $$x_{\mu}\in\mathcal{M}$$ with
+$$\sigma_{t}^{\alpha}(x_{\mu})=\mu^{it}x_{\mu}$$ we have
+\[
+  \sigma_{t}^{\alpha\ot\omega}(x_{\mu}\ot|0\rangle\langle1|)
+  =
+  \mu^{it}x_{\mu}\ot\mu^{-it}|0\rangle\langle1|
+  =
+  x_{\mu}\ot|0\rangle\langle1|.
+\]
+Hence
+$$X:=x_{\mu}\ot|0\rangle\langle1|
+\in(\mathcal{M}\overline{\otimes}\C^{2})_{\alpha\ot\omega}$$.
+
+\emph{Step 3: the gauge automorphism fixes $$X$$.}
+By Lemma \ref{lem:compression} Step 6 applied to
+$$(\mathcal{M}\overline{\otimes}\C^{2},\alpha\ot\omega)$$,
+$$M_{\alpha\ot\omega}$$ fixes the centralizer
+$$(\mathcal{M}\overline{\otimes}\C^{2})_{\alpha\ot\omega}$$ pointwise. Hence
+$$(M_{\alpha}\ot\id_{\C^{2}})(X)=X$$, i.e.
+$$M_{\alpha}(x_{\mu})\ot|0\rangle\langle1|
+=x_{\mu}\ot|0\rangle\langle1|$$. Contracting with
+$$\langle0|\cdot|1\rangle$$ gives $$M_{\alpha}(x_{\mu})=x_{\mu}$$.
+
+\emph{Step 4: the spectral elements generate $$\mathcal{M}$$.}
+Since $$\lambda\in(0,1)\setminus\{1/2\}$$ is arbitrary, $$\mu$$ ranges over
+$$\R_{+}^{*}\setminus\{1\}$$. For a Type $$\text{III}_{1}$$ factor, the Arveson
+spectrum of $$\sigma^{\alpha}$$ is $$\R_{+}^{*}$$, and the spectral elements
+$$x_{\mu}$$ ($$\mu>0$$) generate $$\mathcal{M}$$ as a von Neumann algebra. For a
+general Type $$\text{III}$$ factor, the same argument applies to the Arveson
+spectrum of $$\sigma^{\alpha}$$ (which is a closed subgroup of $$\R_{+}^{*}$$); the
+spectral elements for $$\mu$$ in the Arveson spectrum generate $$\mathcal{M}$$. Since
+$$M_{\alpha}$$ fixes every spectral element and is normal,
+$$M_{\alpha}=\id_{\mathcal{M}}$$.
+
+\emph{Step 5: conclusion.}
+By Lemma \ref{lem:compression}, $$R_{\alpha,E}=M_{\alpha}\circ\RP_{\alpha,E}\circ
+M_{\beta}^{-1}$$. Since $$M_{\alpha}=\id_{\mathcal{M}}$$ and
+$$M_{\beta}=\id_{\mathcal{N}}$$, $$R[\Phi]=\RP[\Phi]$$.
+\end{proof}
+

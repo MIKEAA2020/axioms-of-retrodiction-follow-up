@@ -1,0 +1,73 @@
+The Petz-on-the-support construction is correct and standard, and Theorem 7 is correct as stated. Lemma 1, Corollary 5 and Example 1 are fine. The problems are these:
+- A load-bearing definition is wrong (Def. 3).
+- Section 8 and Discussion items 1–3 rest on false or vacuous statements.
+- The uniqueness proof has a gap.
+- Several headline results are definitional, so the abstract overclaims.
+
+## Errors
+
+**1. Definition 3 ("support-preserving") is wrong, and the correct condition is automatic.**
+- E(p)=q forces tr q = tr p, so rank p = rank q. In the faithful case p=q=1 it forces E to be unital. Amplitude damping with a faithful prior is a morphism of **States** but is not "support-preserving", which contradicts Remark 3 and the conservative-extension story.
+- The right condition is supp E(p)=q, and it always holds. Since α ≥ λp for some λ>0, β=E(α) ≥ λE(p), so supp E(p) ≤ q. Since α ≤ p, β ≤ E(p), so q ≤ supp E(p). In my random test, E(p)≠q (ranks 2 vs 5), yet (1−q)E(p)(1−q)=0 and the compression was trace-preserving.
+- So every CPTP E with E(α)=β already compresses to a morphism of Statesx.
+
+**2. Lemma 2(b),(c) are partly false.** The inclusion E((1−p)A(1−p)) ⊆ (1−q)B(1−q), the claim E*(q)=p, and "E_{1−p} is CPTP" all fail.
+- Counterexample: α=|0⟩⟨0| and E(x)=tr(x)|0⟩⟨0|, so E(p)=q. But E(1−p)=|0⟩⟨0| lies in qBq, E*(q)=1≠p, and E_{1−p}=0.
+- What is true is E*(q) ≥ p, i.e. E*(q)p=p.
+- E_{1−p} is never used, so delete that claim.
+
+**3. Section 8 is vacuous, and Discussion items 1 and 2 are wrong.**
+- A subchannel E_p with E_p(α_p)=β_q and α_p faithful on pAp is automatically trace-preserving. The argument is α_p ≥ λp plus tr E_p(α_p)=1.
+- So Statessub = Statesx. Remark 10 ("larger, contains all CPTP maps") is false. The "support-preserving issue" was never a restriction, so calling it "resolved" is not meaningful. The claim that uniqueness in Statessub is "strictly stronger" is false.
+- Your own computation in Theorem 9 gives tr R(b)=tr(qbq), which equals tr b on qBq. The Petz map is trace-preserving, not just "≤".
+- A genuinely different category would allow E_p(α_p)=λβ_q with λ≤1 (postselection, instrument components). That is worth exploring, but it is not what Def. 8 says.
+
+**4. Discussion item 3 (infinite dimensions) has several false or unsupported claims.**
+- "In finite dimensions sufficiency is automatic" is false. Sufficiency is a property of a channel relative to a family of states.
+- "Compositionality is closely tied to sufficiency" contradicts Remark 7 ("purely algebraic"). I also checked that the pseudo-inverse Petz formula is compositional for rank-deficient α, β, γ.
+- "Deep open problem" is unsupported, since the Petz 1988 paper you cite already treats this for faithful normal states.
+- "May fail to be bounded" needs a source. In the faithful normal case the recovery map is defined via modular theory.
+- Giorgetti–Parzygnat–Ranallo–Russo is in your bibliography but never cited, and it is the natural reference here.
+
+**5. Smaller false statements.**
+- Prop. 4 proof: tr(1_A)=dim A fails for noncommutative A (M_n has tr 1 = n, dim n²). Compare rank p with tr 1_A.
+- x↦pxp is a compression, not a "pinching" (that is pxp+(1−p)x(1−p)). The misnomer appears in the Introduction, Prop. 4 and the examples.
+- The intro bullet "the Petz map of a non-faithful prior is the pinching" holds only for E=id.
+- Example 2: the Bayesian inverse is R(x|y)=p_xE_{yx}/q_y, not R(y|x). It matches PB's Prop. 2.4. "Pinching on the complement" is meaningless there; classically the map is simply 0 for y∉T.
+
+## Proof gaps
+
+**6. Theorem 6 (uniqueness) has a gap.**
+- The step "R′ extends R, so R′(E_p)=R(E_p)" applies only to morphisms between faithful objects. A morphism (A,α)→(B,β) is a different morphism of Statesx, even though it has the same underlying map.
+- The fix is short. Let J_α:(A,α)→(pAp,α_p) be the identity map. Then E^{nf}=J_β⁻¹∘E^f∘J_α, so R′(E^{nf})=J_α⁻¹∘R(E)∘J_β by compositionality plus the inverting axiom.
+- The written proof never uses inverting, so it would "prove" uniqueness for any family. It fails for STH: choosing U_{(A,α)}≠U_{(pAp,α_p)} gives R(J_α)=Ad_{U†U′}≠id, a second extension. State that inverting is what pins the extension.
+
+**7. Theorem 4 is a restatement of Definition 5.** Hom-sets are defined as those between support objects, so S is full and faithful by construction. "Conservative extension" is also a misnomer: in category theory a conservative functor reflects isomorphisms, and in logic it means something else again. "Faithful states form a full, dense subcategory" is accurate.
+
+**8. Remark 5 is circular.**
+- "Any R agreeing with Petz on non-faithful states can't satisfy (A2)" assumes its conclusion.
+- Nothing shows that no normalized completion outside the support exists. R_{α,id}=id_A is easy to impose by hand.
+- The true statement is cleaner and would make a better theorem. The full pseudo-inverse Petz map is compositional and tensorial. It fails normalization and inverting (for Ad_U it gives the compression of the inverse). It is involutive only up to compression: R_{β,R_{α,E}}(a)=qE(pap)q. I verified the last identity numerically.
+
+**9. Rotated Petz and the cited statements.**
+- Rotated Petz is never defined here, and Theorem 10's proof is just citation plus restriction to faithful objects. Give the formula. PB use R^{P,t}=Ad_{α^{−it}}∘R^P∘Ad_{β^{it}}.
+- Your citations to Thm 3.3, Prop 5.2, Lemma 6.1, Thm 6.5, Question 7.1 and Table 1 check out. PB define a retrodiction functor as an involutive, inverting monoidal functor, and a *family* as a bare assignment. PB define a retrodiction functor as an involutive and inverting monoidal functor that is the identity on objects, with a retrodiction family only an assignment. Your Section 4 puts (A2)–(A4) inside "family", which conflicts with how Theorem 10 uses the term.
+- Remark 8 cites Prop 4.7, which is specific to JRSWW. Prop 4.6 is the general statement for convex combinations.
+- Remark 9 omits the constraint U_αU_α†-invariance (U_α α U_α†=α), without which state preservation fails. PB require the unitaries to leave the states invariant.
+- Remark 7's "gap": PB's proof does say the argument transfers to finite-dimensional C*-algebras. PB work throughout with finite-dimensional C*-algebras and appeal to the same proof for them. The fix is five lines using the block decomposition and the canonical trace (PB Appendix A), or drop the word "gap".
+- Lemmas 1–2 mix α as a functional and α as a density matrix. "α ≤ p by Lemma 1" does not follow from Lemma 1.
+
+## Framing and novelty
+
+- PB give two reasons for faithful states: technical simplicity, and not ruling out events that are merely effectively improbable. The second is a regularity (Cromwell-type) requirement. Statesx drops exactly that, so "a choice of representatives rather than a restriction" overclaims. Engage with it explicitly.
+- The support-restricted Petz map is textbook (Petz; Ohya–Petz). Five references (Ohya–Petz, Fritz, Giorgetti et al., Parzygnat 2020, Cho–Jacobs) are listed but never cited. PB's own footnote points to the Parzygnat–Russo and Giorgetti et al. line for non-faithful modifications. A positioning paragraph is needed.
+- The genuinely substantive content is items 1 and 8 above (automatic support compatibility; the full Petz map is functorial up to compression). I would restructure around those and demote Theorems 4, 6 and 10 to corollaries.
+
+## Housekeeping
+
+- Discussion refers to "the three open problems of the introduction", but the introduction states none.
+- Definition 5 contains the tautology E_p⊗F_{p′}=E_p⊗F_{p′}.
+- Notation clashes: p vs p_x, q vs q_y, S the functor vs S the support set, p′ vs q, and \Petz=P vs P_p.
+- Example 1's "is normalized" is a category error, since normalization concerns the identity morphism. Example 3 has no content.
+- Unused macros: \RPs, \StatesCat, \eps, \CP, \CPTP.
+

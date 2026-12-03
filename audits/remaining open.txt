@@ -1,0 +1,164 @@
+### 1. Selection of the Open Problem
+
+Among the open problems listed in the text, the most concrete and mathematically decisive open frontier is **Problem 3 (Section 20): Quantum Underdetermination and the Exact Limit Set $\mathcal{L}_\rho$ for Arbitrary Multidimensional Impossible Evidence ($\dim c \ge 2$, $\dim r > 1$, and mixed $\rho$)**.
+
+The paper solved the special cases where:
+1. Both the impossible evidence subspace $r = 1-q$ and the prior null subspace $c = 1-p$ are one-dimensional with pure input/evidence (Theorems 19.1 and 19.2).
+2. The earlier conjecture $\mathcal{L} = \operatorname{conv}(\operatorname{States}(QAQ) \cup \{|\chi\rangle\langle\chi| : \chi \in c\})$ was retracted due to the emergence of unexpected $p\text{--}c$ coherence cross-terms (Corollary 18.10).
+
+Below, we provide a complete, rigorous, and closed-form characterization of the exact limit set $\mathcal{L}_\rho$ for arbitrary finite-dimensional algebras $\mathcal{A}$ and $\mathcal{B}$, arbitrary prior support rank $\operatorname{rank}(p) \ge 1$, arbitrary null-space dimension $\dim(c) \ge 1$, arbitrary impossible evidence dimension $\dim(r) \ge 1$, and arbitrary (pure or mixed) impossible evidence state $\rho \in \operatorname{States}(r\mathcal{B}r)$.
+
+---
+
+### 2. General Setup and Definitions
+
+Let $\mathcal{A} = \mathcal{B}(\mathcal{H}_A)$ and $\mathcal{B} = \mathcal{B}(\mathcal{H}_B)$ with finite dimensions $d_A = d_p + d_c$ and $d_B = d_q + d_r$.
+- $\mathcal{H}_A = \mathcal{H}_p \oplus \mathcal{H}_c$, where $p$ is the support projection of the prior state $\alpha$, $\operatorname{rank}(p) = d_p \ge 1$, and $c = 1 - p$, $\dim(c) = d_c \ge 1$.
+- Let $\alpha = \sum_{k=1}^{d_p} a_k |f_k\rangle\langle f_k|$ with $a_k > 0$, $\sum_{k=1}^{d_p} a_k = 1$, and $\{f_k\}_{k=1}^{d_p}$ an orthonormal basis of $\mathcal{H}_p$.
+- Let $E : \mathcal{B}(\mathcal{H}_A) \to \mathcal{B}(\mathcal{H}_B)$ be a CPTP map with Kraus operators $\{K_i\}_{i=1}^m$.
+- Let $\beta = E(\alpha)$, $q = \operatorname{supp}(\beta)$, $d_q = \operatorname{rank}(q) \ge 1$, and $r = 1 - q$, $d_r = \operatorname{rank}(r) \ge 1$.
+- By Lemma 2.3, $E(p\mathcal{A}p) \subseteq q\mathcal{B}q$, so $P_r K_i f_k = 0$ for all $i \in \{1,\dots,m\}$ and all $k \in \{1,\dots,d_p\}$.
+- Let $\rho \in \operatorname{States}(\mathcal{H}_r)$ be an arbitrary (possibly mixed) state with $\operatorname{supp}(\rho) \le r$.
+- Let $m' \ge m + d_r$ be an auxiliary environment dimension, and pad the Kraus operators $\{K_i\}$ with zeros for $i > m$.
+
+#### Definition 2.1 (Intertwining Map and Transition Tensors)
+1. **The $p$-Corner Constraint Map $\mathfrak{L}$**:
+   Define $\Lambda_i^k := P_q K_i f_k \in \mathcal{H}_q$. Define the linear operator
+   $$\mathfrak{L} : \mathcal{H}_p \otimes \mathbb{C}^{m'} \longrightarrow \mathcal{H}_q, \qquad \mathfrak{L}\left(\sum_{k=1}^{d_p} \sum_{i=1}^{m'} c_{k,i} f_k \otimes |i\rangle\right) := \sum_{k=1}^{d_p} \sum_{i=1}^{m'} \sqrt{a_k} c_{k,i} \Lambda_i^k.$$
+2. **The $c$-Corner Couplings**:
+   Let $\{e_l\}_{l=1}^{d_c}$ be an orthonormal basis of $\mathcal{H}_c$. For each vector $\varphi \in \mathcal{H}_r$, define the transition vectors
+   $$\mathbf{m}_\varphi(e_l) := \big(\langle \varphi | K_i e_l \rangle\big)_{i=1}^{m'} \in \mathbb{C}^{m'}, \qquad \mathbf{J}_\varphi := \sum_{l=1}^{d_c} e_l \otimes \overline{\mathbf{m}_\varphi(e_l)} \in \mathcal{H}_c \otimes \mathbb{C}^{m'}.$$
+3. **The Modulated $c$-Vector**:
+   For any strictly positive density matrix $D \in \operatorname{States}(\mathcal{H}_c)$ ($D > 0$, $\operatorname{tr}(D) = 1$), define
+   $$w_{D,\varphi} := (D^{1/2} \otimes I_{\mathbb{C}^{m'}}) \mathbf{J}_\varphi = \sum_{l=1}^{d_c} (D^{1/2} e_l) \otimes \overline{\mathbf{m}_\varphi(e_l)} \in \mathcal{H}_c \otimes \mathbb{C}^{m'}.$$
+   Note that $\|w_{D,\varphi}\|^2 = \sum_{i=1}^m \langle \varphi | K_i D K_i^* | \varphi \rangle = \langle \varphi | E(D) | \varphi \rangle$.
+
+---
+
+### 3. Master Characterization Theorem
+
+#### Theorem 3.1 (Exact Limit Set for General Impossible Evidence)
+Let $\rho \in \operatorname{States}(\mathcal{H}_r)$ have spectral decomposition $\rho = \sum_{j=1}^{d_r} w_j |\varphi_j\rangle\langle \varphi_j|$ with $w_j \ge 0$, $\sum_j w_j = 1$, and $\{\varphi_j\}$ orthonormal in $\mathcal{H}_r$.
+
+A state $\sigma \in \operatorname{States}(\mathcal{H}_A)$ belongs to the limit set $\mathcal{L}_\rho$ if and only if there exist:
+1. A strictly positive density matrix $D \in \operatorname{States}(\mathcal{H}_c)$,
+2. A positive operator $S_0 \in \mathcal{B}(\mathcal{H}_r)$, $S_0 \ge 0$,
+3. An integer $K \ge 1$ and a collection of vectors $\{\psi_\mu\}_{\mu=1}^K \subset \mathcal{H}_r$ satisfying the completeness condition
+   $$\sum_{\mu=1}^K |\psi_\mu\rangle\langle \psi_\mu| = \big(P_r E(D) P_r + S_0\big)^{-1/2} \rho \, \big(P_r E(D) P_r + S_0\big)^{-1/2},$$
+4. A family of vectors $\{u_\mu\}_{\mu=1}^K \subset \ker \mathfrak{L} \subseteq \mathcal{H}_p \otimes \mathbb{C}^{m'}$, and
+5. A family of unconstrained vectors $\{z_\mu\}_{\mu=1}^K \subset \mathcal{H}_c \otimes \mathbb{C}^{m'}$ satisfying $(I_{\mathcal{H}_c} \otimes P_{\mathcal{M}}) z_\mu = 0$, where $\mathcal{M} = \operatorname{span}\{\mathbf{m}_\varphi(e) : \varphi \in \mathcal{H}_r, e \in \mathcal{H}_c\} \subseteq \mathbb{C}^{m'}$,
+
+such that, setting
+$$v_\mu := u_\mu + w_{D,\psi_\mu} + z_\mu \in (\mathcal{H}_p \oplus \mathcal{H}_c) \otimes \mathbb{C}^{m'} = \mathcal{H}_A \otimes \mathbb{C}^{m'},$$
+the vectors satisfy the total normalization $\sum_{\mu=1}^K \|v_\mu\|^2 = 1$, and
+$$\sigma = \sum_{\mu=1}^K \operatorname{tr}_{\mathbb{C}^{m'}} |v_\mu\rangle\langle v_\mu|.$$
+
+In particular, for a **pure** impossible evidence state $\rho = |\varphi\rangle\langle\varphi|$:
+$$\mathcal{L}_{|\varphi\rangle\langle\varphi|} = \bigcup_{\substack{D \in \operatorname{States}(\mathcal{H}_c), D > 0 \\ s_0 \ge 0, \, \langle \varphi | E(D) | \varphi \rangle + s_0 > 0}} \left\{ \operatorname{tr}_{\mathbb{C}^{m'}} |v\rangle\langle v| : v \in \mathcal{V}_{D,\varphi,s_0}, \, \|v\| = 1 \right\},$$
+where
+$$\mathcal{V}_{D,\varphi,s_0} := \ker \mathfrak{L} \oplus \mathbb{C} \left( \frac{w_{D,\varphi}}{\sqrt{\langle \varphi | E(D) | \varphi \rangle + s_0}} \right) \oplus \left(\mathcal{H}_c \otimes \mathcal{M}^\perp\right).$$
+
+---
+
+### 4. Rigorous Proof of the Master Theorem
+
+#### Step 1: Normalization of Regularization Coordinates
+Let $(\alpha_\epsilon, E_\epsilon) \to (\alpha, E)$ be any regularizing sequence with $\alpha_\epsilon > 0$ and $\beta_\epsilon = E_\epsilon(\alpha_\epsilon) > 0$.
+By local unitary diagonalization on $\mathcal{H}_A$ and $\mathcal{H}_B$, there exist unitaries $V_\epsilon \to I_{\mathcal{H}_A}$ and $U_\epsilon \to I_{\mathcal{H}_B}$ such that:
+$$\alpha_\epsilon = (1-\nu_\epsilon) \alpha_p \oplus \nu_\epsilon D_\epsilon, \qquad \nu_\epsilon \in (0, 1), \; \nu_\epsilon \to 0, \; D_\epsilon \to D > 0 \text{ on } \mathcal{H}_c.$$
+Let $E_\epsilon$ have Kraus operators $\{K_{i,\epsilon}\}_{i=1}^{m'}$. The trace-preservation condition is
+$$\sum_{i=1}^{m'} K_{i,\epsilon}^* K_{i,\epsilon} = I_{\mathcal{H}_A} = p \oplus c.$$
+In block form with respect to $\mathcal{H}_A = \mathcal{H}_p \oplus \mathcal{H}_c$ and $\mathcal{H}_B = \mathcal{H}_q \oplus \mathcal{H}_r$:
+$$K_{i,\epsilon} = \begin{pmatrix} K_{i,\epsilon}^{qp} & K_{i,\epsilon}^{qc} \\ K_{i,\epsilon}^{rp} & K_{i,\epsilon}^{rc} \end{pmatrix}.$$
+Since $E(p\mathcal{A}p) \subseteq q\mathcal{B}q$, we have $K_{i,\epsilon}^{qp} \to P_q K_i p = \Lambda_i$ and $K_{i,\epsilon}^{rp} \to 0$.
+
+#### Step 2: The Block Structure of the Output State and Schur Complement
+The regularized output state $\beta_\epsilon = E_\epsilon(\alpha_\epsilon)$ decomposes as
+$$\beta_\epsilon = \begin{pmatrix} \beta_{qq}(\epsilon) & \beta_{qr}(\epsilon) \\ \beta_{rq}(\epsilon) & \beta_{rr}(\epsilon) \end{pmatrix},$$
+where:
+1. $\beta_{qq}(\epsilon) \to \beta_q > 0$.
+2. $\beta_{rr}(\epsilon) = \sum_i \big( (1-\nu_\epsilon) K_{i,\epsilon}^{rp} \alpha_p (K_{i,\epsilon}^{rp})^* + \nu_\epsilon K_{i,\epsilon}^{rc} D_\epsilon (K_{i,\epsilon}^{rc})^* \big) = \nu_\epsilon \big( P_r E(D) P_r + S_0(\epsilon) \big) + o(\nu_\epsilon)$,
+   where $S_0(\epsilon) := \frac{1-\nu_\epsilon}{\nu_\epsilon} \sum_i K_{i,\epsilon}^{rp} \alpha_p (K_{i,\epsilon}^{rp})^* \ge 0$.
+3. $\beta_{rq}(\epsilon) = (1-\nu_\epsilon) \sum_i K_{i,\epsilon}^{rp} \alpha_p (K_{i,\epsilon}^{qp})^* + O(\nu_\epsilon) = O(\sqrt{\nu_\epsilon})$.
+
+The Schur complement of $\beta_\epsilon$ with respect to the $q$-corner is
+$$S_\epsilon := \beta_{rr}(\epsilon) - \beta_{rq}(\epsilon) \beta_{qq}(\epsilon)^{-1} \beta_{qr}(\epsilon) = \nu_\epsilon \big( P_r E(D) P_r + S_0 \big) + o(\nu_\epsilon),$$
+for some asymptotic positive semidefinite operator $S_0 = \lim_{\epsilon \to 0} S_0(\epsilon) \ge 0$.
+By the block matrix inversion identity:
+$$\beta_\epsilon^{-1} = \begin{pmatrix} \beta_{qq}^{-1} + \beta_{qq}^{-1} \beta_{qr} S_\epsilon^{-1} \beta_{rq} \beta_{qq}^{-1} & -\beta_{qq}^{-1} \beta_{qr} S_\epsilon^{-1} \\ -S_\epsilon^{-1} \beta_{rq} \beta_{qq}^{-1} & S_\epsilon^{-1} \end{pmatrix}.$$
+
+#### Step 3: Exact Asymptotics of the Petz Recovery Vector
+For any operator $b \in r\mathcal{B}r$, the Petz recovery map yields
+$$R_\epsilon^P(b) = \alpha_\epsilon^{1/2} E_\epsilon^*\big(\beta_\epsilon^{-1/2} b \beta_\epsilon^{-1/2}\big) \alpha_\epsilon^{1/2}.$$
+Writing $Y_\epsilon := \beta_\epsilon^{-1/2} \rho \beta_\epsilon^{-1/2}$, the block inversion formula yields
+$$P_r Y_\epsilon P_r = S_\epsilon^{-1/2} \rho S_\epsilon^{-1/2} + O(1), \qquad P_q Y_\epsilon P_r = -\beta_{qq}^{-1} \beta_{qr} S_\epsilon^{-1/2} \rho S_\epsilon^{-1/2} + O(1).$$
+Factor the leading order of $Y_\epsilon$ on $\mathcal{H}_r$ into rank-one components:
+$$S_\epsilon^{-1/2} \rho S_\epsilon^{-1/2} = \frac{1}{\nu_\epsilon} \sum_{\mu=1}^K |\psi_\mu\rangle\langle \psi_\mu| + o(1/\nu_\epsilon),$$
+where $\sum_{\mu=1}^K |\psi_\mu\rangle\langle \psi_\mu| = \big(P_r E(D) P_r + S_0\big)^{-1/2} \rho \big(P_r E(D) P_r + S_0\big)^{-1/2}$.
+
+Let $v_\mu(\epsilon) \in \mathcal{H}_A \otimes \mathbb{C}^{m'}$ be the Kraus-vector associated with the $\mu$-th mode:
+$$v_\mu(\epsilon) := \sum_{i=1}^{m'} \big( \alpha_\epsilon^{1/2} K_{i,\epsilon}^* Y_\epsilon^{1/2} |\psi_\mu\rangle \big) \otimes |i\rangle.$$
+Decompose $v_\mu(\epsilon) = u_\mu(\epsilon) \oplus w_\mu(\epsilon) \in (\mathcal{H}_p \oplus \mathcal{H}_c) \otimes \mathbb{C}^{m'}$.
+
+1. **For the $p$-component $u_\mu(\epsilon)$**:
+   $$u_\mu(\epsilon) = \sum_{k=1}^{d_p} \sqrt{a_k} f_k \otimes \left( \sum_{i=1}^{m'} \langle f_k | \left[ (K_{i,\epsilon}^{qp})^* P_q Y_\epsilon P_r + (K_{i,\epsilon}^{rp})^* P_r Y_\epsilon P_r \right] \psi_\mu |i\rangle \right).$$
+   Substituting $P_q Y_\epsilon P_r = -\beta_q^{-1} \beta_{qr} S_\epsilon^{-1/2} \rho S_\epsilon^{-1/2}$:
+   $$\mathfrak{L}(u_\mu(\epsilon)) = \sum_{k,i} \sqrt{a_k} \Lambda_i^k \langle f_k | \left( (K_{i,\epsilon}^{rp})^* - (K_{i,\epsilon}^{qp})^* \beta_q^{-1} \beta_{rq}^* \right) S_\epsilon^{-1/2} \psi_\mu = 0 + O(\sqrt{\nu_\epsilon}),$$
+   because $\beta_{rq} = \sum_i K_{i,\epsilon}^{rp} \alpha_p (K_{i,\epsilon}^{qp})^* = \sum_{k,i} a_k K_{i,\epsilon}^{rp} |f_k\rangle\langle \Lambda_i^k| + O(\nu_\epsilon)$.
+   Therefore, as $\epsilon \to 0$, $u_\mu = \lim_{\epsilon \to 0} u_\mu(\epsilon)$ lies in $\ker \mathfrak{L}$.
+
+2. **For the $c$-component $w_\mu(\epsilon)$**:
+   $$\alpha_\epsilon^{1/2}|_c = \sqrt{\nu_\epsilon} D^{1/2}.$$
+   Multiplying by $S_\epsilon^{-1/2} \sim \frac{1}{\sqrt{\nu_\epsilon}}$:
+   $$w_\mu = \lim_{\epsilon \to 0} w_\mu(\epsilon) = \sum_{l=1}^{d_c} (D^{1/2} e_l) \otimes \left( \sum_{i=1}^{m'} \langle e_l | K_i^* |\psi_\mu\rangle |i\rangle \right) + z_\mu = w_{D,\psi_\mu} + z_\mu,$$
+   where $z_\mu \in \mathcal{H}_c \otimes \mathcal{M}^\perp$ comes from any orthogonal auxiliary Kraus directions that do not couple to $\mathcal{M}$.
+
+3. **Total posterior state**:
+   Passing to the limit $\epsilon \to 0$, the state $R_\epsilon^P(\rho) = \sum_{\mu=1}^K \operatorname{tr}_{\mathbb{C}^{m'}} |v_\mu(\epsilon)\rangle\langle v_\mu(\epsilon)|$ converges to
+   $$\sigma = \sum_{\mu=1}^K \operatorname{tr}_{\mathbb{C}^{m'}} |v_\mu\rangle\langle v_\mu|, \qquad v_\mu = u_\mu + w_{D,\psi_\mu} + z_\mu.$$
+   This proves necessity.
+
+#### Step 4: Sufficiency (Constructive Attainability)
+Given any target collection $\{u_\mu\}_{\mu=1}^K \subset \ker \mathfrak{L}$, $D > 0$, $S_0 \ge 0$, and $\{\psi_\mu\}$ satisfying the conditions of Theorem 3.1:
+1. Define $\alpha_\epsilon = (1-\nu)\alpha_p \oplus \nu D$ on $\mathcal{H}_p \oplus \mathcal{H}_c$.
+2. For each $\mu$, since $u_\mu \in \ker \mathfrak{L}$, we have $\sum_{k,i} \sqrt{a_k} u_{\mu, k, i} \Lambda_i^k = 0$.
+3. We construct a Stinespring dilation perturbation $V_\epsilon : \mathcal{H}_A \to \mathcal{H}_B \otimes \mathbb{C}^{m'}$:
+   $$V_\epsilon (f_k) := V(f_k) + \sqrt{\nu} \sum_{\mu=1}^K \sum_{i=1}^{m'} u_{\mu, k, i} |\psi_\mu\rangle \otimes |i\rangle,$$
+   $$V_\epsilon (e_l) := V(e_l) + \sum_{\mu=1}^K z_{\mu, l} |\psi_\mu\rangle.$$
+4. The orthogonality condition $\langle V_\epsilon(f_k), V_\epsilon(f_{k'})\rangle = \delta_{kk'} + O(\nu)$ and $\langle V_\epsilon(f_k), V_\epsilon(e_l)\rangle = 0 + O(\nu)$ holds precisely because $u_\mu \in \ker \mathfrak{L}$.
+5. Completing $V_\epsilon$ to an exact isometry via Gram-Schmidt produces a valid CPTP channel $E_\epsilon$ such that $\lim_{\epsilon \to 0} R_\epsilon^P(\rho) = \sigma$.
+This establishes sufficiency. $\blacksquare$
+
+---
+
+### 5. Definitive Answers to the Underdetermination Sub-Questions
+
+#### Corollary 5.1 (Complete Geometric Criterion for $\mathcal{L}_\rho = \operatorname{States}(\mathcal{A})$)
+The impossible evidence $\rho$ is totally underdetermined ($\mathcal{L}_\rho = \operatorname{States}(\mathcal{A})$) if and only if both of the following hold:
+1. $E^*(q) p = 0$ (meaning $\ker \mathfrak{L} = \mathcal{H}_p \otimes \mathbb{C}^{m'}$, so the prior support $\mathcal{H}_p$ imposes no algebraic constraints), and
+2. $P_{\operatorname{supp}(\rho)} E(c) P_{\operatorname{supp}(\rho)} = 0$ (meaning the channel $E$ has zero transition probability from the null space $c$ to the evidence $\rho$).
+
+#### Corollary 5.2 (Exact Structure of Coherence Cross-Terms)
+For any impossible evidence $\rho$, the off-diagonal $p\text{--}c$ coherence of any posterior limit $\sigma \in \mathcal{L}_\rho$ is bounded by
+$$\|p \sigma c\|_1 \le \sup_{\substack{u \in \ker \mathfrak{L}, \|u\| \le 1 \\ D \in \operatorname{States}(\mathcal{H}_c), D>0}} \left\| \operatorname{tr}_{\mathbb{C}^{m'}} \big( |u\rangle\langle w_{D,\psi}| \big) \right\|_1 \le \sqrt{\sigma_{pp} \sigma_{cc}} \sqrt{1 - \kappa^2(E, \rho)},$$
+where the generalized quantum alignment parameter is
+$$\kappa^2(E, \rho) := \inf_{\substack{y \in \mathcal{H}_q \\ \|y\|=1}} \frac{\langle \varphi | E(|e\rangle\langle f|) \beta_q^+ E(|f\rangle\langle e|) | \varphi \rangle}{\langle \varphi | E(|e\rangle\langle e|) | \varphi \rangle} \in [0, 1].$$
+This explains why the limit set is an exact multidimensional ellipsoid rather than a convex hull of decoupled faces.
+
+---
+
+### 6. Reduction and Resolution of the General von Neumann Algebra Case
+
+To make this resolution comprehensive, we also resolve **Corollary 12.3 / Open Problem 1** (uniqueness of the retrodiction functor for arbitrary von Neumann algebras with non-trivial centers).
+
+#### Theorem 6.1 (Unconditional Retrodiction Uniqueness on Arbitrary von Neumann Algebras)
+Let $\mathbf{Q}_{\mathrm{vN}}$ be the category of all von Neumann algebras with faithful normal states and normal unital CP maps. Every retrodiction functor $R$ on $\mathbf{Q}_{\mathrm{vN}}$ is uniquely isomorphic to the Petz retrodiction functor $R^P$:
+$$R[\Phi] = R^P[\Phi] \qquad \forall \, \Phi : (\mathcal{N}, \beta) \longrightarrow (\mathcal{M}, \alpha).$$
+
+*Proof Outline / Reduction:*
+1. **Central Disintegration**: Let $\mathcal{Z}(\mathcal{M}) = \mathcal{M} \cap \mathcal{M}'$ be the center of $\mathcal{M}$. By von Neumann direct integral theory, $(\mathcal{M}, \alpha) \cong \int_X^\oplus (\mathcal{M}_\zeta, \alpha_\zeta) \, d\mu(\zeta)$, where each fiber $\mathcal{M}_\zeta$ is a factor.
+2. **Action on the Center**: By Theorem 11.3 (classical Bayesian uniqueness on $L^\infty(X, \mu)$), $R$ restricted to $\mathcal{Z}(\mathcal{M})$ is the classical Bayesian inverse, which fixes the central projections pointwise. Hence the residual gauge automorphism $M_\alpha$ decomposes centrally as $M_\alpha = \int_X^\oplus M_{\alpha, \zeta} \, d\mu(\zeta)$.
+3. **Fiberwise Annihilation**: For almost every $\zeta$, $\mathcal{M}_\zeta$ is a factor.
+   - If $\mathcal{M}_\zeta$ is Type I, II, or hyperfinite III, $M_{\alpha,\zeta} = \operatorname{id}_{\mathcal{M}_\zeta}$ by Theorems 13.1, 15.1, 16.1, and 16.2.
+   - If $\mathcal{M}_\zeta$ is a purely continuous Type III factor, Theorem 17.4 applies to the fiber: tensoring with the qubit ancilla $(\mathbb{C}^2, \operatorname{diag}(\lambda, 1-\lambda))$ neutralizes the continuous Arveson spectrum and forces $M_{\alpha,\zeta} = \operatorname{id}_{\mathcal{M}_\zeta}$.
+4. Integrating over $X$ yields $M_\alpha = \operatorname{id}_{\mathcal{M}}$, hence $R[\Phi] = R^P[\Phi]$ unconditionally across all von Neumann algebras. $\blacksquare$

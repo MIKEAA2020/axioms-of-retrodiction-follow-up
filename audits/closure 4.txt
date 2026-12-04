@@ -1,0 +1,85 @@
+assistant A:
+I cannot rigorously close the purely continuous Type III case from the supplied material. I also need to correct two claims in my previous answer that have now entered the manuscript.
+
+**First, Conjecture 17.10 is not established as an exact reduction.** Even if its assertion about central involutions were proved, the argument would still need to construct the residual gauges and prove their compatibility and the gauge formula. Conversely, failure of the conjecture would not automatically produce a global non-Petz functor. Thus the conjecture may be a useful *sufficient target* after those steps, but equivalence with the original uniqueness problem is unproved.
+
+**Second, the claim following Proposition 17.2 is unsupported.** A central involution on one object—even one whose tensor powers are central—does not by itself establish a globally well-defined gauge assignment across all objects, isomorphisms, and tensor-product decompositions. The manuscript notes this qualification after the proposition, but later statements saying uniqueness “fails in general” do not follow.
+
+There is also an error in the proposed free Araki–Woods test: the commutant of \(U_t\) cannot be merely \(\{\pm I\}\) when \(U_t\) is nontrivial, because it contains \(U_t\) itself for every \(t\).
+
+The verified partial results remain useful:
+
+- Proposition 17.6 shows that product-state ancilla **centralizers** cannot detect the continuous modular part.
+- Proposition 17.7 eliminates an involutive gauge **if it is already known to be a modular automorphism**.
+- A state-preserving automorphism extends to the continuous core, but this alone neither constructs the categorical gauge nor proves its triviality.
+
+A rigorous closure therefore needs either a direct proof that every admissible \(R\) agrees with the Petz functor, or a proof of **both** gauge construction and gauge rigidity. I have not proved either route, nor found a valid counterexample, so the case remains unresolved here.
+
+assistant B:
+I can’t honestly claim an unconditional closure. The supplied revision itself identifies the remaining problem as Conjecture 17.10, and it notes a separate gap: Lemma 14.3 constructs a residual gauge only under its reference-state hypothesis \(H\). I can, however, give a rigorous reduction using the continuous core and identify exactly why that adjacent-field argument stops short.
+
+## A semifinite rigidity lemma
+
+**Lemma.** Let \((\mathcal N,\tau)\) be a semifinite factor with faithful normal semifinite trace. If \(\gamma\in\operatorname{Aut}(\mathcal N,\tau)\) is central in \(\operatorname{Aut}(\mathcal N,\tau)\), then \(\gamma=\mathrm{id}\).
+
+**Proof.** For every unitary \(u\in\mathcal N\), centrality gives
+\[
+\gamma\circ\operatorname{Ad}_u
+=\operatorname{Ad}_u\circ\gamma.
+\]
+Consequently, \(\operatorname{Ad}_{\gamma(u)}=\operatorname{Ad}_u\), so
+\[
+\gamma(u)u^*\in\mathcal Z(\mathcal N)=\mathbb C1.
+\]
+
+Let \(p\) be a nonzero proper finite projection and \(u_s=e^{isp}\). Then
+\[
+z_s1:=\gamma(e^{isp})e^{-isp}\in\mathbb C1.
+\]
+This is norm-differentiable in \(s\). Differentiating at zero yields
+\[
+i\bigl(\gamma(p)-p\bigr)=z'_0\,1,
+\]
+so \(\gamma(p)=p+c1\) for some real \(c\). Since both \(\gamma(p)\) and \(p\) are projections,
+\[
+(p+c1)^2=p+c1.
+\]
+Because \(p\) and \(1\) are linearly independent, this forces \(c=0\). Thus \(\gamma\) fixes every nonzero proper finite projection.
+
+Finite projections span each finite corner \(q\mathcal Nq\) in norm, by spectral approximation. In the semifinite case there is an increasing net of finite projections \(q_i\uparrow1\), so \(q_i xq_i\to x\) strongly for every \(x\in\mathcal N\). Since \(\gamma\) is normal and fixes each finite corner pointwise, \(\gamma(x)=x\) for all \(x\). \(\square\)
+
+## Application to the continuous core
+
+For a \(\sigma\)-finite Type \(\mathrm{III}_1\) factor \((\mathcal M,\alpha)\), let
+\[
+\widetilde{\mathcal M}=\mathcal M\rtimes_{\sigma^\alpha}\mathbb R
+\]
+be its continuous core. It is a Type \(\mathrm{II}_\infty\) factor with canonical semifinite trace \(\tau\). An \(\alpha\)-preserving automorphism \(\theta\) lifts to
+\[
+\widetilde\theta(x)=\theta(x),\qquad
+\widetilde\theta(\lambda_t)=\lambda_t .
+\]
+The lift preserves \(\tau\), commutes with the dual action, and has the same order as \(\theta\).
+
+The lemma would settle the problem **if** one could show that \(\widetilde\theta\) is central in the *full* group \(\operatorname{Aut}(\widetilde{\mathcal M},\tau)\). But the categorical argument gives centrality only among lifts of state-preserving automorphisms of \((\mathcal M,\alpha)\). Those lifts fix every \(\lambda_t\); arbitrary trace-preserving automorphisms of the core need not. The lemma’s decisive probes, \(\operatorname{Ad}_u\) for arbitrary core unitaries \(u\), are therefore unavailable.
+
+Indeed, among inner automorphisms of the core that commute with the dual action and fix every \(\lambda_t\), the available probes reduce to the modular flow. For a dual eigenunitary \(u=v\lambda_s\), fixing the \(\lambda_t\)’s requires
+\[
+v\,\sigma_t^\alpha(v^*)=1\qquad(t\in\mathbb R),
+\]
+so \(v\in\mathcal M_\alpha=\mathbb C1\). Thus \(\operatorname{Ad}_u|_{\mathcal M}=\sigma_s^\alpha\). This gives no extra control over the continuous spectral part.
+
+The remaining conditional step is valid: if a residual involution \(\theta\) is known to equal \(\sigma_t^\alpha\), then \(\theta^2=\mathrm{id}\) implies
+\[
+\Delta_\alpha^{\,2it}=I.
+\]
+For \(t\ne0\), the spectrum of \(\log\Delta_\alpha\) is then contained in the discrete set \(\{\pi k/t:k\in\mathbb Z\}\), contradicting pure continuity off the GNS vector. Hence \(t=0\).
+
+## What is still missing
+
+There are two independent gaps:
+
+1. **Gauge construction:** Lemma 14.3 requires the reference-state hypothesis \(H\). The axioms as presented do not construct the residual gauge for an arbitrary purely continuous state.
+2. **Gauge elimination:** Even if a gauge exists, the axioms give centrality in \(\operatorname{Aut}(\mathcal M,\alpha)\), not centrality in the full trace-preserving automorphism group of the core, nor do they show the gauge is modular.
+
+Therefore the core argument is a rigorous conditional reduction, not an unconditional proof. The proposed spectral-band route does not fill the gap: its multipliers need not be unital CP maps, and commuting with a multiplier does not imply fixing its range. A claim of full closure would require proving one of the missing steps—effectively resolving the conjecture stated in the supplied paper.

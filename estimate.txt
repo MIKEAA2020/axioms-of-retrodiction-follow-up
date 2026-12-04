@@ -1,0 +1,274 @@
+Below are the estimates needed to complete the proof of the characterization in the preceding answer. All spaces are finite-dimensional; constants implicit in \(O(\cdot)\) are independent of the parameter tending to zero.
+
+## 1. Necessity: the singular input block
+
+Let \(P=\operatorname{supp}\alpha\), \(C=P^\perp\), and let
+\[
+W=(\langle\phi|\otimes I)V,\qquad C_0=\ker(W|_C),\qquad C_+=C\ominus C_0.
+\]
+After the two input rotations described previously, we have
+\[
+\alpha_j=\alpha_{P,j}\oplus\alpha_{C,j},\qquad
+(W_j|_{C_+})^*(W_j|_{C_0})=0,
+\]
+with \(W_j\to W\). The rotations converge to the identity, so they do not change the set of posterior limits.
+
+Set
+\[
+s_j^2=\langle\phi_j,\beta_j\phi_j\rangle,\qquad
+X_j=s_j^{-1}W_j\alpha_j^{1/2}.
+\]
+Since \(\beta_j\) is faithful, \(s_j>0\), and
+\[
+\|X_j\|_{\mathrm{HS}}^2
+=s_j^{-2}\operatorname{Tr}(W_j\alpha_jW_j^*)=1.
+\]
+Thus, after passing to a subsequence, \(X_j\to X\).
+
+Put \(D_j=s_j^{-1}\alpha_{C,j}^{1/2}\succeq0\), and write its blocks relative to \(C_+\oplus C_0\) as \((D_j)_{ab}\). Since \(W_+:=W|_{C_+}\) is injective, there is a constant \(c>0\) such that, for all sufficiently large \(j\),
+\[
+\|W_jv\|\ge c\|v\|\qquad(v\in C_+).
+\]
+Let \(\Pi_j\) be the orthogonal projection onto \(\operatorname{ran}(W_j|_{C_+})\). The orthogonality of the two ranges gives
+\[
+\Pi_jX_j|_C
+=(W_j|_{C_+})
+\begin{bmatrix}(D_j)_{++}&(D_j)_{+0}\end{bmatrix}.
+\]
+Consequently,
+\[
+\left\|
+\begin{bmatrix}(D_j)_{++}&(D_j)_{+0}\end{bmatrix}
+\right\|_{\mathrm{HS}}
+\le c^{-1}\|X_j\|_{\mathrm{HS}}=c^{-1}.
+\]
+After passing to another subsequence,
+\[
+(D_j)_{++}\to D\succeq0.
+\]
+Also \((D_j)_{0+}=(D_j)_{+0}^*\) is bounded. Therefore
+\[
+X_j|_{C_+}
+=(W_j|_{C_+})(D_j)_{++}
+ +(W_j|_{C_0})(D_j)_{0+}
+\longrightarrow W_+D,
+\]
+because \(W_j|_{C_0}\to0\). This proves the required form \(X|_{C_+}=W_+D\).
+
+For the other constraint, choose \(a_j\perp\phi_j\) with \(a_j\to a\in qK\). Since \(\phi_j\) is an eigenvector of \(\beta_j\),
+\[
+0=\frac{\langle\phi_j,\beta_j a_j\rangle}{s_j}
+=\operatorname{Tr}_H\!\left[
+ \big((\langle a_j|\otimes I)V_j\alpha_j^{1/2}\big)^*X_j
+\right].
+\]
+The first factor converges to the map which is \(A_a\) on \(P\) and zero on \(C\). Hence
+\[
+\operatorname{Tr}_P(A_a^*X|_P)=0.
+\]
+
+## 2. Sufficiency: estimates for the isometry
+
+Fix \(X\) and \(D\succeq0\) satisfying the constraints, with
+\[
+\|X\|_{\mathrm{HS}}=1,\qquad X|_{C_+}=W_+D.
+\]
+Let \(s=t^2\), and define
+\[
+B_t^{1/2}=s(D+tI_{C_+})\oplus tI_{C_0},
+\qquad
+\alpha_t=(1-\operatorname{Tr}B_t)\alpha_p\oplus B_t.
+\]
+Then
+\[
+\operatorname{Tr}B_t
+=s^2\operatorname{Tr}(D+tI)^2+t^2\dim C_0=O(t^2).
+\]
+Thus \(\alpha_t\) is faithful for small \(t\), and \(\alpha_t\to\alpha\).
+
+Put \(F=P\oplus C_0\), and define
+\[
+G_t|_P=sX|_P\alpha_p^{-1/2},\qquad
+G_t|_{C_0}=tX|_{C_0}.
+\]
+In particular,
+\[
+\|G_t\|=O(t),\quad
+\|G_t|_P\|=O(s),\quad
+\|G_t|_{C_0}\|=O(t).
+\]
+Since \(V(F)\perp\phi\otimes\mathcal E\),
+\[
+J_t=(V|_F+|\phi\rangle\otimes G_t)(I+G_t^*G_t)^{-1/2}
+\]
+is an isometry. The estimate
+\[
+\|(I+G_t^*G_t)^{-1/2}-I\|\le \tfrac12\|G_t\|^2=O(t^2)
+\]
+shows that \(J_t\to V|_F\).
+
+Let \(\Pi_t=J_tJ_t^*\), and define
+\[
+T_t=(I-\Pi_t)V|_{C_+},\qquad
+U_t=T_t(T_t^*T_t)^{-1/2}.
+\]
+Because \(\Pi_t\to V|_F(V|_F)^*\) and \(V(C_+)\perp V(F)\),
+\[
+T_t\to V|_{C_+},\qquad T_t^*T_t\to I_{C_+},\qquad U_t\to V|_{C_+}.
+\]
+The ranges of \(J_t\) and \(U_t\) are orthogonal. Thus
+\[
+V_t:=J_t\oplus U_t:H=F\oplus C_+\longrightarrow K\otimes\mathcal E
+\]
+is an isometry and \(V_t\to V\).
+
+Write \(W_t=(\langle\phi|\otimes I)V_t\). On \(F\),
+\[
+W_t|_F
+=G_t(I+G_t^*G_t)^{-1/2}
+=(I+G_tG_t^*)^{-1/2}G_t.
+\]
+Using
+\[
+\|(I+G_tG_t^*)^{-1/2}-I\|=O(t^2),
+\]
+we get the **separate-scale estimates**
+\[
+\begin{aligned}
+\|W_t|_P-G_t|_P\|&=O(st^2),\\
+\|W_t|_{C_0}-G_t|_{C_0}\|&=O(t^3).
+\end{aligned}
+\]
+On \(C_+\), the construction gives simply \(W_t|_{C_+}\to W_+\), which is sufficient.
+
+Define
+\[
+Y_t=s^{-1}W_t\alpha_t^{1/2}.
+\]
+On \(P\),
+\[
+\begin{aligned}
+Y_t|_P
+&=s^{-1}W_t|_P\,(1-\operatorname{Tr}B_t)^{1/2}\alpha_p^{1/2}\\
+&=X|_P+O(t^2).
+\end{aligned}
+\]
+On \(C_0\),
+\[
+Y_t|_{C_0}
+=s^{-1}t\,W_t|_{C_0}
+=X|_{C_0}+O(t^2),
+\]
+because \(s=t^2\). Finally, on \(C_+\),
+\[
+Y_t|_{C_+}
+=W_t|_{C_+}(D+tI)\longrightarrow W_+D=X|_{C_+}.
+\]
+Hence
+\[
+\boxed{Y_t\longrightarrow X\quad\text{in Hilbert--Schmidt norm}.}
+\]
+
+## 3. Output blocks and faithfulness
+
+Let \(\beta_t=E_t(\alpha_t)\), where \(E_t\) is induced by \(V_t\), and write
+\[
+\beta_t=
+\begin{pmatrix}Q_t&b_t\\ b_t^*&d_t\end{pmatrix}
+\quad\text{on }qK\oplus\mathbb C\phi.
+\]
+Since \(\beta_t\to\beta\),
+\[
+Q_t\longrightarrow\beta|_{qK}>0.
+\]
+Thus there are \(c_Q>0\) and \(t_0>0\) such that
+\[
+Q_t\ge c_Q I_{qK},\qquad \|Q_t^{-1}\|\le c_Q^{-1}
+\quad(0<t<t_0).
+\]
+
+The lower-right block is
+\[
+d_t=\operatorname{Tr}(W_t\alpha_tW_t^*)
+=s^2\|Y_t\|_{\mathrm{HS}}^2
+=s^2(1+o(1)).
+\]
+For the off-diagonal block, define
+\[
+A_{a,t}=(\langle a|\otimes I)V_t\alpha_t^{1/2}:H\to\mathcal E.
+\]
+For fixed \(a\in qK\), \(A_{a,t}\) converges to \(A_a\) on \(P\) and to zero on \(C\). Up to the convention-dependent complex conjugation,
+\[
+\frac{\langle a,b_t\rangle}{s}
+=\operatorname{Tr}(A_{a,t}^*Y_t)
+\longrightarrow
+\operatorname{Tr}_P(A_a^*X|_P)=0.
+\]
+Because \(qK\) is finite-dimensional, convergence on a basis implies
+\[
+\boxed{\|b_t\|=o(s).}
+\]
+
+It follows that
+\[
+0\le b_t^*Q_t^{-1}b_t
+\le c_Q^{-1}\|b_t\|^2=o(s^2),
+\]
+and hence the Schur complement satisfies
+\[
+d_t-b_t^*Q_t^{-1}b_t=s^2(1+o(1))>0.
+\]
+Therefore \(\beta_t>0\) for sufficiently small \(t\). The constructed pairs \((\alpha_t,E_t)\) are regularizations.
+
+## 4. Returning to the fixed evidence vector
+
+Let \(\lambda_t\) be the eigenvalue of \(\beta_t\) converging to zero, and write a corresponding unit eigenvector as
+\[
+\phi_t=h_t+z_t\phi,\qquad h_t\in qK,\quad z_t\ge0.
+\]
+For small \(t\), \(\lambda_t<c_Q/2\). The upper block of the eigenvector equation yields
+\[
+h_t=-(Q_t-\lambda_t I)^{-1}b_tz_t,
+\]
+so
+\[
+\|h_t\|\le 2c_Q^{-1}\|b_t\|=o(s).
+\]
+Since \(z_t=(1-\|h_t\|^2)^{1/2}\),
+\[
+\|\phi_t-\phi\|=o(s).
+\]
+
+The lower block of the eigenvector equation gives
+\[
+\lambda_t=d_t-b_t^*(Q_t-\lambda_t I)^{-1}b_t
+=s^2(1+o(1)),
+\]
+and therefore \(\lambda_t^{1/2}/s\to1\). Consequently,
+\[
+\begin{aligned}
+&\left\|
+\lambda_t^{-1/2}(\langle\phi_t|\otimes I)V_t\alpha_t^{1/2}
+-Y_t
+\right\|_{\mathrm{HS}}\\
+&\quad\le
+\left|\lambda_t^{-1/2}-s^{-1}\right|
+ \|W_t\alpha_t^{1/2}\|_{\mathrm{HS}}
++\lambda_t^{-1/2}\|\phi_t-\phi\|
+ \|V_t\alpha_t^{1/2}\|_{\mathrm{HS}}
+\longrightarrow0.
+\end{aligned}
+\]
+Here \(\|W_t\alpha_t^{1/2}\|_{\mathrm{HS}}=s\|Y_t\|_{\mathrm{HS}}=O(s)\), while \(\|V_t\alpha_t^{1/2}\|_{\mathrm{HS}}=1\).
+
+Thus the Petz posterior for \(|\phi_t\rangle\langle\phi_t|\) converges to \(X^*X\). Finally, each regularized Petz map is CPTP, so
+\[
+\begin{aligned}
+&\left\|R^P_{\alpha_t,E_t}(|\phi\rangle\langle\phi|)
+-R^P_{\alpha_t,E_t}(|\phi_t\rangle\langle\phi_t|)\right\|_1\\
+&\qquad\le
+\big\||\phi\rangle\langle\phi|-|\phi_t\rangle\langle\phi_t|\big\|_1
+\le 2\|\phi-\phi_t\|\longrightarrow0.
+\end{aligned}
+\]
+Therefore the posterior for the **fixed** impossible evidence also converges to \(X^*X\), completing the sufficiency proof.

@@ -192,6 +192,24 @@ Throughout, $\A$ and $\B$ denote finite-dimensional C$^{*}$-algebras. A \emph{st
 $\A$ is a positive linear functional $\alpha\colon\A\to\C$ with $\alpha(1)=1$. We use
 the same symbol for a state and its density matrix when no confusion arises.
 
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\hline
+Finite-dimensional notion & Infinite-dimensional analogue & Reference \\
+\hline
+Faithful state $\alpha$ & Faithful normal state & Definition 2.1 \\
+Support projection $p$ & Support projection $p$ & Definition 2.1 \\
+Petz map $\RP_{\alpha,E}$ & Petz map $\RP_{\alpha,E}$ & Definition 4.1, Theorem 12.2 \\
+Normalization $R_{\alpha,\id}=\id$ & Support normalization & Theorem 5.2 \\
+Compositionality & Compositionality & Theorem 5.2 \\
+Tensoriality & Tensoriality & Theorem 5.2 \\
+\hline
+\end{tabular}
+\caption{Dictionary between finite- and infinite-dimensional notions.}
+\label{tab:dictionary}
+\end{table}
+
 \begin{definition}\label{def:support}
 Let $\alpha$ be a state on $\A$. The \emph{support projection} of $\alpha$ is the
 smallest projection $p\in\A$ such that $\alpha(p)=1$. We write $p_{\alpha}$ for the
@@ -305,6 +323,8 @@ the identity at $(\A,\alpha)$ is $\id_{p_{\alpha}\A p_{\alpha}}$.
 By Lemma \ref{lem:automatic}, every CPTP map $E\colon\A\to\B$ with $E(\alpha)=\beta$
 induces a morphism $E_{p}$ in $\Statesx$. Thus $\Statesx$ is the natural home for
 retrodiction with arbitrary states; no support-preserving condition needs to be imposed.
+The price is that zero-probability events are set aside: the retrodiction is normalized
+only on the support.
 \end{remark}
 
 \begin{definition}\label{def:supportfunctor}
@@ -531,6 +551,14 @@ Conversely, if some state $\alpha$ is not faithful, Proposition
 \ref{prop:fullnormalization} gives $\RPfull_{\alpha,\id}=\Cp\ne\id_{\A}$, so
 normalization fails.
 \end{proof}
+
+\begin{remark}\label{rem:pitfalls}
+Common pitfalls: (i) the modular rotation $R_s$ satisfies the three axioms but not involutivity; (ii) the GNS inner product adjoint is not the Petz map; (iii) the full pseudo-inverse Petz map is CP but not TP; (iv) the scale-order criterion is necessary and sufficient for the exact limit set.
+\end{remark}
+
+\begin{remark}\label{rem:fullno-go}
+The no-go theorem of Section \ref{sec:nogo} is the structural counterpart of Corollary \ref{cor:fullnotfunctor}: the full pseudo-inverse Petz map is the canonical non-normalized extension, and the no-go theorem shows that no assignment on the full category can satisfy the axioms. The two results together identify the role of faithfulness: it is exactly the condition that makes the Petz map a retrodiction functor.
+\end{remark}
 
 \section{The no-go theorem}\label{sec:nogo}
 
@@ -951,6 +979,10 @@ extension that agrees with the STH family on faithful objects but differs on
 $J_{\alpha}$.
 \end{remark}
 
+\begin{remark}\label{rem:conservative}
+The support category is a conservative extension of $\States$: the inclusion $\States\hookrightarrow\Statesx$ is fully faithful, and a morphism in $\States$ is an isomorphism if and only if its image in $\Statesx$ is. The unique-extension theorem shows that the non-faithful theory is uniquely determined by the faithful theory.
+\end{remark}
+
 \section{Rotated and averaged Petz maps}\label{sec:rotated}
 
 \begin{definition}\label{def:rotated}
@@ -1368,6 +1400,10 @@ $R(\tau_{\gamma})=\RP(\tau_{\gamma})$ for every partial-trace morphism
 $\tau_{\gamma}$. Equivalently, $\Delta_{\gamma}=0$ for every correlated mixed
 $\gamma$.
 \end{proof}
+
+\begin{remark}\label{rem:marginal-finite}
+The marginal reduction (Theorem \ref{thm:marginal}) and the finite-dimensional uniqueness (Theorems \ref{thm:blockuniqueness}, \ref{thm:classical}) form a logical chain: the marginal reduction reduces uniqueness to partial traces, and the finite-dimensional uniqueness proves the partial-trace statement. The remaining open case is the correlated mixed indecomposable partial trace.
+\end{remark}
 
 \section{Infinite dimensions}\label{sec:infinite}
 
@@ -2385,6 +2421,10 @@ $\alpha^{1/2}=p\,\alpha^{1/2}\,p$.
 A zero-prior event is immune to all possible evidence. This is the formal reason the
 support category sets zero-probability events aside.
 
+\begin{remark}\label{rem:cromwell-support}
+Cromwell's rule is the regularity assumption of \cite{PB2023}; the support category relaxes it. The trade-off is explicit: the support category extends retrodiction to singular priors, at the cost of setting zero-probability events aside.
+\end{remark}
+
 \subsection*{Stability and the quantitative bound}
 
 A \emph{regularization} of $(\alpha,E)$ is a net $\alpha_{\varepsilon}\to\alpha$,
@@ -2891,6 +2931,56 @@ If $n>0$, then $\mathcal{L}=\mathrm{States}(\A)$ iff $E(|f_{k}\rangle\langle e_{
 \end{corollary}
 
 
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\hline
+Type & Hyperfinite case & Non-hyperfinite case \\
+\hline
+I$_n$ & Closed & N/A \\
+I$_\infty$ & Closed & N/A (all Type I factors are hyperfinite) \\
+II$_1$ & Closed & Closed (Theorem 15.1) \\
+II$_\infty$ & Closed & Open (non-hyperfinite) \\
+III$_\lambda$ ($0<\lambda<1$) & Closed & Open (non-hyperfinite) \\
+III$_1$ (almost-periodic) & Closed & Open (non-hyperfinite) \\
+III$_1$ (purely continuous) & Open & Open \\
+\hline
+\end{tabular}
+\caption{Status of uniqueness by Murray--von Neumann type.}
+\label{tab:types}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\hline
+Result & Setting & Limit set \\
+\hline
+Theorem 19.1 & Qubit input & Ellipsoid $|\sigma_{01}|^2 \le (1-\kappa^2)\sigma_{00}\sigma_{11}$ \\
+Theorem 19.2 & Gram form & Normalized Gram matrices of the Kraus-index vectors \\
+Theorem 19.3 & Scale-order & Entrywise constraints (3) on the levels $m_j, n_a$ \\
+\hline
+\end{tabular}
+\caption{Exact limit sets.}
+\label{tab:limits}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{lll}
+\hline
+Counterexample & Axiom violated & Reference \\
+\hline
+Modular rotation & Three axioms & Proposition 17.4 \\
+Amplitude damping & Support-preserving & Remark 2.6 \\
+Qubit no-go & Involutivity & Theorem 5.1 \\
+$G_2$ & Normalization & Lemma 5.8 \\
+\hline
+\end{tabular}
+\caption{Counterexamples and what they violate.}
+\label{tab:counterexamples}
+\end{table}
+
 \section{Discussion}\label{sec:discussion}
 
 We have shown that the support-restricted Petz map extends to arbitrary states without
@@ -2982,6 +3072,9 @@ The author thanks the authors of \cite{PB2023} for their work, which motivated t
 note.
 
 \section*{Related work}
+
+\paragraph{What is new.}
+The support category and the full pseudo-inverse Petz map are the main new contributions. The support-restricted Petz functor is standard; the full pseudo-inverse Petz map and its failure of normalization/inverting are new. The finite-dimensional uniqueness on block algebras and $\CStates$ (Theorems 11.2, 11.3) is new; the full-matrix-algebra case is due to Surace--Li--Buscemi. The hyperfinite uniqueness (Theorem 13.1) is new. The infinite-dimensional faithful-normal Petz theorem (Theorem 12.2) is due to Karmakar--Parzygnat; the non-hyperfinite purely continuous case remains open.
 
 The support-restricted Petz recovery map is standard; see \cite{Petz1988,OhyaPetz1993}
 for the von Neumann algebraic formulation. The uniqueness of the Petz retrodiction

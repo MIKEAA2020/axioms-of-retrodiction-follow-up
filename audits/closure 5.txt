@@ -1,0 +1,244 @@
+assistant A:
+I cannot rigorously close the purely continuous Type III case. There is, however, a way to **remove the manuscript’s resolved-reference-state hypothesis from the gauge construction**, using finite classical probes rather than a continuous-core dilation. This reduces the remaining problem to gauge rigidity. It does not prove that rigidity.
+
+The argument below assumes the finite-dimensional uniqueness stated in the manuscript and the existence of the faithful-normal Petz functor. It does **not** use Lemma 14.3.
+
+## Intrinsic gauge theorem
+
+Let \(\mathbf Q\) be the category in the question. Let \(P\) be the Petz retrodiction functor, let \(R\) be an involutive retrodiction functor on \(\mathbf Q\), and put
+\[
+F=P\circ R.
+\]
+Assume \(F\) fixes all morphisms between finite-dimensional objects. Then, for every object \((\mathcal M,\alpha)\), there is a normal, \(\alpha\)-preserving \(*\)-automorphism \(\theta_\alpha\) such that, for every morphism
+\(\Phi:(\mathcal N,\beta)\to(\mathcal M,\alpha)\),
+\[
+\boxed{F[\Phi]=\theta_\alpha\circ\Phi\circ\theta_\beta^{-1}.}
+\tag{1}
+\]
+Moreover,
+\[
+\theta_\alpha^2=\mathrm{id},\qquad
+\theta_\alpha\in Z(\operatorname{Aut}(\mathcal M,\alpha)),\qquad
+\theta_{\alpha\otimes\beta}=\theta_\alpha\otimes\theta_\beta.
+\tag{2}
+\]
+
+### 1. Constructing \(\theta_\alpha\) from effects
+
+For an effect \(e\in\mathcal M\), \(e\ne0,1\), define
+\[
+T_e:\mathbb C^2\to\mathcal M,\qquad
+T_e(z_1,z_2)=z_1e+z_2(1-e).
+\]
+The state on \(\mathbb C^2\) is \((\alpha(e),1-\alpha(e))\), which is faithful because \(\alpha\) is faithful. Define
+\[
+\theta_\alpha(e)=F[T_e](1,0),
+\qquad
+\theta_\alpha(0)=0,\quad\theta_\alpha(1)=1.
+\]
+
+To see additivity, take effects \(e_i\) forming a finite POVM, \(\sum_i e_i=1\), and omit zero outcomes. The map
+\[
+T:\mathbb C^n\to\mathcal M,\qquad T(z)=\sum_i z_i e_i
+\]
+is a morphism when \(\mathbb C^n\) carries weights \(\alpha(e_i)\). For any subset \(S\), precompose \(T\) with the deterministic two-outcome test of \(S\). Since \(F\) fixes that finite-dimensional test,
+\[
+\theta_\alpha\!\left(\sum_{i\in S}e_i\right)
+=\sum_{i\in S}\theta_\alpha(e_i).
+\]
+Thus \(\theta_\alpha(e+f)=\theta_\alpha(e)+\theta_\alpha(f)\) whenever \(e+f\le1\). In particular, rational homogeneity follows from subdivision, and real homogeneity follows from order preservation and rational approximation.
+
+It follows that \(\theta_\alpha\) extends to a positive unital linear map on \(\mathcal M\). Because \(P\) and \(R\) are involutive, \(F\) is invertible; applying the same construction to \(F^{-1}\) gives a positive inverse. Thus \(\theta_\alpha\) is an order isomorphism. An order isomorphism preserves suprema of bounded increasing nets, so it is normal.
+
+State preservation is immediate:
+\[
+\alpha(\theta_\alpha(e))
+=\alpha(F[T_e](1,0))
+=\alpha(e).
+\]
+
+### 2. Naturality and complete positivity
+
+For a morphism \(\Phi:(\mathcal N,\beta)\to(\mathcal M,\alpha)\),
+\[
+\Phi\circ T_e=T_{\Phi(e)}
+\]
+whenever \(e\) is a nontrivial effect; the endpoint cases follow by unitality. Applying \(F\) gives
+\[
+F[\Phi](\theta_\beta(e))=\theta_\alpha(\Phi(e)).
+\]
+Effects linearly span \(\mathcal N\), so
+\[
+F[\Phi]\circ\theta_\beta=\theta_\alpha\circ\Phi,
+\]
+which is (1).
+
+Tensoring the binary tests and then selecting one joint outcome gives, for effects \(e\in\mathcal M\), \(f\in\mathcal N\),
+\[
+\theta_{\alpha\otimes\beta}(e\otimes f)
+=\theta_\alpha(e)\otimes\theta_\beta(f).
+\]
+Linearity and normality extend this to
+\[
+\theta_{\alpha\otimes\beta}
+=\theta_\alpha\otimes\theta_\beta.
+\]
+For a matrix-algebra object, \(\theta=\mathrm{id}\), since \(F\) fixes its finite-dimensional tests. Hence
+\[
+\theta_{\alpha\otimes\tau_n}=\theta_\alpha\otimes\mathrm{id}_{M_n}
+\]
+is positive for every \(n\). Thus \(\theta_\alpha\) is completely positive; the same applies to its inverse. A unital CP bijection with unital CP inverse is a \(*\)-isomorphism. This establishes (1) and the tensor identity in (2).
+
+### 3. Involutivity and centrality
+
+Petz retrodiction is natural under state-preserving \(*\)-isomorphisms. Applying it to (1) shows, as functors on morphisms,
+\[
+P\circ F\circ P=F.
+\]
+Since \(R=P\circ F\) and \(R^2=\mathrm{id}\),
+\[
+\mathrm{id}=R^2=PFPF=F^2.
+\]
+By (1), \(F^2[T_e]=\theta_\alpha^2\circ T_e\), because the finite classical source has identity gauge. Hence \(\theta_\alpha^2(e)=e\) for every effect, so \(\theta_\alpha^2=\mathrm{id}\).
+
+Finally, if \(U\in\operatorname{Aut}(\mathcal M,\alpha)\), both \(R\) and \(P\) invert \(U\), so \(F[U]=U\). Equation (1) gives
+\[
+U=\theta_\alpha U\theta_\alpha^{-1}.
+\]
+Thus \(\theta_\alpha\) is central in \(\operatorname{Aut}(\mathcal M,\alpha)\). This completes the proof.
+
+## What remains in the purely continuous case
+
+The theorem gives the gauge intrinsically, including at a purely continuous Type III object. Therefore **the reference-state hypothesis is not the remaining obstacle**, subject to the finite-dimensional uniqueness premise above.
+
+The remaining obstacle is now the following concrete rigidity problem:
+
+> Given a globally defined family of normal state-preserving automorphisms satisfying (2) and the naturality constraints imposed by all object isomorphisms, must \(\theta_\alpha=\mathrm{id}\) at a purely continuous Type III object?
+
+I do not have a proof. Proposition 17.6 shows that product-state centralizers alone cannot answer it, and modular covariance only says \(\theta_\alpha\) commutes with the modular flow. It does not show that \(\theta_\alpha\) is itself in that flow.
+
+There is also an endpoint qualification: from (1), proving \(\theta_\alpha=\mathrm{id}\) at **only one** endpoint does not by itself give \(F[\Phi]=\Phi\); the gauge at the other endpoint must also be eliminated, or the particular morphism must be shown to intertwine it.
+
+**Status:** the intrinsic gauge construction above closes one of the two gaps identified in the manuscript. The purely continuous Type III uniqueness problem itself remains open in this response because the global gauge-rigidity step is unproved.
+assistant B:
+I cannot rigorously close the purely continuous Type III case. There is, however, a way to **remove the manuscript’s resolved-reference-state hypothesis from the gauge construction**, using finite classical probes rather than a continuous-core dilation. This reduces the remaining problem to gauge rigidity. It does not prove that rigidity.
+
+The argument below assumes the finite-dimensional uniqueness stated in the manuscript and the existence of the faithful-normal Petz functor. It does **not** use Lemma 14.3.
+
+## Intrinsic gauge theorem
+
+Let \(\mathbf Q\) be the category in the question. Let \(P\) be the Petz retrodiction functor, let \(R\) be an involutive retrodiction functor on \(\mathbf Q\), and put
+\[
+F=P\circ R.
+\]
+Assume \(F\) fixes all morphisms between finite-dimensional objects. Then, for every object \((\mathcal M,\alpha)\), there is a normal, \(\alpha\)-preserving \(*\)-automorphism \(\theta_\alpha\) such that, for every morphism
+\(\Phi:(\mathcal N,\beta)\to(\mathcal M,\alpha)\),
+\[
+\boxed{F[\Phi]=\theta_\alpha\circ\Phi\circ\theta_\beta^{-1}.}
+\tag{1}
+\]
+Moreover,
+\[
+\theta_\alpha^2=\mathrm{id},\qquad
+\theta_\alpha\in Z(\operatorname{Aut}(\mathcal M,\alpha)),\qquad
+\theta_{\alpha\otimes\beta}=\theta_\alpha\otimes\theta_\beta.
+\tag{2}
+\]
+
+### 1. Constructing \(\theta_\alpha\) from effects
+
+For an effect \(e\in\mathcal M\), \(e\ne0,1\), define
+\[
+T_e:\mathbb C^2\to\mathcal M,\qquad
+T_e(z_1,z_2)=z_1e+z_2(1-e).
+\]
+The state on \(\mathbb C^2\) is \((\alpha(e),1-\alpha(e))\), which is faithful because \(\alpha\) is faithful. Define
+\[
+\theta_\alpha(e)=F[T_e](1,0),
+\qquad
+\theta_\alpha(0)=0,\quad\theta_\alpha(1)=1.
+\]
+
+To see additivity, take effects \(e_i\) forming a finite POVM, \(\sum_i e_i=1\), and omit zero outcomes. The map
+\[
+T:\mathbb C^n\to\mathcal M,\qquad T(z)=\sum_i z_i e_i
+\]
+is a morphism when \(\mathbb C^n\) carries weights \(\alpha(e_i)\). For any subset \(S\), precompose \(T\) with the deterministic two-outcome test of \(S\). Since \(F\) fixes that finite-dimensional test,
+\[
+\theta_\alpha\!\left(\sum_{i\in S}e_i\right)
+=\sum_{i\in S}\theta_\alpha(e_i).
+\]
+Thus \(\theta_\alpha(e+f)=\theta_\alpha(e)+\theta_\alpha(f)\) whenever \(e+f\le1\). In particular, rational homogeneity follows from subdivision, and real homogeneity follows from order preservation and rational approximation.
+
+It follows that \(\theta_\alpha\) extends to a positive unital linear map on \(\mathcal M\). Because \(P\) and \(R\) are involutive, \(F\) is invertible; applying the same construction to \(F^{-1}\) gives a positive inverse. Thus \(\theta_\alpha\) is an order isomorphism. An order isomorphism preserves suprema of bounded increasing nets, so it is normal.
+
+State preservation is immediate:
+\[
+\alpha(\theta_\alpha(e))
+=\alpha(F[T_e](1,0))
+=\alpha(e).
+\]
+
+### 2. Naturality and complete positivity
+
+For a morphism \(\Phi:(\mathcal N,\beta)\to(\mathcal M,\alpha)\),
+\[
+\Phi\circ T_e=T_{\Phi(e)}
+\]
+whenever \(e\) is a nontrivial effect; the endpoint cases follow by unitality. Applying \(F\) gives
+\[
+F[\Phi](\theta_\beta(e))=\theta_\alpha(\Phi(e)).
+\]
+Effects linearly span \(\mathcal N\), so
+\[
+F[\Phi]\circ\theta_\beta=\theta_\alpha\circ\Phi,
+\]
+which is (1).
+
+Tensoring the binary tests and then selecting one joint outcome gives, for effects \(e\in\mathcal M\), \(f\in\mathcal N\),
+\[
+\theta_{\alpha\otimes\beta}(e\otimes f)
+=\theta_\alpha(e)\otimes\theta_\beta(f).
+\]
+Linearity and normality extend this to
+\[
+\theta_{\alpha\otimes\beta}
+=\theta_\alpha\otimes\theta_\beta.
+\]
+For a matrix-algebra object, \(\theta=\mathrm{id}\), since \(F\) fixes its finite-dimensional tests. Hence
+\[
+\theta_{\alpha\otimes\tau_n}=\theta_\alpha\otimes\mathrm{id}_{M_n}
+\]
+is positive for every \(n\). Thus \(\theta_\alpha\) is completely positive; the same applies to its inverse. A unital CP bijection with unital CP inverse is a \(*\)-isomorphism. This establishes (1) and the tensor identity in (2).
+
+### 3. Involutivity and centrality
+
+Petz retrodiction is natural under state-preserving \(*\)-isomorphisms. Applying it to (1) shows, as functors on morphisms,
+\[
+P\circ F\circ P=F.
+\]
+Since \(R=P\circ F\) and \(R^2=\mathrm{id}\),
+\[
+\mathrm{id}=R^2=PFPF=F^2.
+\]
+By (1), \(F^2[T_e]=\theta_\alpha^2\circ T_e\), because the finite classical source has identity gauge. Hence \(\theta_\alpha^2(e)=e\) for every effect, so \(\theta_\alpha^2=\mathrm{id}\).
+
+Finally, if \(U\in\operatorname{Aut}(\mathcal M,\alpha)\), both \(R\) and \(P\) invert \(U\), so \(F[U]=U\). Equation (1) gives
+\[
+U=\theta_\alpha U\theta_\alpha^{-1}.
+\]
+Thus \(\theta_\alpha\) is central in \(\operatorname{Aut}(\mathcal M,\alpha)\). This completes the proof.
+
+## What remains in the purely continuous case
+
+The theorem gives the gauge intrinsically, including at a purely continuous Type III object. Therefore **the reference-state hypothesis is not the remaining obstacle**, subject to the finite-dimensional uniqueness premise above.
+
+The remaining obstacle is now the following concrete rigidity problem:
+
+> Given a globally defined family of normal state-preserving automorphisms satisfying (2) and the naturality constraints imposed by all object isomorphisms, must \(\theta_\alpha=\mathrm{id}\) at a purely continuous Type III object?
+
+I do not have a proof. Proposition 17.6 shows that product-state centralizers alone cannot answer it, and modular covariance only says \(\theta_\alpha\) commutes with the modular flow. It does not show that \(\theta_\alpha\) is itself in that flow.
+
+There is also an endpoint qualification: from (1), proving \(\theta_\alpha=\mathrm{id}\) at **only one** endpoint does not by itself give \(F[\Phi]=\Phi\); the gauge at the other endpoint must also be eliminated, or the particular morphism must be shown to intertwine it.
+
+**Status:** the intrinsic gauge construction above closes one of the two gaps identified in the manuscript. The purely continuous Type III uniqueness problem itself remains open in this response because the global gauge-rigidity step is unproved.

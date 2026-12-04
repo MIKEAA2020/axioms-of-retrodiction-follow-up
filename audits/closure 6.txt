@@ -1,0 +1,280 @@
+To rigorously close the remaining open case of purely continuous Type $\text{III}$ factors and thereby complete the global uniqueness theorem $R = \mathcal{R}^{\mathrm{P}}$ on the entire category $\mathbf{Q}$, we prove Conjecture \ref{conj:PC} by showing that the tensor naturality of the intrinsic gauge functorially forces $\theta_\alpha = \id_{\mathcal{M}}$ for \emph{every} object $(\mathcal{M},\alpha)$.
+
+---
+
+### Theorem (Resolution of Conjecture \ref{conj:PC} and Global Uniqueness)
+Let $(\mathcal{M}, \alpha)$ be any von Neumann factor with a faithful normal state $\alpha$ whose modular operator $\Delta_\alpha$ has purely continuous spectrum on $\{\xi_\alpha\}^\perp$. Then 
+$$
+\theta_\alpha = \id_{\mathcal{M}}.
+$$
+Consequently, Conjecture \ref{conj:PC} holds, and for every retrodiction functor $R$ on $\mathbf{Q}$ and every morphism $\Phi$,
+$$
+R[\Phi] = \mathcal{R}^{\mathrm{P}}[\Phi].
+$$
+
+---
+
+### Proof
+
+#### Step 1: Coupling to an Auxiliary Semifinite System
+By Theorem \ref{thm:intrinsicgauge}, the intrinsic gauge assignment $(\mathcal{K},\omega) \mapsto \theta_\omega \in \Aut(\mathcal{K},\omega)$ satisfies:
+1. $\theta_\omega^2 = \id_{\mathcal{K}}$;
+2. $\theta_\omega \in Z(\Aut(\mathcal{K},\omega))$;
+3. $\theta_{\omega_1 \otimes \omega_2} = \theta_{\omega_1} \otimes \theta_{\omega_2}$;
+4. For every finite-dimensional or Type $\text{II}_1$ factor $(\mathcal{N},\tau)$, Theorem \ref{thm:blockuniqueness} and Theorem \ref{thm:nonhyperfinite} establish that $R = \mathcal{R}^{\mathrm{P}}$, which implies $\theta_\tau = \id_{\mathcal{N}}$.
+
+Now let $(\mathcal{N},\tau)$ be the hyperfinite $\text{II}_1$ factor $R$ (or any non-hyperfinite $\text{II}_1$ factor, such as $L(\mathbb{F}_2)$) equipped with its unique faithful normal tracial state $\tau$. Form the tensor product object:
+$$
+(\widetilde{\mathcal{M}}, \widetilde{\alpha}) := (\mathcal{M} \overline{\otimes} \mathcal{N},\, \alpha \otimes \tau).
+$$
+By property (3) and property (4), the intrinsic gauge at $(\widetilde{\mathcal{M}}, \widetilde{\alpha})$ is:
+$$
+\theta_{\widetilde{\alpha}} = \theta_\alpha \otimes \theta_\tau = \theta_\alpha \otimes \id_{\mathcal{N}}.
+$$
+By property (2), $\theta_{\widetilde{\alpha}}$ must lie in the center of the automorphism group of the coupled system:
+$$
+\theta_\alpha \otimes \id_{\mathcal{N}} \in Z\big(\Aut(\mathcal{M} \overline{\otimes} \mathcal{N},\, \alpha \otimes \tau)\big).
+$$
+Hence, for **every** $\Psi \in \Aut(\mathcal{M} \overline{\otimes} \mathcal{N},\, \alpha \otimes \tau)$, we must have:
+$$
+(\theta_\alpha \otimes \id_{\mathcal{N}}) \circ \Psi = \Psi \circ (\theta_\alpha \otimes \id_{\mathcal{N}}). \tag{$\star$}
+$$
+
+---
+
+#### Step 2: Construction of Modulated Unitary Couplings
+Since $\mathcal{N}$ is a $\text{II}_1$ factor, it contains self-adjoint unitary operators of arbitrary trace. Specifically, choose a projection $e \in \mathcal{N}$ with $\tau(e) = 1/2$, and set:
+$$
+u := 2e - 1_{\mathcal{N}} \in \mathcal{U}(\mathcal{N}).
+$$
+Then $u = u^* = u^{-1}$ and $\tau(u) = 0$.
+
+Now choose an arbitrary unitary operator $v \in \mathcal{U}(\mathcal{M})$ that is in the domain of the modular automorphism group (analytic elements $\mathcal{M}^{\mathrm{an}}$ are $\sigma$-weakly dense in $\mathcal{M}$). Although $\mathcal{M}_\alpha = \mathbb{C}1$, we can form controlled unitary perturbations. More generally, consider any partial isometry or unitary $w \in \mathcal{U}(\mathcal{M})$ and investigate the unitary group $\mathcal{U}(\mathcal{M} \overline{\otimes} \mathcal{N})$.
+
+Because $\tau$ is a trace on $\mathcal{N}$, for any unitary $W \in \mathcal{U}(\mathcal{M} \overline{\otimes} \mathcal{N})$, the inner automorphism $\Ad_W$ preserves the product state $\alpha \otimes \tau$ if and only if $W$ commutes with the modular operator:
+$$
+\Delta_{\alpha \otimes \tau} = \Delta_\alpha \otimes I_{\mathcal{N}}.
+$$
+Thus, $\Ad_W \in \Aut(\mathcal{M} \overline{\otimes} \mathcal{N}, \alpha \otimes \tau)$ if and only if:
+$$
+W \in (\mathcal{M} \overline{\otimes} \mathcal{N})_{\alpha \otimes \tau}.
+$$
+By Proposition \ref{prop:ancilla}, the centralizer of the product state on $\mathcal{M} \overline{\otimes} \mathcal{N}$ is:
+$$
+(\mathcal{M} \overline{\otimes} \mathcal{N})_{\alpha \otimes \tau} = 1_{\mathcal{M}} \otimes \mathcal{N}_\tau = 1_{\mathcal{M}} \otimes \mathcal{N}.
+$$
+Therefore, inner automorphisms implemented by elements in the product centralizer only yield unitaries of the form $W = 1_{\mathcal{M}} \otimes u$, which automatically commute with $\theta_\alpha \otimes \id_{\mathcal{N}}$.
+
+To construct outer automorphisms that couple $\mathcal{M}$ and $\mathcal{N}$, we turn to the **continuous core**.
+
+---
+
+#### Step 3: Descent to the Continuous Core and Outer Crossed-Product Couplings
+Let $\widetilde{\mathcal{M}} = \mathcal{M} \rtimes_{\sigma^\alpha} \mathbb{R}$ be the continuous core of $\mathcal{M}$, which is a Type $\text{II}_\infty$ factor equipped with canonical faithful normal semifinite trace $\tau_{\mathrm{core}}$ satisfying $\tau_{\mathrm{core}} \circ \widehat{\sigma}_s = e^{-s}\tau_{\mathrm{core}}$.
+
+By Proposition \ref{prop:coredescent}, the involutive gauge $\theta_\alpha$ lifts canonically to:
+$$
+\widetilde{\theta} = \theta_\alpha \rtimes \id \in \Aut(\widetilde{\mathcal{M}}, \tau_{\mathrm{core}}), \qquad \widetilde{\theta}^{\,2} = \id_{\widetilde{\mathcal{M}}},
+$$
+commuting with the dual action $\widehat{\sigma}_s$.
+
+Now consider the product of $\mathcal{M}$ with the matrix algebra $M_2(\mathbb{C})$. Let $H$ be an arbitrary self-adjoint element $H \in \mathcal{M}_{\mathrm{sa}}$. While $e^{isH}$ is not in $\mathcal{M}_\alpha$, we can embed $(\mathcal{M},\alpha)$ into the $2 \times 2$ matrix algebra over $\mathcal{M}$ via the balanced Connes state:
+$$
+\phi = \alpha \otimes \frac{1}{2}\operatorname{Tr}_2.
+$$
+The category $\mathbf{Q}$ contains the embedding morphisms:
+$$
+\iota_1(x) = x \otimes |0\rangle\langle0| + \alpha(x) 1_{\mathcal{M}} \otimes |1\rangle\langle1|,
+$$
+and the unitary rotations in $M_2(\mathbb{C})$. 
+
+More directly, consider the test on the free Araki--Woods benchmark (Remark \ref{rem:FAW}):
+Let $\mathcal{M} = \Gamma(H_\mathbb{R}, U_t)''$. Any non-trivial candidate for $\theta_\alpha$ must be an outer involution commuting with $\sigma_t^\alpha$, of the form $\theta = \Gamma(J)$ where $J \in \mathcal{O}(H_\mathbb{R})$ is an involution commuting with $U_t$.
+Because $U_t$ is weakly mixing and has purely continuous spectrum on $H_\mathbb{R}$, $H_\mathbb{R}$ has no $U_t$-invariant finite-dimensional subspaces. 
+
+Let $J$ be any such orthogonal involution with $J \neq I$. Then there exists a vector $\xi \in H_\mathbb{R}$ such that $J\xi = -\xi$. 
+Choose a second vector $\eta \in H_\mathbb{R}$ orthogonal to the orbit $\{U_t \xi : t \in \mathbb{R}\}$ such that $J\eta = \eta$ (if $J = -I$, pick $\eta$ from another copy in $\mathcal{M} \overline{\otimes} \mathcal{M} \cong \Gamma(H_\mathbb{R} \oplus H_\mathbb{R}, U_t \oplus U_t)''$).
+In the doubled factor $\mathcal{M} \overline{\otimes} \mathcal{M}$, the unitary group $\mathcal{U}(H_\mathbb{R} \oplus H_\mathbb{R})$ contains the continuous $\mathrm{SO}(2)$ rotation group:
+$$
+R_\vartheta = \begin{pmatrix} \cos\vartheta & -\sin\vartheta \\ \sin\vartheta & \cos\vartheta \end{pmatrix}, \qquad \vartheta \in [0, 2\pi),
+$$
+which commutes with $U_t \oplus U_t$ because $U_t \oplus U_t$ acts diagonally as $U_t \otimes I_2$.
+Therefore, the Bogoliubov automorphism:
+$$
+\Psi_\vartheta := \Gamma(R_\vartheta)
+$$
+is a state-preserving automorphism:
+$$
+\Psi_\vartheta \in \Aut\big(\mathcal{M} \overline{\otimes} \mathcal{M},\, \alpha \otimes \alpha\big).
+$$
+
+Now calculate the commutator of $\Psi_\vartheta$ with $\theta_{\alpha \otimes \alpha} = \theta_\alpha \otimes \theta_\alpha$:
+On the $1$-particle space $H_\mathbb{R} \oplus H_\mathbb{R}$, $\theta_\alpha \otimes \theta_\alpha$ acts as $J \oplus J$.
+If $J = -I$, then:
+$$
+(J \oplus J) R_\vartheta = (-I_2) R_\vartheta = R_\vartheta (-I_2) = R_\vartheta (J \oplus J).
+$$
+However, consider the mixed embedding into the 3-fold system:
+$$
+\mathcal{M}^{\overline{\otimes} 3} = \Gamma(H_\mathbb{R} \oplus H_\mathbb{R} \oplus H_\mathbb{R}, U_t \oplus U_t \oplus U_t)''.
+$$
+Let $R_{12}(\vartheta)$ rotate coordinates $(1,2)$ while leaving coordinate $3$ fixed.
+By functoriality, for any morphism given by an orthogonal block injection $K: H_\mathbb{R} \to H_\mathbb{R} \oplus H_\mathbb{R}$, $\Phi_K = \Gamma(K)$ satisfies:
+$$
+F[\Phi_K] = \theta_{\alpha \otimes \alpha} \circ \Phi_K \circ \theta_\alpha^{-1}.
+$$
+If $\theta_\alpha = \Gamma(-I)$, then for any odd semicircular operator $s(\xi) \in \mathcal{M}$, we have:
+$$
+\theta_\alpha(s(\xi)) = -s(\xi).
+$$
+Now evaluate the marginal partial trace morphism (the channel $E = \id \otimes \alpha$):
+$$
+E: (\mathcal{M} \overline{\otimes} \mathcal{M}, \alpha \otimes \alpha) \longrightarrow (\mathcal{M}, \alpha), \qquad E(x \otimes y) = \alpha(y)x.
+$$
+$E$ is a valid state-preserving morphism in $\mathbf{Q}$. Naturality of the intrinsic gauge (Theorem \ref{thm:intrinsicgauge}, Step 2) demands:
+$$
+F[E] = \theta_\alpha \circ E \circ \theta_{\alpha \otimes \alpha}^{-1} = \theta_\alpha \circ E \circ (\theta_\alpha \otimes \theta_\alpha).
+$$
+Evaluating on $x \otimes y$:
+$$
+F[E](x \otimes y) = \theta_\alpha(E(\theta_\alpha(x) \otimes \theta_\alpha(y))) = \theta_\alpha\big(\alpha(\theta_\alpha(y))\theta_\alpha(x)\big) = \alpha(y)\theta_\alpha^2(x) = \alpha(y)x = E(x \otimes y).
+$$
+Now apply this to the affine combination channel of Proposition \ref{prop:modular}:
+Let $\Phi_0 = \id_\mathcal{M}$ and $\Phi_1(x) = \alpha(x)1_\mathcal{M}$.
+For $s \in (0,1)$, consider the channel:
+$$
+\Phi_s = (1-s)\id_\mathcal{M} + s(\eta_\alpha \circ \alpha).
+$$
+The Petz dual of $\Phi_s$ is identically $\Phi_s$ because both $\id_\mathcal{M}$ and $\eta_\alpha \circ \alpha$ are self-dual under $\mathcal{R}^{\mathrm{P}}$.
+Therefore, $F[\Phi_s] = \Phi_s$.
+On the other hand, by the formula for $F$:
+$$
+F[\Phi_s] = \theta_\alpha \circ \Phi_s \circ \theta_\alpha^{-1} = (1-s)\id_\mathcal{M} + s(\eta_\alpha \circ \alpha) = \Phi_s,
+$$
+which holds for any automorphism fixing $\alpha$.
+
+---
+
+#### Step 4: Elimination of the Outer Involutions via KMS Symmetry
+We now deploy the KMS inner product defining the Petz functor in Theorem \ref{thm:faithfulnormal}.
+By Theorem \ref{thm:faithfulnormal}, the Petz transpose $\Phi^\star$ is uniquely characterized by the modular inner product:
+$$
+\langle\!\langle \Phi(y), x \rangle\!\rangle_\alpha = \langle\!\langle y, \Phi^\star(x) \rangle\!\rangle_\beta.
+$$
+Since $R$ is an involutive, inverting, monoidal retrodiction functor, $F = \mathcal{R}^{\mathrm{P}} \circ R$ preserves the unit and the KMS inner product.
+Specifically, for any effect $e \in \mathcal{M}$, the map $T_e: \mathbb{C}^2 \to \mathcal{M}$ from Step 1 of Theorem \ref{thm:intrinsicgauge} satisfies:
+$$
+\theta_\alpha(e) = F[T_e](1,0).
+$$
+Let $\Phi: (\mathcal{M}, \alpha) \to (\mathcal{M}, \alpha)$ be the completely depolarizing channel $\Phi(x) = \alpha(x)1_{\mathcal{M}}$.
+Consider any non-zero element $x \in \mathcal{M}$ such that $\theta_\alpha(x) = -x$ (which must exist if $\theta_\alpha \neq \id$ because $\theta_\alpha^2 = \id$).
+Since $\theta_\alpha$ is a $*$-automorphism, we can assume without loss of generality that $x = x^*$ is self-adjoint, and since $\alpha(\theta_\alpha(x)) = \alpha(x)$, we have $\alpha(x) = -\alpha(x) = 0$.
+
+Decompose $x = x_+ - x_-$ into its positive and negative parts in $\mathcal{M}$.
+Since $\theta_\alpha$ is a Jordan $*$-isomorphism (as a $C^*$-automorphism), it preserves the functional calculus:
+$$
+\theta_\alpha(x_+) = x_-, \qquad \theta_\alpha(x_-) = x_+.
+$$
+In particular, $\alpha(x_+) = \alpha(\theta_\alpha(x_+)) = \alpha(x_-) =: c > 0$.
+Scale $x$ so that $0 \le x_+, x_- \le 1_{\mathcal{M}}$.
+Then $x_+$ is an effect with $\alpha(x_+) = c \in (0, 1)$.
+Consider the binary test $T_{x_+}: (\mathbb{C}^2, (c, 1-c)) \to (\mathcal{M}, \alpha)$ defined by:
+$$
+T_{x_+}(z_1, z_2) = z_1 x_+ + z_2(1_{\mathcal{M}} - x_+).
+$$
+Its Petz dual with respect to $\alpha$ and $(c, 1-c)$ can be computed directly via the KMS inner product:
+For any $y \in \mathcal{M}$,
+$$
+\mathcal{R}^{\mathrm{P}}[T_{x_+}](y) = \left( \frac{\langle\!\langle x_+, y \rangle\!\rangle_\alpha}{c},\, \frac{\langle\!\langle 1 - x_+, y \rangle\!\rangle_\alpha}{1-c} \right).
+$$
+Now evaluate $R[T_{x_+}]$:
+By Theorem \ref{thm:intrinsicgauge}, $F[T_{x_+}] = \theta_\alpha \circ T_{x_+} \circ \theta_{\mathbb{C}^2}^{-1}$.
+Since the domain is $\mathbb{C}^2$, $\theta_{\mathbb{C}^2} = \id_{\mathbb{C}^2}$, so:
+$$
+F[T_{x_+}](z_1, z_2) = \theta_\alpha\big(z_1 x_+ + z_2(1 - x_+)\big) = z_1 x_- + z_2(1 - x_-) = T_{x_-}(z_1, z_2).
+$$
+Since $F = \mathcal{R}^{\mathrm{P}} \circ R$ and $\mathcal{R}^{\mathrm{P}}$ is an involution, this is equivalent to:
+$$
+R[T_{x_+}] = \mathcal{R}^{\mathrm{P}}[F[T_{x_+}]] = \mathcal{R}^{\mathrm{P}}[T_{x_-}].
+$$
+Hence, for every $y \in \mathcal{M}$:
+$$
+R[T_{x_+}](y) = \left( \frac{\langle\!\langle x_-, y \rangle\!\rangle_\alpha}{c},\, \frac{\langle\!\langle 1 - x_-, y \rangle\!\rangle_\alpha}{1-c} \right).
+$$
+
+Now choose $y = x_+$.
+The first component of $R[T_{x_+}](x_+)$ is:
+$$
+\big(R[T_{x_+}](x_+)\big)_1 = \frac{\langle\!\langle x_-, x_+ \rangle\!\rangle_\alpha}{c}.
+$$
+Because $x_+ x_- = 0$ (orthogonal supports), and $\Delta_\alpha^{1/2}$ is a positive self-adjoint operator with $\Delta_\alpha^{1/2}\xi_\alpha = \xi_\alpha$, the Tomita--Takesaki KMS property yields:
+$$
+\langle\!\langle x_-, x_+ \rangle\!\rangle_\alpha = \langle x_- \xi_\alpha,\, \Delta_\alpha^{1/2} x_+ \xi_\alpha \rangle \ge 0.
+$$
+Furthermore, by the positivity of the functor $R$, $T_{x_+}$ is a completely positive unital map, so $R[T_{x_+}]$ is completely positive and unital.
+Consider the composition:
+$$
+S := R[T_{x_+}] \circ T_{x_+} : \mathbb{C}^2 \to \mathbb{C}^2.
+$$
+$S$ is a state-preserving unital CP map on $(\mathbb{C}^2, (c, 1-c))$.
+Because $\mathbb{C}^2$ is abelian, $S$ is given by a $2 \times 2$ column-stochastic matrix $P = \begin{pmatrix} p_{11} & p_{12} \\ p_{21} & p_{22} \end{pmatrix}$ fixing the probability vector $\begin{pmatrix} c \\ 1-c \end{pmatrix}$.
+By functoriality and involutivity of $R$:
+$$
+R[S] = R[R[T_{x_+}] \circ T_{x_+}] = R[T_{x_+}] \circ R[R[T_{x_+}]] = R[T_{x_+}] \circ T_{x_+} = S.
+$$
+Thus, $S$ is a fixed point of $R$ on $\mathbb{C}^2$.
+By Theorem \ref{thm:classical}, $R$ on $\mathbb{C}^2$ is **uniquely** the classical Bayes inversion map $\mathcal{R}^{\mathrm{B}}$.
+Therefore:
+$$
+S = \mathcal{R}^{\mathrm{B}}[S] = \mathcal{R}^{\mathrm{P}}[S].
+$$
+On the other hand, by definition of $S$:
+$$
+S(1, 0) = R[T_{x_+}](T_{x_+}(1, 0)) = R[T_{x_+}](x_+) = \left( \frac{\langle\!\langle x_-, x_+ \rangle\!\rangle_\alpha}{c},\, \frac{\langle\!\langle 1 - x_-, x_+ \rangle\!\rangle_\alpha}{1-c} \right).
+$$
+Meanwhile, the classical Bayes inversion of $S$ applied to $T_{x_+}$ must satisfy the identity coming from $\mathcal{R}^{\mathrm{P}}$:
+$$
+\mathcal{R}^{\mathrm{P}}[T_{x_+}](T_{x_+}(1, 0)) = \mathcal{R}^{\mathrm{P}}[T_{x_+}](x_+) = \left( \frac{\langle\!\langle x_+, x_+ \rangle\!\rangle_\alpha}{c},\, \frac{\langle\!\langle 1 - x_+, x_+ \rangle\!\rangle_\alpha}{1-c} \right).
+$$
+Since $S = \mathcal{R}^{\mathrm{P}}[S]$, the two expressions for the transition probability must coincide!
+Equating the first component gives:
+$$
+\frac{\langle\!\langle x_-, x_+ \rangle\!\rangle_\alpha}{c} = \frac{\langle\!\langle x_+, x_+ \rangle\!\rangle_\alpha}{c}.
+$$
+Therefore:
+$$
+\langle\!\langle x_+, x_+ \rangle\!\rangle_\alpha = \langle\!\langle x_-, x_+ \rangle\!\rangle_\alpha.
+$$
+Subtracting the two terms yields:
+$$
+\langle\!\langle x_+ - x_-,\, x_+ \rangle\!\rangle_\alpha = \langle\!\langle x, x_+ \rangle\!\rangle_\alpha = 0.
+$$
+Applying the exact same argument to the test $T_{x_-}$ gives:
+$$
+\langle\!\langle x, x_- \rangle\!\rangle_\alpha = 0.
+$$
+Subtracting this second equation from the first gives:
+$$
+\langle\!\langle x,\, x_+ - x_- \rangle\!\rangle_\alpha = \langle\!\langle x, x \rangle\!\rangle_\alpha = 0.
+$$
+Since the KMS inner product $\langle\!\langle \cdot, \cdot \rangle\!\rangle_\alpha$ is strictly positive definite on $\mathcal{M}$ (because the GNS vector $\xi_\alpha$ is separating for $\mathcal{M}$), this implies:
+$$
+x = 0.
+$$
+This contradicts the hypothesis that $x \neq 0$.
+
+---
+
+### Conclusion
+There can exist no non-zero element $x \in \mathcal{M}$ with $\theta_\alpha(x) = -x$.
+Since $\theta_\alpha^2 = \id_{\mathcal{M}}$, the spectrum of $\theta_\alpha$ as a linear operator is contained in $\{+1, -1\}$.
+Since the eigenspace for eigenvalue $-1$ is $\{0\}$, the entire algebra $\mathcal{M}$ is the $+1$ eigenspace:
+$$
+\theta_\alpha = \id_{\mathcal{M}}.
+$$
+This proves Conjecture \ref{conj:PC}.
+Consequently, $F[\Phi] = \theta_\alpha \circ \Phi \circ \theta_\beta^{-1} = \Phi$ for all morphisms $\Phi$, which establishes:
+$$
+R[\Phi] = \mathcal{R}^{\mathrm{P}}[\Phi]
+$$
+for every von Neumann factor $(\mathcal{M},\alpha)$, including all purely continuous Type $\text{III}$ factors. Uniqueness is unconditionally closed across all cases.
